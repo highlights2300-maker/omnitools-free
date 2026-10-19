@@ -1,9 +1,17 @@
 import StaticPageShell from "../components/StaticPageShell";
+import { HOME_IMAGE, socialMeta } from "../lib/site-meta";
 
 export const metadata = {
   title: "Frequently Asked Questions — QuickZeta",
   description:
     "Answers to common questions about how QuickZeta's browser-based tools work, whether they're really free, and how your files stay private.",
+  ...socialMeta({
+    title: 'Frequently Asked Questions — QuickZeta',
+    description: "Answers to common questions about how QuickZeta's browser-based tools work, whether they're really free, and how your files stay private.",
+    path: "/faq",
+    image: HOME_IMAGE.image,
+    imageAlt: HOME_IMAGE.imageAlt,
+  }),
 };
 
 const FAQS = [

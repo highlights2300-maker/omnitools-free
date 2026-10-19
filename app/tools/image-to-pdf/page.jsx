@@ -2,6 +2,7 @@ import Link from "next/link";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import ImageToPdfClient from "./ImageToPdfClient";
+import { toolSocialMeta } from "../../lib/site-meta";
 
 export const metadata = {
   title: "Free Image to PDF Converter Online — No Upload | QuickZeta",
@@ -15,12 +16,11 @@ export const metadata = {
     "combine images into one pdf",
   ],
   alternates: { canonical: "https://quickzeta.com/tools/image-to-pdf" },
-  openGraph: {
+  ...toolSocialMeta({
+    slug: "image-to-pdf",
     title: "Free Image to PDF Converter Online — No Upload",
     description: "Turn photos into a single PDF entirely in your browser.",
-    url: "https://quickzeta.com/tools/image-to-pdf",
-    type: "website",
-  },
+  }),
 };
 
 const FAQS = [

@@ -2,6 +2,7 @@ import Link from "next/link";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import PdfMergerClient from "./PdfMergerClient";
+import { toolSocialMeta } from "../../lib/site-meta";
 
 export const metadata = {
   title: "Free PDF Merger Online — Combine PDFs, No Upload | QuickZeta",
@@ -15,12 +16,11 @@ export const metadata = {
     "pdf combiner no watermark",
   ],
   alternates: { canonical: "https://quickzeta.com/tools/pdf-merger" },
-  openGraph: {
+  ...toolSocialMeta({
+    slug: "pdf-merger",
     title: "Free PDF Merger Online — Combine PDFs, No Upload",
     description: "Merge multiple PDFs into one file entirely in your browser. Nothing is ever uploaded.",
-    url: "https://quickzeta.com/tools/pdf-merger",
-    type: "website",
-  },
+  }),
 };
 
 const FAQS = [

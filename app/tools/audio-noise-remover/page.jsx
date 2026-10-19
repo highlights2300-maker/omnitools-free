@@ -2,6 +2,7 @@ import Link from "next/link";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import AudioNoiseRemoverClient from "./AudioNoiseRemoverClient";
+import { toolSocialMeta } from "../../lib/site-meta";
 
 export const metadata = {
   title: "Free Audio Noise Remover Online — No Upload | QuickZeta",
@@ -15,12 +16,11 @@ export const metadata = {
     "normalize audio volume online",
   ],
   alternates: { canonical: "https://quickzeta.com/tools/audio-noise-remover" },
-  openGraph: {
+  ...toolSocialMeta({
+    slug: "audio-noise-remover",
     title: "Free Audio Noise Remover & Enhancer Online — No Upload",
     description: "Reduce background hiss and even out volume, entirely in your browser.",
-    url: "https://quickzeta.com/tools/audio-noise-remover",
-    type: "website",
-  },
+  }),
 };
 
 const FAQS = [

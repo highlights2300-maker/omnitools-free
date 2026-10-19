@@ -1,3 +1,6 @@
+// Real last-modified dates per URL, generated from git by scripts/gen-lastmod.mjs (see that file).
+import lastmod from "./lib/lastmod.json";
+
 export default function sitemap() {
   const baseUrl = "https://quickzeta.com";
 
@@ -26,7 +29,7 @@ export default function sitemap() {
     { path: "/tools/pdf-watermarker", priority: 0.9, changeFrequency: "monthly" },
     { path: "/tools/csv-json-converter", priority: 0.9, changeFrequency: "monthly" },
     { path: "/tools/image-compressor", priority: 0.9, changeFrequency: "monthly" },
-    { path: "/tools/image-cropper", priority: 1.0, changeFrequency: "weekly" },
+    { path: "/tools/image-cropper", priority: 0.9, changeFrequency: "monthly" },
     { path: "/tools/video-trimmer", priority: 0.9, changeFrequency: "monthly" },
     { path: "/tools/audio-converter", priority: 0.9, changeFrequency: "monthly" },
     { path: "/tools/qr-code-generator", priority: 0.9, changeFrequency: "monthly" },
@@ -66,6 +69,8 @@ export default function sitemap() {
 
   return allPages.map((page) => ({
     url: `${baseUrl}${page.path}`,
+    // Only set when a real date is known; never the build time.
+    ...(lastmod[page.path] ? { lastModified: lastmod[page.path] } : {}),
     changeFrequency: page.changeFrequency,
     priority: page.priority,
   }));

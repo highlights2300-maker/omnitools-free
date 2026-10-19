@@ -2,6 +2,7 @@ import Link from "next/link";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import BusinessCardDesignerClient from "./BusinessCardDesignerClient";
+import { toolSocialMeta } from "../../lib/site-meta";
 
 export const metadata = {
   title: "Free Business Card Designer Online — No Upload | QuickZeta",
@@ -15,12 +16,11 @@ export const metadata = {
     "double sided business card maker",
   ],
   alternates: { canonical: "https://quickzeta.com/tools/business-card-designer" },
-  openGraph: {
+  ...toolSocialMeta({
+    slug: "business-card-designer",
     title: "Free Business Card Designer Online — No Upload",
     description: "Design a print-ready, double-sided business card entirely in your browser.",
-    url: "https://quickzeta.com/tools/business-card-designer",
-    type: "website",
-  },
+  }),
 };
 
 const FAQS = [

@@ -2,6 +2,7 @@ import Link from "next/link";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import VideoSlideshowMakerClient from "./VideoSlideshowMakerClient";
+import { toolSocialMeta } from "../../lib/site-meta";
 
 export const metadata = {
   title: "Free Video Slideshow Maker — Photos to Video | QuickZeta",
@@ -15,12 +16,11 @@ export const metadata = {
     "crossfade slideshow generator",
   ],
   alternates: { canonical: "https://quickzeta.com/tools/video-slideshow-maker" },
-  openGraph: {
+  ...toolSocialMeta({
+    slug: "video-slideshow-maker",
     title: "Free Video Slideshow Maker Online — Photos to Video",
     description: "Turn a sequence of photos into a video slideshow, entirely in your browser.",
-    url: "https://quickzeta.com/tools/video-slideshow-maker",
-    type: "website",
-  },
+  }),
 };
 
 const FAQS = [

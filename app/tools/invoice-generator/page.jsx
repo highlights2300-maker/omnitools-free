@@ -2,8 +2,9 @@ import Link from "next/link";
 import { ArrowLeft, ShieldCheck, Lock, Zap } from "lucide-react";
 import LogoMark from "../../components/Logo";
 import RelatedTools from "../../components/RelatedTools";
-import { ToolJsonLd } from "../../components/ToolPageShell";
+import { ToolJsonLd, Breadcrumbs, FaqJsonLd } from "../../components/ToolPageShell";
 import InvoiceGeneratorClient from "./InvoiceGeneratorClient";
+import { toolSocialMeta } from "../../lib/site-meta";
 
 export const metadata = {
   title: "Free Invoice Generator — No Sign Up, Instant PDF | QuickZeta",
@@ -17,13 +18,11 @@ export const metadata = {
     "print invoice to pdf",
   ],
   alternates: { canonical: "https://quickzeta.com/tools/invoice-generator" },
-  openGraph: {
+  ...toolSocialMeta({
+    slug: "invoice-generator",
     title: "Free Invoice Generator — No Sign Up, Instant PDF",
-    description:
-      "Build a professional invoice and export it as a PDF, entirely in your browser. No account, no upload, no cost.",
-    url: "https://quickzeta.com/tools/invoice-generator",
-    type: "website",
-  },
+    description: "Build a professional invoice and export it as a PDF, entirely in your browser. No account, no upload, no cost.",
+  }),
 };
 
 const FAQS = [
@@ -53,6 +52,7 @@ export default function InvoiceGeneratorPage() {
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">
       <ToolJsonLd slug="invoice-generator" title="Free Invoice Generator" description={metadata.description} />
+      <FaqJsonLd items={FAQS} />
       <header className="no-print border-b border-slate-900 bg-slate-950/80 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 md:px-8">
           <Link href="/" className="flex items-center gap-3">
@@ -74,6 +74,7 @@ export default function InvoiceGeneratorPage() {
       </header>
 
       <main className="mx-auto max-w-6xl px-4 py-8 md:px-8">
+        <Breadcrumbs slug="invoice-generator" />
         <div className="mb-6">
           <h1 className="text-2xl font-black tracking-tight text-slate-50 sm:text-3xl">
             Free Invoice Generator

@@ -2,6 +2,7 @@ import Link from "next/link";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import MemeGeneratorClient from "./MemeGeneratorClient";
+import { toolSocialMeta } from "../../lib/site-meta";
 
 export const metadata = {
   title: "Free Meme Generator — No Upload, No Watermark | QuickZeta",
@@ -15,12 +16,11 @@ export const metadata = {
     "meme creator no upload",
   ],
   alternates: { canonical: "https://quickzeta.com/tools/meme-generator" },
-  openGraph: {
+  ...toolSocialMeta({
+    slug: "meme-generator",
     title: "Free Meme Generator Online — No Upload, No Watermark",
     description: "Add captions to any image, entirely in your browser, no watermark.",
-    url: "https://quickzeta.com/tools/meme-generator",
-    type: "website",
-  },
+  }),
 };
 
 const FAQS = [

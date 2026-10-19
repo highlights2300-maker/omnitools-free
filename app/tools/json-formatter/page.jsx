@@ -2,6 +2,7 @@ import Link from "next/link";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import JsonFormatterClient from "./JsonFormatterClient";
+import { toolSocialMeta } from "../../lib/site-meta";
 
 export const metadata = {
   title: "Free JSON Formatter & Validator — No Sign Up | QuickZeta",
@@ -15,12 +16,11 @@ export const metadata = {
     "json pretty print tool",
   ],
   alternates: { canonical: "https://quickzeta.com/tools/json-formatter" },
-  openGraph: {
+  ...toolSocialMeta({
+    slug: "json-formatter",
     title: "Free JSON Formatter & Validator Online — No Sign Up",
     description: "Format, validate, and minify JSON instantly, computed entirely in your browser.",
-    url: "https://quickzeta.com/tools/json-formatter",
-    type: "website",
-  },
+  }),
 };
 
 const FAQS = [

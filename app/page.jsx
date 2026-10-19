@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import QRCode from "qrcode";
 import LogoMark from "./components/Logo";
 import AdSlot from "./components/AdSlot";
+import { organizationJsonLd } from "./lib/site-meta";
 import Link from "next/link";
 import { PDFDocument, StandardFonts, rgb, degrees } from "pdf-lib";
 import JSZip from "jszip";
@@ -785,7 +786,7 @@ function SimulatedToolRunner({ tool, onClose }) {
         <div className="border-t border-slate-800 px-6 py-3">
           <p className="flex items-center gap-1.5 text-[11px] text-slate-600">
             <Lock className="h-3 w-3" />
-            Zero-logs: nothing about this file or session is stored on our servers.
+            Nothing about this file is stored on our servers.
           </p>
         </div>
       </div>
@@ -5761,6 +5762,7 @@ export default function Page() {
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: organizationJsonLd() }} />
       <style>{`
         .input {
           background: rgb(2 6 23 / 0.6);
@@ -5808,7 +5810,7 @@ export default function Page() {
                   Quick<span className="text-amber-400">Zeta</span>
                 </span>
                 <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-slate-500">
-                  No logins · No uploads · No logs
+                  No logins · No uploads · No sign-up
                 </p>
               </div>
             </div>
@@ -5828,6 +5830,10 @@ export default function Page() {
               </span>
             </div>
           </div>
+
+          <h1 className="text-lg font-bold tracking-tight text-slate-100 sm:text-xl">
+            44+ free tools that run entirely on your own device
+          </h1>
 
           <div className="relative max-w-md">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
@@ -6014,9 +6020,6 @@ export default function Page() {
           {/* tool grid immediately; still the page's single H1 for SEO.        */}
           {/* ---------------------------------------------------------------- */}
           <section className="border-t border-slate-900 pt-10">
-            <h1 className="text-xl font-bold tracking-tight text-slate-100 sm:text-2xl">
-              44+ free tools that run entirely on your own device
-            </h1>
             <div className="mt-4 space-y-4 text-sm leading-relaxed text-slate-300">
               <p>
                 QuickZeta is a collection of free tools for working with PDFs, images, audio, and

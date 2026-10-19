@@ -2,6 +2,7 @@ import Link from "next/link";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import PdfSplitterClient from "./PdfSplitterClient";
+import { toolSocialMeta } from "../../lib/site-meta";
 
 export const metadata = {
   title: "Free PDF Splitter — Extract Pages, No Upload | QuickZeta",
@@ -15,12 +16,11 @@ export const metadata = {
     "separate pdf pages online",
   ],
   alternates: { canonical: "https://quickzeta.com/tools/pdf-splitter" },
-  openGraph: {
+  ...toolSocialMeta({
+    slug: "pdf-splitter",
     title: "Free PDF Splitter Online — Extract Pages, No Upload",
     description: "Split a PDF into separate page files entirely in your browser.",
-    url: "https://quickzeta.com/tools/pdf-splitter",
-    type: "website",
-  },
+  }),
 };
 
 const FAQS = [

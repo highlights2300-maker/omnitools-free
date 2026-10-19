@@ -2,6 +2,7 @@ import Link from "next/link";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import ColorPickerConverterClient from "./ColorPickerConverterClient";
+import { toolSocialMeta } from "../../lib/site-meta";
 
 export const metadata = {
   title: "Free Color Picker & Hex/RGB/HSL Converter Online | QuickZeta",
@@ -15,12 +16,11 @@ export const metadata = {
     "hex color picker tool",
   ],
   alternates: { canonical: "https://quickzeta.com/tools/color-picker-converter" },
-  openGraph: {
+  ...toolSocialMeta({
+    slug: "color-picker-converter",
     title: "Free Color Picker & Hex/RGB/HSL Converter Online",
     description: "Pick a color and convert instantly between HEX, RGB, and HSL, entirely in your browser.",
-    url: "https://quickzeta.com/tools/color-picker-converter",
-    type: "website",
-  },
+  }),
 };
 
 const FAQS = [

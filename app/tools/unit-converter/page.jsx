@@ -2,6 +2,7 @@ import Link from "next/link";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import UnitConverterClient from "./UnitConverterClient";
+import { toolSocialMeta } from "../../lib/site-meta";
 
 export const metadata = {
   title: "Free Unit Converter Online — Exact, No Sign Up | QuickZeta",
@@ -15,12 +16,11 @@ export const metadata = {
     "precise unit conversion tool",
   ],
   alternates: { canonical: "https://quickzeta.com/tools/unit-converter" },
-  openGraph: {
+  ...toolSocialMeta({
+    slug: "unit-converter",
     title: "Free Unit Converter Online — Exact, No Sign Up",
     description: "Convert length, weight, and temperature with exact conversion factors.",
-    url: "https://quickzeta.com/tools/unit-converter",
-    type: "website",
-  },
+  }),
 };
 
 const FAQS = [

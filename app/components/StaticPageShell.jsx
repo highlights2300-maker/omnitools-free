@@ -35,7 +35,7 @@ export default function StaticPageShell({ title, eyebrow, children }) {
 
       <footer className="border-t border-slate-900 py-8">
         <div className="mx-auto max-w-3xl px-4 text-center text-[11px] text-slate-600 md:px-8">
-          QuickZeta — no accounts, no file uploads, no tracking of your own data.
+          QuickZeta — no accounts and no file uploads. Your files and text stay on your own device.
         </div>
       </footer>
     </div>

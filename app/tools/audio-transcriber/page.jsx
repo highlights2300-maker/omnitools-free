@@ -2,6 +2,7 @@ import Link from "next/link";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import AudioTranscriberClient from "./AudioTranscriberClient";
+import { toolSocialMeta } from "../../lib/site-meta";
 
 export const metadata = {
   title: "Free Audio Transcriber & Subtitle Maker | QuickZeta",
@@ -15,12 +16,11 @@ export const metadata = {
     "transcribe audio browser",
   ],
   alternates: { canonical: "https://quickzeta.com/tools/audio-transcriber" },
-  openGraph: {
+  ...toolSocialMeta({
+    slug: "audio-transcriber",
     title: "Free Audio Transcriber & Subtitle Generator Online",
     description: "Transcribe speech to text using an AI model that runs entirely in your browser.",
-    url: "https://quickzeta.com/tools/audio-transcriber",
-    type: "website",
-  },
+  }),
 };
 
 const FAQS = [

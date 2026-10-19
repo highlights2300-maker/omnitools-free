@@ -2,6 +2,7 @@ import Link from "next/link";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import PhotoCollageClient from "./PhotoCollageClient";
+import { toolSocialMeta } from "../../lib/site-meta";
 
 export const metadata = {
   title: "Free Photo Collage Maker — No Watermark | QuickZeta",
@@ -15,12 +16,11 @@ export const metadata = {
     "collage tool no upload",
   ],
   alternates: { canonical: "https://quickzeta.com/tools/photo-collage-maker" },
-  openGraph: {
+  ...toolSocialMeta({
+    slug: "photo-collage-maker",
     title: "Free Photo Collage Maker Online — No Upload, No Watermark",
     description: "Combine up to 9 photos into one image, entirely in your browser.",
-    url: "https://quickzeta.com/tools/photo-collage-maker",
-    type: "website",
-  },
+  }),
 };
 
 const FAQS = [

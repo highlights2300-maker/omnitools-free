@@ -2,6 +2,7 @@ import Link from "next/link";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import PercentageCalculatorClient from "./PercentageCalculatorClient";
+import { toolSocialMeta } from "../../lib/site-meta";
 
 export const metadata = {
   title: "Free Percentage & Markup Calculator | QuickZeta",
@@ -15,12 +16,11 @@ export const metadata = {
     "percent of number calculator",
   ],
   alternates: { canonical: "https://quickzeta.com/tools/percentage-calculator" },
-  openGraph: {
+  ...toolSocialMeta({
+    slug: "percentage-calculator",
     title: "Free Percentage & Markup Calculator Online — No Sign Up",
     description: "Calculate percentages and markups instantly, in your browser.",
-    url: "https://quickzeta.com/tools/percentage-calculator",
-    type: "website",
-  },
+  }),
 };
 
 const FAQS = [

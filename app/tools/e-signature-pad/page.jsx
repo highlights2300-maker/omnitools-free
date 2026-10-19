@@ -2,6 +2,7 @@ import Link from "next/link";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import ESignatureClient from "./ESignatureClient";
+import { toolSocialMeta } from "../../lib/site-meta";
 
 export const metadata = {
   title: "Free Signature Pad Online – Draw & Export PNG | QuickZeta",
@@ -16,12 +17,11 @@ export const metadata = {
     "transparent signature png maker",
   ],
   alternates: { canonical: "https://quickzeta.com/tools/e-signature-pad" },
-  openGraph: {
+  ...toolSocialMeta({
+    slug: "e-signature-pad",
     title: "Free Signature Pad Online – Draw & Export PNG",
     description: "Draw a digital signature and export it as a transparent PNG, entirely in your browser.",
-    url: "https://quickzeta.com/tools/e-signature-pad",
-    type: "website",
-  },
+  }),
 };
 
 const FAQS = [

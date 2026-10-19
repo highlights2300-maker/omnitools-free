@@ -1,11 +1,21 @@
 import StaticPageShell from "../components/StaticPageShell";
 import { ShieldCheck, Zap, Lock, Layers } from "lucide-react";
+import { HOME_IMAGE, socialMeta } from "../lib/site-meta";
+import { OWNER_NAME, OWNER_COUNTRY, OWNER_BACKGROUND, LAUNCH_YEAR } from "../lib/site-config";
 
 export const metadata = {
   title: "About — QuickZeta",
   description:
     "Why QuickZeta exists, how it's built, and the philosophy behind running everything in your browser instead of on a server.",
   alternates: { canonical: "https://quickzeta.com/about" },
+  ...socialMeta({
+    title: 'About QuickZeta — Free Tools That Run in Your Browser',
+    description: 'Why QuickZeta exists and how its free tools run in your browser, so your files stay on your own device.',
+    path: "/about",
+    image: HOME_IMAGE.image,
+    imageAlt: HOME_IMAGE.imageAlt,
+  }),
+  keywords: null,
 };
 
 function H2({ children }) {
@@ -67,6 +77,19 @@ export default function AboutPage() {
         calculators, gambling features, and day-trading tools. We'd rather stay focused on the
         productivity, document, and creative tools people actually reach for day to day.
       </p>
+
+      {/* Shown only once the TODO values in app/lib/site-config.js are filled in. */}
+      {OWNER_NAME && (
+        <>
+          <H2>Who builds QuickZeta</H2>
+          <p>
+            QuickZeta is built and run by {OWNER_NAME}
+            {OWNER_COUNTRY ? `, based in ${OWNER_COUNTRY}` : ""}
+            {LAUNCH_YEAR ? `. The site launched in ${LAUNCH_YEAR}.` : "."}
+            {OWNER_BACKGROUND ? ` ${OWNER_BACKGROUND}` : ""}
+          </p>
+        </>
+      )}
 
       <H2>Get in touch</H2>
       <p>

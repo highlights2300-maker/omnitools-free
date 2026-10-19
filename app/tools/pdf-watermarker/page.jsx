@@ -2,6 +2,7 @@ import Link from "next/link";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import PdfWatermarkerClient from "./PdfWatermarkerClient";
+import { toolSocialMeta } from "../../lib/site-meta";
 
 export const metadata = {
   title: "Free PDF Watermarker — Add Text, No Upload | QuickZeta",
@@ -15,12 +16,11 @@ export const metadata = {
     "mark pdf as draft online",
   ],
   alternates: { canonical: "https://quickzeta.com/tools/pdf-watermarker" },
-  openGraph: {
+  ...toolSocialMeta({
+    slug: "pdf-watermarker",
     title: "Free PDF Watermarker Online — Add Text Watermark, No Upload",
     description: "Stamp a text watermark across every page of a PDF, entirely in your browser.",
-    url: "https://quickzeta.com/tools/pdf-watermarker",
-    type: "website",
-  },
+  }),
 };
 
 const FAQS = [

@@ -2,6 +2,7 @@ import Link from "next/link";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import ImageFormatConverterClient from "./ImageFormatConverterClient";
+import { toolSocialMeta } from "../../lib/site-meta";
 
 export const metadata = {
   title: "Free Image Converter — JPG, PNG, WebP Online | QuickZeta",
@@ -15,12 +16,11 @@ export const metadata = {
     "image converter no upload",
   ],
   alternates: { canonical: "https://quickzeta.com/tools/image-format-converter" },
-  openGraph: {
+  ...toolSocialMeta({
+    slug: "image-format-converter",
     title: "Free Image Format Converter Online — JPG, PNG, WebP",
     description: "Convert between JPG, PNG, and WebP entirely in your browser.",
-    url: "https://quickzeta.com/tools/image-format-converter",
-    type: "website",
-  },
+  }),
 };
 
 const FAQS = [

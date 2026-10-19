@@ -2,6 +2,7 @@ import Link from "next/link";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import TipCalculatorClient from "./TipCalculatorClient";
+import { toolSocialMeta } from "../../lib/site-meta";
 
 export const metadata = {
   title: "Free Tip Calculator — Split the Bill | QuickZeta",
@@ -15,12 +16,11 @@ export const metadata = {
     "bill splitter tool",
   ],
   alternates: { canonical: "https://quickzeta.com/tools/tip-calculator" },
-  openGraph: {
+  ...toolSocialMeta({
+    slug: "tip-calculator",
     title: "Free Tip Calculator Online — Split the Bill, No Sign Up",
     description: "Calculate a tip and split a bill instantly, in your browser.",
-    url: "https://quickzeta.com/tools/tip-calculator",
-    type: "website",
-  },
+  }),
 };
 
 const FAQS = [

@@ -2,6 +2,7 @@ import Link from "next/link";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import TypingSpeedTestClient from "./TypingSpeedTestClient";
+import { toolSocialMeta } from "../../lib/site-meta";
 
 export const metadata = {
   title: "Free Typing Speed Test — WPM & Accuracy | QuickZeta",
@@ -15,12 +16,11 @@ export const metadata = {
     "typing accuracy test",
   ],
   alternates: { canonical: "https://quickzeta.com/tools/typing-speed-test" },
-  openGraph: {
+  ...toolSocialMeta({
+    slug: "typing-speed-test",
     title: "Free Typing Speed Test Online — WPM & Accuracy, No Sign Up",
     description: "Test your typing speed and accuracy instantly, computed entirely in your browser.",
-    url: "https://quickzeta.com/tools/typing-speed-test",
-    type: "website",
-  },
+  }),
 };
 
 const FAQS = [

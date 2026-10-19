@@ -2,6 +2,7 @@ import Link from "next/link";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import AudioConverterClient from "./AudioConverterClient";
+import { toolSocialMeta } from "../../lib/site-meta";
 
 export const metadata = {
   title: "Free Audio Converter — MP3, WAV, OGG, No Upload | QuickZeta",
@@ -15,12 +16,11 @@ export const metadata = {
     "convert ogg audio online",
   ],
   alternates: { canonical: "https://quickzeta.com/tools/audio-converter" },
-  openGraph: {
+  ...toolSocialMeta({
+    slug: "audio-converter",
     title: "Free Audio Converter Online — MP3, WAV, OGG, No Upload",
     description: "Convert between MP3, WAV, and OGG entirely in your browser.",
-    url: "https://quickzeta.com/tools/audio-converter",
-    type: "website",
-  },
+  }),
 };
 
 const FAQS = [

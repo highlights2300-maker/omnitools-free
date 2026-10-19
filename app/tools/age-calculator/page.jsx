@@ -2,6 +2,7 @@ import Link from "next/link";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import AgeCalculatorClient from "./AgeCalculatorClient";
+import { toolSocialMeta } from "../../lib/site-meta";
 
 export const metadata = {
   title: "Free Age Calculator — Exact Age & Duration | QuickZeta",
@@ -15,12 +16,11 @@ export const metadata = {
     "how old am i calculator",
   ],
   alternates: { canonical: "https://quickzeta.com/tools/age-calculator" },
-  openGraph: {
+  ...toolSocialMeta({
+    slug: "age-calculator",
     title: "Free Age Calculator Online — Exact Age & Duration",
     description: "Find the exact age or duration between two dates, in your browser.",
-    url: "https://quickzeta.com/tools/age-calculator",
-    type: "website",
-  },
+  }),
 };
 
 const FAQS = [

@@ -2,6 +2,7 @@ import Link from "next/link";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import BackgroundRemoverClient from "./BackgroundRemoverClient";
+import { toolSocialMeta } from "../../lib/site-meta";
 
 export const metadata = {
   title: "Free Background Remover — No Upload, AI-Powered | QuickZeta",
@@ -15,12 +16,11 @@ export const metadata = {
     "background eraser no sign up",
   ],
   alternates: { canonical: "https://quickzeta.com/tools/background-remover" },
-  openGraph: {
+  ...toolSocialMeta({
+    slug: "background-remover",
     title: "Free Background Remover Online — No Upload, AI-Powered",
     description: "Remove a photo's background using an AI model that runs entirely in your browser.",
-    url: "https://quickzeta.com/tools/background-remover",
-    type: "website",
-  },
+  }),
 };
 
 const FAQS = [

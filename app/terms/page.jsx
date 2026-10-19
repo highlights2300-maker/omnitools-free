@@ -1,9 +1,17 @@
 import StaticPageShell from "../components/StaticPageShell";
+import { HOME_IMAGE, socialMeta } from "../lib/site-meta";
 
 export const metadata = {
   title: "Terms of Service — QuickZeta",
   description: "The terms for using QuickZeta's browser-based tools.",
   alternates: { canonical: "https://quickzeta.com/terms" },
+  ...socialMeta({
+    title: 'Terms of Service — QuickZeta',
+    description: "The terms for using QuickZeta's browser-based tools.",
+    path: "/terms",
+    image: HOME_IMAGE.image,
+    imageAlt: HOME_IMAGE.imageAlt,
+  }),
 };
 
 function H2({ children }) {

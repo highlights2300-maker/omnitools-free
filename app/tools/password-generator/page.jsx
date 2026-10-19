@@ -2,6 +2,7 @@ import Link from "next/link";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import PasswordGeneratorClient from "./PasswordGeneratorClient";
+import { toolSocialMeta } from "../../lib/site-meta";
 
 export const metadata = {
   title: "Free Password Generator — Strong & Secure | QuickZeta",
@@ -15,12 +16,11 @@ export const metadata = {
     "password generator with symbols",
   ],
   alternates: { canonical: "https://quickzeta.com/tools/password-generator" },
-  openGraph: {
+  ...toolSocialMeta({
+    slug: "password-generator",
     title: "Free Password Generator Online — Strong & Secure, No Sign Up",
     description: "Generate a strong, random password instantly, computed entirely in your browser.",
-    url: "https://quickzeta.com/tools/password-generator",
-    type: "website",
-  },
+  }),
 };
 
 const FAQS = [

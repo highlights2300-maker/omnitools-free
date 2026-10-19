@@ -2,6 +2,7 @@ import Link from "next/link";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import ImageCropperClient from "./ImageCropperClient";
+import { toolSocialMeta } from "../../lib/site-meta";
 
 export const metadata = {
   title: "Free Photo & Image Cropper Online – No Upload | QuickZeta",
@@ -17,12 +18,11 @@ export const metadata = {
     "crop for instagram profile picture",
   ],
   alternates: { canonical: "https://quickzeta.com/tools/image-cropper" },
-  openGraph: {
+  ...toolSocialMeta({
+    slug: "image-cropper",
     title: "Free Photo & Image Cropper Online – No Upload",
     description: "Crop and resize a photo or image to exact dimensions entirely in your browser.",
-    url: "https://quickzeta.com/tools/image-cropper",
-    type: "website",
-  },
+  }),
 };
 
 const FAQS = [

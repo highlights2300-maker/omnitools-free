@@ -1,9 +1,19 @@
 import StaticPageShell from "../components/StaticPageShell";
 import { Mail } from "lucide-react";
+import { CONTACT_EMAIL, FALLBACK_CONTACT_EMAIL } from "../lib/site-config";
+import { HOME_IMAGE, socialMeta } from "../lib/site-meta";
 
 export const metadata = {
   title: "Contact — QuickZeta",
   description: "Get in touch with the team behind QuickZeta.",
+  ...socialMeta({
+    title: 'Contact QuickZeta — Report a Bug or Suggest a Tool',
+    description: 'Email QuickZeta to report a bug, ask a question or suggest a new free browser tool.',
+    path: "/contact",
+    image: HOME_IMAGE.image,
+    imageAlt: HOME_IMAGE.imageAlt,
+  }),
+  keywords: null,
 };
 
 export default function ContactPage() {
@@ -19,15 +29,18 @@ export default function ContactPage() {
         </div>
         <div>
           <p className="text-sm font-semibold text-slate-100">Email us</p>
-          {/* TODO: replace with your real support address once your domain email is set up */}
-          <a href="mailto:highlights2300@gmail.com" className="text-sm text-amber-400 underline underline-offset-2">
-            highlights2300@gmail.com
+          {/* TODO: set CONTACT_EMAIL in app/lib/site-config.js to an address on your own domain. */}
+          <a
+            href={`mailto:${CONTACT_EMAIL || FALLBACK_CONTACT_EMAIL}`}
+            className="text-sm text-amber-400 underline underline-offset-2"
+          >
+            {CONTACT_EMAIL || FALLBACK_CONTACT_EMAIL}
           </a>
         </div>
       </div>
 
       <p className="text-slate-400">
-        We read every message, though as a small, ad-free-of-clutter operation, replies may take a few
+        We read every message, though as a small, independent operation, replies may take a few
         days.
       </p>
     </StaticPageShell>

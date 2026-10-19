@@ -2,6 +2,7 @@ import Link from "next/link";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import HashGeneratorClient from "./HashGeneratorClient";
+import { toolSocialMeta } from "../../lib/site-meta";
 
 export const metadata = {
   title: "Free Hash Generator — MD5, SHA-1, SHA-256 | QuickZeta",
@@ -15,12 +16,11 @@ export const metadata = {
     "checksum generator online",
   ],
   alternates: { canonical: "https://quickzeta.com/tools/hash-generator" },
-  openGraph: {
+  ...toolSocialMeta({
+    slug: "hash-generator",
     title: "Free Hash Generator Online — MD5, SHA-1, SHA-256, SHA-512",
     description: "Generate common hash types instantly, computed entirely in your browser.",
-    url: "https://quickzeta.com/tools/hash-generator",
-    type: "website",
-  },
+  }),
 };
 
 const FAQS = [

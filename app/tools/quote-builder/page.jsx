@@ -2,6 +2,7 @@ import Link from "next/link";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import QuoteBuilderClient from "./QuoteBuilderClient";
+import { toolSocialMeta } from "../../lib/site-meta";
 
 export const metadata = {
   title: "Free Quote Builder — No Sign Up, Instant PDF | QuickZeta",
@@ -15,12 +16,11 @@ export const metadata = {
     "print quote to pdf",
   ],
   alternates: { canonical: "https://quickzeta.com/tools/quote-builder" },
-  openGraph: {
+  ...toolSocialMeta({
+    slug: "quote-builder",
     title: "Free Quote Builder — No Sign Up, Instant PDF",
     description: "Build a professional price quote and export it as a PDF, entirely in your browser.",
-    url: "https://quickzeta.com/tools/quote-builder",
-    type: "website",
-  },
+  }),
 };
 
 const FAQS = [

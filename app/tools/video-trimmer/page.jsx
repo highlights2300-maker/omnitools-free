@@ -2,6 +2,7 @@ import Link from "next/link";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import VideoTrimmerClient from "./VideoTrimmerClient";
+import { toolSocialMeta } from "../../lib/site-meta";
 
 export const metadata = {
   title: "Free Video Trimmer Online — Cut Clips, No Upload | QuickZeta",
@@ -15,12 +16,11 @@ export const metadata = {
     "shorten video clip online",
   ],
   alternates: { canonical: "https://quickzeta.com/tools/video-trimmer" },
-  openGraph: {
+  ...toolSocialMeta({
+    slug: "video-trimmer",
     title: "Free Video Trimmer Online — Cut Clips, No Upload",
     description: "Trim a video down to the part you need entirely in your browser.",
-    url: "https://quickzeta.com/tools/video-trimmer",
-    type: "website",
-  },
+  }),
 };
 
 const FAQS = [

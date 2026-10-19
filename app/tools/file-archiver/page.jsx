@@ -2,6 +2,7 @@ import Link from "next/link";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import FileArchiverClient from "./FileArchiverClient";
+import { toolSocialMeta } from "../../lib/site-meta";
 
 export const metadata = {
   title: "Free File Archiver Online — Zip Files, No Upload | QuickZeta",
@@ -15,12 +16,11 @@ export const metadata = {
     "compress files browser",
   ],
   alternates: { canonical: "https://quickzeta.com/tools/file-archiver" },
-  openGraph: {
+  ...toolSocialMeta({
+    slug: "file-archiver",
     title: "Free File Archiver Online — Zip Files, No Upload",
     description: "Combine several files into one ZIP archive, entirely in your browser.",
-    url: "https://quickzeta.com/tools/file-archiver",
-    type: "website",
-  },
+  }),
 };
 
 const FAQS = [

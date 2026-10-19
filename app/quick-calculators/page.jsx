@@ -1,5 +1,6 @@
 import { Calculator } from "lucide-react";
 import CategoryHubShell from "../components/CategoryHubShell";
+import { CATEGORIES, socialMeta } from "../lib/site-meta";
 
 export const metadata = {
   title: "Free Online Calculators — Tip, Age, Unit & More | QuickZeta",
@@ -12,12 +13,13 @@ export const metadata = {
     "quick calculators no upload",
   ],
   alternates: { canonical: "https://quickzeta.com/quick-calculators" },
-  openGraph: {
+  ...socialMeta({
     title: "Free Online Calculators — Tip, Age, Unit & More",
     description: "Instant everyday calculations, computed entirely in your browser.",
-    url: "https://quickzeta.com/quick-calculators",
-    type: "website",
-  },
+    path: "/quick-calculators",
+    image: CATEGORIES["quick-calculators"].image,
+    imageAlt: CATEGORIES["quick-calculators"].imageAlt,
+  }),
 };
 
 const TOOLS = [

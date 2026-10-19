@@ -2,6 +2,7 @@ import Link from "next/link";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import WordCounterClient from "./WordCounterClient";
+import { toolSocialMeta } from "../../lib/site-meta";
 
 export const metadata = {
   title: "Free Word Counter — Words, Chars & Reading Time | QuickZeta",
@@ -15,12 +16,11 @@ export const metadata = {
     "sentence counter free",
   ],
   alternates: { canonical: "https://quickzeta.com/tools/word-counter" },
-  openGraph: {
+  ...toolSocialMeta({
+    slug: "word-counter",
     title: "Free Word Counter Online — Words, Characters & Reading Time",
     description: "Count words, characters, and reading time instantly, in your browser.",
-    url: "https://quickzeta.com/tools/word-counter",
-    type: "website",
-  },
+  }),
 };
 
 const FAQS = [

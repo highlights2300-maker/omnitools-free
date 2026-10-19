@@ -2,6 +2,7 @@ import Link from "next/link";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import CountdownTimerStopwatchClient from "./CountdownTimerStopwatchClient";
+import { toolSocialMeta } from "../../lib/site-meta";
 
 export const metadata = {
   title: "Free Online Timer & Stopwatch — No Sign Up | QuickZeta",
@@ -15,12 +16,11 @@ export const metadata = {
     "pomodoro timer no app",
   ],
   alternates: { canonical: "https://quickzeta.com/tools/countdown-timer-stopwatch" },
-  openGraph: {
+  ...toolSocialMeta({
+    slug: "countdown-timer-stopwatch",
     title: "Free Online Timer & Stopwatch — No Sign Up, No App",
     description: "A countdown timer and stopwatch with lap tracking and a sound alert, in your browser.",
-    url: "https://quickzeta.com/tools/countdown-timer-stopwatch",
-    type: "website",
-  },
+  }),
 };
 
 const FAQS = [

@@ -2,6 +2,7 @@ import Link from "next/link";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import ContractTemplateClient from "./ContractTemplateClient";
+import { toolSocialMeta } from "../../lib/site-meta";
 
 export const metadata = {
   title: "Free Service Agreement Template — Instant PDF | QuickZeta",
@@ -15,12 +16,11 @@ export const metadata = {
     "print contract to pdf",
   ],
   alternates: { canonical: "https://quickzeta.com/tools/contract-template-kit" },
-  openGraph: {
+  ...toolSocialMeta({
+    slug: "contract-template-kit",
     title: "Free Service Agreement Template — No Sign Up, Instant PDF",
     description: "Fill in a simple service agreement and export it as a PDF, entirely in your browser.",
-    url: "https://quickzeta.com/tools/contract-template-kit",
-    type: "website",
-  },
+  }),
 };
 
 const FAQS = [

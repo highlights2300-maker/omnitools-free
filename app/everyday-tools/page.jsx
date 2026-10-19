@@ -1,5 +1,6 @@
 import { Sparkles } from "lucide-react";
 import CategoryHubShell from "../components/CategoryHubShell";
+import { CATEGORIES, socialMeta } from "../lib/site-meta";
 
 export const metadata = {
   title: "Free Everyday Tools — Passwords, Timer & More | QuickZeta",
@@ -12,12 +13,13 @@ export const metadata = {
     "utility tools no upload",
   ],
   alternates: { canonical: "https://quickzeta.com/everyday-tools" },
-  openGraph: {
+  ...socialMeta({
     title: "Free Everyday Utilities — Password Generator, Screen Recorder & More",
     description: "Handy everyday utilities, computed and run entirely in your browser.",
-    url: "https://quickzeta.com/everyday-tools",
-    type: "website",
-  },
+    path: "/everyday-tools",
+    image: CATEGORIES["everyday-tools"].image,
+    imageAlt: CATEGORIES["everyday-tools"].imageAlt,
+  }),
 };
 
 const TOOLS = [

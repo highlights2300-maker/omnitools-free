@@ -2,6 +2,7 @@ import Link from "next/link";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import LoremIpsumGeneratorClient from "./LoremIpsumGeneratorClient";
+import { toolSocialMeta } from "../../lib/site-meta";
 
 export const metadata = {
   title: "Free Lorem Ipsum Generator Online — No Sign Up | QuickZeta",
@@ -15,12 +16,11 @@ export const metadata = {
     "filler text generator",
   ],
   alternates: { canonical: "https://quickzeta.com/tools/lorem-ipsum-generator" },
-  openGraph: {
+  ...toolSocialMeta({
+    slug: "lorem-ipsum-generator",
     title: "Free Lorem Ipsum Generator Online — No Sign Up",
     description: "Generate placeholder Lorem Ipsum text instantly, in your browser.",
-    url: "https://quickzeta.com/tools/lorem-ipsum-generator",
-    type: "website",
-  },
+  }),
 };
 
 const FAQS = [

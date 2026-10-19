@@ -1,5 +1,6 @@
 import { Briefcase } from "lucide-react";
 import CategoryHubShell from "../components/CategoryHubShell";
+import { CATEGORIES, socialMeta } from "../lib/site-meta";
 
 export const metadata = {
   title: "Free Business Templates — Invoice, Quote & More | QuickZeta",
@@ -12,12 +13,13 @@ export const metadata = {
     "freelancer templates no upload",
   ],
   alternates: { canonical: "https://quickzeta.com/business-kits" },
-  openGraph: {
+  ...socialMeta({
     title: "Free Business Templates Online — Invoice, Quote & More",
     description: "Create professional business documents entirely in your browser.",
-    url: "https://quickzeta.com/business-kits",
-    type: "website",
-  },
+    path: "/business-kits",
+    image: CATEGORIES["business-kits"].image,
+    imageAlt: CATEGORIES["business-kits"].imageAlt,
+  }),
 };
 
 const TOOLS = [

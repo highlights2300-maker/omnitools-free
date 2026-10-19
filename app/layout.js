@@ -2,6 +2,7 @@ import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import ServiceWorkerRegister from "./components/ServiceWorkerRegister";
 import NetworkTrustWidget from "./components/NetworkTrustWidget";
+import { HOME_IMAGE, socialMeta } from "./lib/site-meta";
 
 export const metadata = {
   metadataBase: new URL("https://quickzeta.com"),
@@ -21,19 +22,14 @@ export const metadata = {
     "no login tools",
     "client-side tools",
   ],
-  openGraph: {
+  ...socialMeta({
     title: "QuickZeta — Free Online Tools, No Uploads, No Logins",
     description:
       "44 free document, image and business tools that run in your browser. Your files are never uploaded.",
-    url: "https://quickzeta.com",
-    siteName: "QuickZeta",
-    type: "website",
-  },
-  twitter: {
-    card: "summary",
-    title: "QuickZeta",
-    description: "44 free tools that run in your browser. No file uploads, no logins.",
-  },
+    path: "",
+    image: HOME_IMAGE.image,
+    imageAlt: HOME_IMAGE.imageAlt,
+  }),
   icons: {
     icon: [
       { url: "/icon-192.png", sizes: "192x192", type: "image/png" },

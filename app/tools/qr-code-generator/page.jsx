@@ -2,6 +2,7 @@ import Link from "next/link";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import QrCodeGeneratorClient from "./QrCodeGeneratorClient";
+import { toolSocialMeta } from "../../lib/site-meta";
 
 export const metadata = {
   title: "Free QR Code Generator — No Sign Up, No Expiry | QuickZeta",
@@ -15,12 +16,11 @@ export const metadata = {
     "generate qr code for link free",
   ],
   alternates: { canonical: "https://quickzeta.com/tools/qr-code-generator" },
-  openGraph: {
+  ...toolSocialMeta({
+    slug: "qr-code-generator",
     title: "Free QR Code Generator Online — No Sign Up, No Expiry",
     description: "Create a QR code entirely in your browser — for a link, text, or Wi-Fi network.",
-    url: "https://quickzeta.com/tools/qr-code-generator",
-    type: "website",
-  },
+  }),
 };
 
 const FAQS = [

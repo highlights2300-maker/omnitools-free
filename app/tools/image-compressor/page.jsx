@@ -2,6 +2,7 @@ import Link from "next/link";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import ImageCompressorClient from "./ImageCompressorClient";
+import { toolSocialMeta } from "../../lib/site-meta";
 
 export const metadata = {
   title: "Free Image Compressor — No Upload, Instant | QuickZeta",
@@ -15,12 +16,11 @@ export const metadata = {
     "image compressor no sign up",
   ],
   alternates: { canonical: "https://quickzeta.com/tools/image-compressor" },
-  openGraph: {
+  ...toolSocialMeta({
+    slug: "image-compressor",
     title: "Free Image Compressor Online — No Upload, Instant Results",
     description: "Compress images entirely in your browser. Nothing is ever uploaded to a server.",
-    url: "https://quickzeta.com/tools/image-compressor",
-    type: "website",
-  },
+  }),
 };
 
 const FAQS = [

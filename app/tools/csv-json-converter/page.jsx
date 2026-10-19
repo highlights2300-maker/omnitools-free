@@ -2,6 +2,7 @@ import Link from "next/link";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import CsvJsonConverterClient from "./CsvJsonConverterClient";
+import { toolSocialMeta } from "../../lib/site-meta";
 
 export const metadata = {
   title: "Free CSV to JSON Converter Online — No Upload | QuickZeta",
@@ -15,12 +16,11 @@ export const metadata = {
     "data format converter online",
   ],
   alternates: { canonical: "https://quickzeta.com/tools/csv-json-converter" },
-  openGraph: {
+  ...toolSocialMeta({
+    slug: "csv-json-converter",
     title: "Free CSV to JSON Converter Online — No Upload",
     description: "Convert between CSV and JSON entirely in your browser.",
-    url: "https://quickzeta.com/tools/csv-json-converter",
-    type: "website",
-  },
+  }),
 };
 
 const FAQS = [

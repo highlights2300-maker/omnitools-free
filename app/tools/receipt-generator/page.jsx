@@ -2,6 +2,7 @@ import Link from "next/link";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import ReceiptGeneratorClient from "./ReceiptGeneratorClient";
+import { toolSocialMeta } from "../../lib/site-meta";
 
 export const metadata = {
   title: "Free Receipt Generator — No Sign Up, Instant PDF | QuickZeta",
@@ -15,12 +16,11 @@ export const metadata = {
     "print receipt to pdf",
   ],
   alternates: { canonical: "https://quickzeta.com/tools/receipt-generator" },
-  openGraph: {
+  ...toolSocialMeta({
+    slug: "receipt-generator",
     title: "Free Receipt Generator — No Sign Up, Instant PDF",
     description: "Create a simple payment receipt and export it as a PDF, entirely in your browser.",
-    url: "https://quickzeta.com/tools/receipt-generator",
-    type: "website",
-  },
+  }),
 };
 
 const FAQS = [

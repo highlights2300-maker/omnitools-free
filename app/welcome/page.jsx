@@ -1,11 +1,19 @@
 import Link from "next/link";
 import { ShieldCheck, Lock, Zap, ArrowRight } from "lucide-react";
 import LogoMark from "../components/Logo";
+import { HOME_IMAGE, socialMeta } from "../lib/site-meta";
 
 export const metadata = {
   title: "QuickZeta — Remove Any Photo's Background, Free & Instant",
   description: "Cut the background out of any photo in seconds. No sign up, no upload, nothing watermarked.",
   robots: { index: false, follow: true }, // dedicated ad landing page — not meant for organic search
+  ...socialMeta({
+    title: "QuickZeta — Remove Any Photo's Background, Free & Instant",
+    description: 'Cut the background out of any photo in seconds. No sign up, no upload, nothing watermarked.',
+    path: "/welcome",
+    image: HOME_IMAGE.image,
+    imageAlt: HOME_IMAGE.imageAlt,
+  }),
 };
 
 function BeforeAfterSvg() {

@@ -1,5 +1,6 @@
 import { FileStack } from "lucide-react";
 import CategoryHubShell from "../components/CategoryHubShell";
+import { CATEGORIES, socialMeta } from "../lib/site-meta";
 
 export const metadata = {
   title: "Free PDF & Document Tools — Merge, Split, Count | QuickZeta",
@@ -12,12 +13,13 @@ export const metadata = {
     "document tools no sign up",
   ],
   alternates: { canonical: "https://quickzeta.com/document-desk" },
-  openGraph: {
+  ...socialMeta({
     title: "Free Document Tools Online — PDF, Word Count & More",
     description: "Merge, split, compress, and edit documents entirely in your browser.",
-    url: "https://quickzeta.com/document-desk",
-    type: "website",
-  },
+    path: "/document-desk",
+    image: CATEGORIES["document-desk"].image,
+    imageAlt: CATEGORIES["document-desk"].imageAlt,
+  }),
 };
 
 const TOOLS = [

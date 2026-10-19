@@ -1,5 +1,6 @@
 import { Camera } from "lucide-react";
 import CategoryHubShell from "../components/CategoryHubShell";
+import { CATEGORIES, socialMeta } from "../lib/site-meta";
 
 export const metadata = {
   title: "Free Image, Video & Audio Tools Online | QuickZeta",
@@ -12,12 +13,13 @@ export const metadata = {
     "media tools no sign up",
   ],
   alternates: { canonical: "https://quickzeta.com/media-studio" },
-  openGraph: {
+  ...socialMeta({
     title: "Free Image, Video & Audio Tools Online",
     description: "Compress, crop, convert, and edit media entirely in your browser.",
-    url: "https://quickzeta.com/media-studio",
-    type: "website",
-  },
+    path: "/media-studio",
+    image: CATEGORIES["media-studio"].image,
+    imageAlt: CATEGORIES["media-studio"].imageAlt,
+  }),
 };
 
 const TOOLS = [
@@ -31,6 +33,9 @@ const TOOLS = [
   { name: "Photo Collage Maker", desc: "Arrange several photos into one grid layout.", href: "/tools/photo-collage-maker" },
   { name: "Image Format Converter", desc: "Convert between JPG, PNG, WebP and more.", href: "/tools/image-format-converter" },
   { name: "GIF Maker", desc: "Turn a sequence of photos into a looping GIF.", href: "/tools/gif-maker" },
+  { name: "Video Slideshow Maker", desc: "Turn photos into a video with music & transitions.", href: "/tools/video-slideshow-maker" },
+  { name: "Audio Noise Remover & Enhancer", desc: "Reduce background hiss and even out volume.", href: "/tools/audio-noise-remover" },
+  { name: "Audio Transcriber & Subtitle Generator", desc: "Transcribe speech to text and generate SRT subtitles.", href: "/tools/audio-transcriber" },
 ];
 
 export default function MediaStudioPage() {

@@ -2,6 +2,7 @@ import Link from "next/link";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import TextCaseConverterClient from "./TextCaseConverterClient";
+import { toolSocialMeta } from "../../lib/site-meta";
 
 export const metadata = {
   title: "Free Text Case Converter — UPPER, camelCase, etc | QuickZeta",
@@ -15,12 +16,11 @@ export const metadata = {
     "snake case converter no sign up",
   ],
   alternates: { canonical: "https://quickzeta.com/tools/text-case-converter" },
-  openGraph: {
+  ...toolSocialMeta({
+    slug: "text-case-converter",
     title: "Free Text Case Converter Online — UPPERCASE, camelCase & More",
     description: "Convert text between common case formats instantly, in your browser.",
-    url: "https://quickzeta.com/tools/text-case-converter",
-    type: "website",
-  },
+  }),
 };
 
 const FAQS = [

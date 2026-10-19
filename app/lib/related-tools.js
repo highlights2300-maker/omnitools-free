@@ -75,7 +75,7 @@ export const RELATED_TOOLS = {
   "pdf-watermarker": ["pdf-compressor", "pdf-merger", "e-signature-pad"],
   "csv-json-converter": ["json-formatter", "text-diff-checker", "hash-generator"],
 
-  "image-compressor": ["image-cropper", "image-format-converter", "background-remover"],
+  "image-compressor": ["image-cropper", "image-format-converter", "background-remover", "pdf-compressor"],
   "image-cropper": ["image-compressor", "image-format-converter", "photo-collage-maker"],
   "video-trimmer": ["video-slideshow-maker", "gif-maker", "audio-converter", "screen-recorder"],
   "audio-converter": ["video-trimmer", "text-to-speech", "audio-noise-remover"],

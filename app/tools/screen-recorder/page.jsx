@@ -2,6 +2,7 @@ import Link from "next/link";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import ScreenRecorderClient from "./ScreenRecorderClient";
+import { toolSocialMeta } from "../../lib/site-meta";
 
 export const metadata = {
   title: "Free Screen Recorder — No Download, No Sign Up | QuickZeta",
@@ -15,12 +16,11 @@ export const metadata = {
     "record tab or window online",
   ],
   alternates: { canonical: "https://quickzeta.com/tools/screen-recorder" },
-  openGraph: {
+  ...toolSocialMeta({
+    slug: "screen-recorder",
     title: "Free Screen Recorder Online — No Download, No Sign Up",
     description: "Record your screen, a window, or a tab entirely in your browser. Nothing is uploaded.",
-    url: "https://quickzeta.com/tools/screen-recorder",
-    type: "website",
-  },
+  }),
 };
 
 const FAQS = [

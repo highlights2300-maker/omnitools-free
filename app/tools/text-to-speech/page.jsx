@@ -2,6 +2,7 @@ import Link from "next/link";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import TextToSpeechClient from "./TextToSpeechClient";
+import { toolSocialMeta } from "../../lib/site-meta";
 
 export const metadata = {
   title: "Free Text to Speech — No Sign Up, No Download | QuickZeta",
@@ -15,12 +16,11 @@ export const metadata = {
     "text to voice converter free",
   ],
   alternates: { canonical: "https://quickzeta.com/tools/text-to-speech" },
-  openGraph: {
+  ...toolSocialMeta({
+    slug: "text-to-speech",
     title: "Free Text to Speech Online — No Sign Up, No Download",
     description: "Convert text to natural speech instantly, using your browser's own speech engine.",
-    url: "https://quickzeta.com/tools/text-to-speech",
-    type: "website",
-  },
+  }),
 };
 
 const FAQS = [

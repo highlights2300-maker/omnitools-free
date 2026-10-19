@@ -2,6 +2,7 @@ import Link from "next/link";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import GifMakerClient from "./GifMakerClient";
+import { toolSocialMeta } from "../../lib/site-meta";
 
 export const metadata = {
   title: "Free GIF Maker — Photos to Looping GIF | QuickZeta",
@@ -15,12 +16,11 @@ export const metadata = {
     "make gif from images",
   ],
   alternates: { canonical: "https://quickzeta.com/tools/gif-maker" },
-  openGraph: {
+  ...toolSocialMeta({
+    slug: "gif-maker",
     title: "Free GIF Maker Online — Photos to Looping GIF, No Upload",
     description: "Turn a sequence of photos into a looping GIF, entirely in your browser.",
-    url: "https://quickzeta.com/tools/gif-maker",
-    type: "website",
-  },
+  }),
 };
 
 const FAQS = [

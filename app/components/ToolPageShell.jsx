@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowLeft, ShieldCheck, Lock, Zap } from "lucide-react";
 import LogoMark from "./Logo";
+import { CATEGORIES, TOOL_CATEGORY } from "../lib/site-meta";
+import { TOOL_CATALOG } from "../lib/related-tools";
 
 const SITE = "https://quickzeta.com";
 
@@ -8,6 +10,8 @@ const SITE = "https://quickzeta.com";
 // Only facts that are true for every tool: free to use, runs in the browser. No ratings or reviews.
 function toolJsonLd({ slug, title, description }) {
   const url = `${SITE}/tools/${slug}`;
+  const cat = CATEGORIES[TOOL_CATEGORY[slug]];
+  const toolName = TOOL_CATALOG[slug]?.name || title;
   return [
     {
       "@context": "https://schema.org",
@@ -15,8 +19,8 @@ function toolJsonLd({ slug, title, description }) {
       name: title,
       url,
       description,
-      applicationCategory: "UtilitiesApplication",
-      operatingSystem: "Any (runs in a web browser)",
+      applicationCategory: cat?.appCategory || "UtilitiesApplication",
+      operatingSystem: "Any (runs in browser)",
       isAccessibleForFree: true,
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
       publisher: { "@type": "Organization", name: "QuickZeta", url: SITE },
@@ -25,11 +29,58 @@ function toolJsonLd({ slug, title, description }) {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "QuickZeta", item: SITE },
-        { "@type": "ListItem", position: 2, name: title, item: url },
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE },
+        ...(cat ? [{ "@type": "ListItem", position: 2, name: cat.name, item: `${SITE}${cat.href}` }] : []),
+        { "@type": "ListItem", position: cat ? 3 : 2, name: toolName, item: url },
       ],
     },
   ];
+}
+
+// Visible breadcrumb that matches the BreadcrumbList above: Home > Category > Tool.
+export function Breadcrumbs({ slug }) {
+  const cat = CATEGORIES[TOOL_CATEGORY[slug]];
+  const toolName = TOOL_CATALOG[slug]?.name;
+  if (!toolName) return null;
+  return (
+    <nav aria-label="Breadcrumb" className="no-print mb-3 text-xs text-slate-500">
+      <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
+        <li>
+          <Link href="/" className="hover:text-slate-300">Home</Link>
+        </li>
+        {cat && (
+          <>
+            <li aria-hidden="true">/</li>
+            <li>
+              <Link href={cat.href} className="hover:text-slate-300">{cat.name}</Link>
+            </li>
+          </>
+        )}
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" className="text-slate-300">{toolName}</li>
+      </ol>
+    </nav>
+  );
+}
+
+// FAQPage structured data built from the very same items shown on the page, word for word.
+export function FaqJsonLd({ items }) {
+  if (!items?.length) return null;
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((i) => ({
+      "@type": "Question",
+      name: i.q,
+      acceptedAnswer: { "@type": "Answer", text: i.a },
+    })),
+  };
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
+    />
+  );
 }
 
 export function ToolJsonLd({ slug, title, description }) {
@@ -69,6 +120,7 @@ export default function ToolPageShell({ title, subtitle, badges, children, artic
       </header>
 
       <main className="mx-auto max-w-6xl px-4 py-8 md:px-8">
+        {slug && <Breadcrumbs slug={slug} />}
         <div className="mb-6">
           <h1 className="text-2xl font-black tracking-tight text-slate-50 sm:text-3xl">{title}</h1>
           {subtitle && <p className="mt-2 max-w-2xl text-sm text-slate-400">{subtitle}</p>}
@@ -119,6 +171,7 @@ export default function ToolPageShell({ title, subtitle, badges, children, artic
 export function FaqBlock({ items }) {
   return (
     <section>
+      <FaqJsonLd items={items} />
       <h2 className="text-lg font-semibold text-slate-100">Frequently asked questions</h2>
       <div className="mt-3 divide-y divide-slate-900">
         {items.map((item) => (

@@ -2,6 +2,7 @@ import Link from "next/link";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import TextDiffCheckerClient from "./TextDiffCheckerClient";
+import { toolSocialMeta } from "../../lib/site-meta";
 
 export const metadata = {
   title: "Free Text Diff Checker — Compare Two Texts | QuickZeta",
@@ -15,12 +16,11 @@ export const metadata = {
     "diff checker online no upload",
   ],
   alternates: { canonical: "https://quickzeta.com/tools/text-diff-checker" },
-  openGraph: {
+  ...toolSocialMeta({
+    slug: "text-diff-checker",
     title: "Free Text Diff Checker Online — Compare Two Texts",
     description: "Compare two blocks of text and see exactly what changed, instantly in your browser.",
-    url: "https://quickzeta.com/tools/text-diff-checker",
-    type: "website",
-  },
+  }),
 };
 
 const FAQS = [

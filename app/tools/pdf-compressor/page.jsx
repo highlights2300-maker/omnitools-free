@@ -2,6 +2,7 @@ import Link from "next/link";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import PdfCompressorClient from "./PdfCompressorClient";
+import { toolSocialMeta } from "../../lib/site-meta";
 
 export const metadata = {
   title: "Free PDF Compressor — Shrink Size, No Upload | QuickZeta",
@@ -15,12 +16,11 @@ export const metadata = {
     "pdf size reducer online",
   ],
   alternates: { canonical: "https://quickzeta.com/tools/pdf-compressor" },
-  openGraph: {
+  ...toolSocialMeta({
+    slug: "pdf-compressor",
     title: "Free PDF Compressor Online — Shrink File Size, No Upload",
     description: "Compress a PDF to a smaller file size entirely in your browser.",
-    url: "https://quickzeta.com/tools/pdf-compressor",
-    type: "website",
-  },
+  }),
 };
 
 const FAQS = [

@@ -1,10 +1,18 @@
 import StaticPageShell from "../components/StaticPageShell";
+import { HOME_IMAGE, socialMeta } from "../lib/site-meta";
 
 export const metadata = {
   title: "Privacy Policy — QuickZeta",
   description:
     "How QuickZeta handles your data: what we don't collect, what our advertising and analytics partners do, and your choices.",
   alternates: { canonical: "https://quickzeta.com/privacy" },
+  ...socialMeta({
+    title: 'Privacy Policy — QuickZeta',
+    description: "How QuickZeta handles your data: what we don't collect, what our advertising and analytics partners do, and your choices.",
+    path: "/privacy",
+    image: HOME_IMAGE.image,
+    imageAlt: HOME_IMAGE.imageAlt,
+  }),
 };
 
 function H2({ children }) {

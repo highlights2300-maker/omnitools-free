@@ -2,6 +2,7 @@ import Link from "next/link";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import TimesheetCalculatorClient from "./TimesheetCalculatorClient";
+import { toolSocialMeta } from "../../lib/site-meta";
 
 export const metadata = {
   title: "Free Timesheet Calculator — Hours & Pay | QuickZeta",
@@ -15,12 +16,11 @@ export const metadata = {
     "hourly pay calculator",
   ],
   alternates: { canonical: "https://quickzeta.com/tools/timesheet-calculator" },
-  openGraph: {
+  ...toolSocialMeta({
+    slug: "timesheet-calculator",
     title: "Free Timesheet Calculator Online — Hours & Pay, No Sign Up",
     description: "Add up hours worked and pay for the week instantly, in your browser.",
-    url: "https://quickzeta.com/tools/timesheet-calculator",
-    type: "website",
-  },
+  }),
 };
 
 const FAQS = [

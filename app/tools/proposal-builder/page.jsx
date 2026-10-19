@@ -2,6 +2,7 @@ import Link from "next/link";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import ProposalBuilderClient from "./ProposalBuilderClient";
+import { toolSocialMeta } from "../../lib/site-meta";
 
 export const metadata = {
   title: "Free Proposal Builder — No Sign Up, Instant PDF | QuickZeta",
@@ -15,12 +16,11 @@ export const metadata = {
     "business proposal maker online",
   ],
   alternates: { canonical: "https://quickzeta.com/tools/proposal-builder" },
-  openGraph: {
+  ...toolSocialMeta({
+    slug: "proposal-builder",
     title: "Free Proposal Builder — No Sign Up, Instant PDF",
     description: "Draft a clean project proposal and export it as a PDF, entirely in your browser.",
-    url: "https://quickzeta.com/tools/proposal-builder",
-    type: "website",
-  },
+  }),
 };
 
 const FAQS = [
