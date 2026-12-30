@@ -29,7 +29,7 @@ export default function ContactPage() {
         </div>
         <div>
           <p className="text-sm font-semibold text-slate-100">Email us</p>
-          {/* TODO: set CONTACT_EMAIL in app/lib/site-config.js to an address on your own domain. */}
+          {/* OWNER INPUT: set CONTACT_EMAIL in app/lib/site-config.js to an address on your own domain. */}
           <a
             href={`mailto:${CONTACT_EMAIL || FALLBACK_CONTACT_EMAIL}`}
             className="text-sm text-amber-400 underline underline-offset-2"

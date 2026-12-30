@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { alternatesFor } from "../../lib/i18n/index.mjs";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import AudioTranscriberClient from "./AudioTranscriberClient";
@@ -15,7 +16,7 @@ export const metadata = {
     "generate srt file online",
     "transcribe audio browser",
   ],
-  alternates: { canonical: "https://quickzeta.com/tools/audio-transcriber" },
+  alternates: alternatesFor("/tools/audio-transcriber"),
   ...toolSocialMeta({
     slug: "audio-transcriber",
     title: "Free Audio Transcriber & Subtitle Generator Online",

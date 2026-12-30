@@ -1,5 +1,6 @@
 "use client";
 
+import { rejectFile } from "../../lib/limits.mjs";
 import { useState } from "react";
 import { Wand2, Loader2, Download, Volume2 } from "lucide-react";
 
@@ -82,6 +83,7 @@ function normalizePeak(samples, targetPeak = 0.95) {
 }
 
 export default function AudioNoiseRemoverClient() {
+  const [pickError, setPickError] = useState(null);
   const [file, setFile] = useState(null);
   const [originalUrl, setOriginalUrl] = useState(null);
   const [strength, setStrength] = useState(0.6);
@@ -91,7 +93,10 @@ export default function AudioNoiseRemoverClient() {
   const [error, setError] = useState(null);
 
   const onPickFile = (f) => {
-    if (!f || !f.type.startsWith("audio/")) return;
+    if (!f) return;
+    const why = rejectFile(f, "audio");
+    if (why) { setPickError(why); return; }
+    setPickError(null);
     setFile(f);
     setOriginalUrl(URL.createObjectURL(f));
     setResultUrl(null);
@@ -115,8 +120,14 @@ export default function AudioNoiseRemoverClient() {
         decoded.length,
         decoded.sampleRate
       );
+      // The gate runs FIRST, on the original levels. (It used to run after the compressor, whose automatic make-up
+      // gain lifted quiet hiss above the gate threshold, so the strength slider changed nothing.)
+      const gated = offlineCtx.createBuffer(decoded.numberOfChannels, decoded.length, decoded.sampleRate);
+      for (let ch = 0; ch < decoded.numberOfChannels; ch++) {
+        gated.copyToChannel(applyNoiseGate(decoded.getChannelData(ch), decoded.sampleRate, -32, strength), ch);
+      }
       const source = offlineCtx.createBufferSource();
-      source.buffer = decoded;
+      source.buffer = gated;
 
       const highpass = offlineCtx.createBiquadFilter();
       highpass.type = "highpass";
@@ -136,12 +147,11 @@ export default function AudioNoiseRemoverClient() {
 
       const rendered = await offlineCtx.startRendering();
 
-      // Then apply the tested noise gate + normalization directly on the
+      // Then apply normalization directly on the
       // rendered PCM data, per channel.
       const processedChannels = [];
       for (let ch = 0; ch < rendered.numberOfChannels; ch++) {
         let data = rendered.getChannelData(ch);
-        data = applyNoiseGate(data, rendered.sampleRate, -32, strength);
         if (boostVolume) data = normalizePeak(data);
         processedChannels.push(data);
       }
@@ -181,6 +191,7 @@ export default function AudioNoiseRemoverClient() {
 
   return (
     <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
+      {pickError && !file && <p role="alert" className="mb-3 text-xs text-red-400">{pickError}</p>}
       {!file ? (
         <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-700 bg-slate-950/40 px-6 py-16 text-center transition hover:border-violet-400/40">
           <Wand2 className="mb-3 h-9 w-9 text-slate-600" />

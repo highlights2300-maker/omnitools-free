@@ -21,9 +21,13 @@ export default function QrCodeGeneratorClient() {
     if (mode === "link") return link.trim();
     if (mode === "text") return text;
     const { ssid, password, encryption } = wifi;
-    return `WIFI:T:${encryption};S:${ssid};P:${password};;`;
+    // Per the WIFI: QR convention, \ ; , : " must be backslash-escaped inside values.
+    const esc = (v) => String(v).replace(/([\\;,:"])/g, "\\$1");
+    const t = encryption === "nopass" ? "nopass" : encryption;
+    return `WIFI:T:${t};S:${esc(ssid)};P:${t === "nopass" ? "" : esc(password)};;`;
   }, [mode, link, text, wifi]);
 
+  /* eslint-disable react-hooks/set-state-in-effect -- async QR render; clears stale image when input empties */
   useEffect(() => {
     if (!payload) {
       setDataUrl(null);
@@ -44,6 +48,7 @@ export default function QrCodeGeneratorClient() {
       cancelled = true;
     };
   }, [payload]);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   const download = () => {
     if (!dataUrl) return;

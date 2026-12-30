@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { alternatesFor } from "../../lib/i18n/index.mjs";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import AudioConverterClient from "./AudioConverterClient";
@@ -15,7 +16,7 @@ export const metadata = {
     "wav to mp3 online no sign up",
     "convert ogg audio online",
   ],
-  alternates: { canonical: "https://quickzeta.com/tools/audio-converter" },
+  alternates: alternatesFor("/tools/audio-converter"),
   ...toolSocialMeta({
     slug: "audio-converter",
     title: "Free Audio Converter Online — MP3, WAV, OGG, No Upload",

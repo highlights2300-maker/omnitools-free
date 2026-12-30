@@ -1,4 +1,5 @@
 import { Briefcase } from "lucide-react";
+import { alternatesFor } from "../lib/i18n/index.mjs";
 import CategoryHubShell from "../components/CategoryHubShell";
 import { CATEGORIES, socialMeta } from "../lib/site-meta";
 
@@ -12,7 +13,7 @@ export const metadata = {
     "business card contract template free",
     "freelancer templates no upload",
   ],
-  alternates: { canonical: "https://quickzeta.com/business-kits" },
+  alternates: alternatesFor("/business-kits"),
   ...socialMeta({
     title: "Free Business Templates Online — Invoice, Quote & More",
     description: "Create professional business documents entirely in your browser.",

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { alternatesFor } from "../../lib/i18n/index.mjs";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import PasswordGeneratorClient from "./PasswordGeneratorClient";
@@ -15,7 +16,7 @@ export const metadata = {
     "generate secure password free",
     "password generator with symbols",
   ],
-  alternates: { canonical: "https://quickzeta.com/tools/password-generator" },
+  alternates: alternatesFor("/tools/password-generator"),
   ...toolSocialMeta({
     slug: "password-generator",
     title: "Free Password Generator Online — Strong & Secure, No Sign Up",

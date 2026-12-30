@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { alternatesFor } from "../../lib/i18n/index.mjs";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import ImageFormatConverterClient from "./ImageFormatConverterClient";
@@ -15,7 +16,7 @@ export const metadata = {
     "png to jpg converter online",
     "image converter no upload",
   ],
-  alternates: { canonical: "https://quickzeta.com/tools/image-format-converter" },
+  alternates: alternatesFor("/tools/image-format-converter"),
   ...toolSocialMeta({
     slug: "image-format-converter",
     title: "Free Image Format Converter Online — JPG, PNG, WebP",

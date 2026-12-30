@@ -1,7 +1,9 @@
 "use client";
 
+import { canvasTaintMessage } from "../../lib/canvas-export.mjs";
 import { useEffect, useRef, useState } from "react";
 import { ImagePlus, Loader2, FileOutput } from "lucide-react";
+import { checkFileSize, checkImageDims } from "../../lib/limits.mjs";
 
 const inputClass =
   "h-12 w-full rounded-lg border border-slate-800 bg-slate-950/60 px-3 text-sm text-slate-100 outline-none transition focus:border-amber-400/50";
@@ -13,15 +15,35 @@ export default function MemeGeneratorClient() {
   const [topText, setTopText] = useState("TOP TEXT");
   const [bottomText, setBottomText] = useState("BOTTOM TEXT");
   const [outUrl, setOutUrl] = useState(null);
+  const [builtKey, setBuiltKey] = useState("");
+  // Download is only allowed for the output that was built from the captions currently on screen.
+  const settingsKey = JSON.stringify([imageUrl, natural.w, natural.h, topText, bottomText]);
+  const stale = builtKey !== settingsKey;
   const fileInputRef = useRef(null);
+  const [error, setError] = useState(null);
 
+  const reset = () => {
+    setFile(null);
+    setImageUrl((u) => { if (u) URL.revokeObjectURL(u); return null; });
+    setOutUrl((u) => { if (u) URL.revokeObjectURL(u); return null; });
+    setNatural({ w: 0, h: 0 });
+  };
   const onPickFile = (f) => {
-    if (!f || !f.type.startsWith("image/")) return;
-    setFile(f);
+    if (!f) return;
+    setError(null);
+    if (!f.type.startsWith("image/")) { setError("That is not an image file. Choose a PNG, JPG, WebP or GIF picture."); return; }
+    const tooBig = checkFileSize(f, "image");
+    if (tooBig) { setError(tooBig); return; }
     const url = URL.createObjectURL(f);
-    setImageUrl(url);
     const img = new Image();
-    img.onload = () => setNatural({ w: img.naturalWidth, h: img.naturalHeight });
+    img.onload = () => {
+      const bad = checkImageDims(img.naturalWidth, img.naturalHeight);
+      if (bad) { URL.revokeObjectURL(url); setError(bad); return; }
+      setFile(f);
+      setImageUrl(url);
+      setNatural({ w: img.naturalWidth, h: img.naturalHeight });
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); setError("That file could not be read as an image. It may be damaged or in an unsupported format."); };
     img.src = url;
   };
 
@@ -52,19 +74,22 @@ export default function MemeGeneratorClient() {
       drawCaption(topText, fontSize * 1.1);
       drawCaption(bottomText, natural.h - fontSize * 0.4);
 
+      const taint = canvasTaintMessage(canvas);
+      if (taint) { setError(taint); return; }
       canvas.toBlob((blob) => {
         if (!blob) return;
         setOutUrl((prev) => {
           if (prev) URL.revokeObjectURL(prev);
           return URL.createObjectURL(blob);
         });
+        setBuiltKey(settingsKey);
       }, "image/png");
     };
     img.src = imageUrl;
-  }, [file, imageUrl, natural, topText, bottomText]);
+  }, [file, imageUrl, natural, topText, bottomText, settingsKey]);
 
   const download = () => {
-    if (!outUrl) return;
+    if (!outUrl || stale) return;
     const a = document.createElement("a");
     a.href = outUrl;
     a.download = "meme.png";
@@ -91,8 +116,9 @@ export default function MemeGeneratorClient() {
             type="file"
             accept="image/*"
             className="hidden"
-            onChange={(e) => onPickFile(e.target.files?.[0])}
+            onChange={(e) => { onPickFile(e.target.files?.[0]); e.target.value = ""; }}
           />
+          {error && <p role="alert" className="mt-4 max-w-md text-xs text-red-400">{error}</p>}
         </div>
       ) : (
         <div>
@@ -120,18 +146,14 @@ export default function MemeGeneratorClient() {
           <div className="mt-4 flex flex-wrap gap-3">
             <button
               onClick={download}
-              disabled={!outUrl}
+              disabled={!outUrl || stale}
               className="inline-flex h-12 items-center gap-2 rounded-lg bg-amber-400 px-5 text-sm font-semibold text-slate-950 transition hover:bg-amber-300 disabled:cursor-not-allowed disabled:opacity-40"
             >
               <FileOutput className="h-4 w-4" />
               Download PNG
             </button>
             <button
-              onClick={() => {
-                setFile(null);
-                setImageUrl(null);
-                setOutUrl(null);
-              }}
+              onClick={reset}
               className="inline-flex h-12 items-center rounded-lg border border-slate-700 px-5 text-sm font-medium text-slate-300 transition hover:bg-slate-800"
             >
               Choose another image

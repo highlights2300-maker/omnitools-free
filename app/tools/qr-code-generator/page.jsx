@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { alternatesFor } from "../../lib/i18n/index.mjs";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import QrCodeGeneratorClient from "./QrCodeGeneratorClient";
@@ -15,7 +16,7 @@ export const metadata = {
     "qr code maker no expiry",
     "generate qr code for link free",
   ],
-  alternates: { canonical: "https://quickzeta.com/tools/qr-code-generator" },
+  alternates: alternatesFor("/tools/qr-code-generator"),
   ...toolSocialMeta({
     slug: "qr-code-generator",
     title: "Free QR Code Generator Online — No Sign Up, No Expiry",

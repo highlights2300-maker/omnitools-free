@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { alternatesFor } from "../../lib/i18n/index.mjs";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import HashGeneratorClient from "./HashGeneratorClient";
@@ -15,7 +16,7 @@ export const metadata = {
     "hash calculator no upload",
     "checksum generator online",
   ],
-  alternates: { canonical: "https://quickzeta.com/tools/hash-generator" },
+  alternates: alternatesFor("/tools/hash-generator"),
   ...toolSocialMeta({
     slug: "hash-generator",
     title: "Free Hash Generator Online — MD5, SHA-1, SHA-256, SHA-512",

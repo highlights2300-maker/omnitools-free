@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { alternatesFor } from "../../lib/i18n/index.mjs";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import TypingSpeedTestClient from "./TypingSpeedTestClient";
@@ -15,7 +16,7 @@ export const metadata = {
     "words per minute test",
     "typing accuracy test",
   ],
-  alternates: { canonical: "https://quickzeta.com/tools/typing-speed-test" },
+  alternates: alternatesFor("/tools/typing-speed-test"),
   ...toolSocialMeta({
     slug: "typing-speed-test",
     title: "Free Typing Speed Test Online — WPM & Accuracy, No Sign Up",

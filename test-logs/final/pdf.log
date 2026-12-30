@@ -1,0 +1,8 @@
+PASS merger: 5 pages in output (got 5)
+PASS merger: page order preserved [300,310,320,500,510]
+  compressor buttons: ["Compress PDF","How your files are handled"]
+PASS compressor: 3 pages in output (got 3)
+PASS compressor: no request to unpkg.com (worker is self-hosted)
+PASS no uncaught page errors ()
+
+ALL PASSED

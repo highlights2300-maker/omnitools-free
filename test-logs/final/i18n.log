@@ -1,0 +1,45 @@
+(node:10477) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/claude/qz/app/lib/related-tools.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/claude/qz/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS fr: /fr returns 200
+PASS fr: content is marked lang=fr and <html lang> follows once the page is live
+PASS fr: home heading is in French
+PASS fr: home title is French ("QuickZeta — Outils gratuits en ligne, sans envoi de fichiers")
+PASS fr: the home lists all 45 tools, each linking to its French page (45)
+PASS fr: searching "facture" finds the invoice tool (/fr/tools/invoice-generator)
+PASS fr: search ignores accents ("generateur" matches "Générateur")
+PASS fr: no-match message is French
+PASS fr: typing each French tool name finds that tool 
+PASS fr: the language switch on the French home leads to the English home
+PASS fr: hub document-desk: 200, 10 French tool links, no English chrome
+PASS fr: hub document-desk: hreflang en/fr/x-default present
+PASS fr: hub media-studio: 200, 13 French tool links, no English chrome
+PASS fr: hub media-studio: hreflang en/fr/x-default present
+PASS fr: hub business-kits: 200, 6 French tool links, no English chrome
+PASS fr: hub business-kits: hreflang en/fr/x-default present
+PASS fr: hub quick-calculators: 200, 5 French tool links, no English chrome
+PASS fr: hub quick-calculators: hreflang en/fr/x-default present
+PASS fr: hub everyday-tools: 200, 11 French tool links, no English chrome
+PASS fr: hub everyday-tools: hreflang en/fr/x-default present
+PASS fr: all 45 French tool pages: 200, French h1/title/canonical/hreflang/JSON-LD, no English chrome, French related links, round-trip language switch 
+PASS fr: sitemap lists the French home, hubs and all tool pages, with hreflang alternates
+PASS fr widget: word counter in French counts exactly (14 mots / 3 phrases / 2 paragraphes: 14/3/2)
+PASS fr widget: French stop words ("le", "et"…) are left out of the repeated words ("Mots les plus répétés chat ×2  Les mots courants comme « le », « et » ")
+PASS fr widget: limits section is French
+PASS fr widget: empty text shows 0 mots
+PASS fr widget: the "MAJUSCULES" button converts the text
+PASS fr widget: snake_case works on the French page
+PASS fr widget: Effacer clears
+PASS fr widget: PDF merger on the French page produces a merged PDF (1763 bytes)
+PASS fr widget: tip calculator on the French page still computes exactly (100 + 15% = $115.00; $38.33 each; the 1-cent remainder is explained)
+PASS fr widget: PDF organiser loads a PDF on the French page
+PASS fr: a related-tool link keeps the person in French
+PASS fr: “Tous les outils” returns to the French home
+PASS fr: the breadcrumb category link leads to the French hub
+PASS fr layout: no horizontal scrolling at 375 px on the home, a hub and all 45 tool pages 
+PASS fr accessibility: no serious or critical axe violations on 7 French pages 
+PASS fr: no Content-Security-Policy violations ()
+PASS fr: no uncaught page errors ()
+
+39/39 passed (French suite)

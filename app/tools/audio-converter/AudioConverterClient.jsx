@@ -1,30 +1,10 @@
 "use client";
 
+import { rejectFile } from "../../lib/limits.mjs";
+import { runFfmpegJob } from "../../lib/ffmpeg-run.mjs";
+import { loadFfmpegGlobals, loadCoreUrls, EngineError } from "../../lib/ffmpeg-loader";
 import { useRef, useState } from "react";
 import { Music, Repeat, Loader2, FileOutput } from "lucide-react";
-
-function loadScriptOnce(src) {
-  return new Promise((resolve, reject) => {
-    if (document.querySelector(`script[data-src="${src}"]`)) {
-      resolve();
-      return;
-    }
-    const s = document.createElement("script");
-    s.src = src;
-    s.dataset.src = src;
-    s.onload = () => resolve();
-    s.onerror = () => reject(new Error("Failed to load audio engine"));
-    document.head.appendChild(s);
-  });
-}
-
-async function loadFFmpegGlobals() {
-  await loadScriptOnce("https://unpkg.com/@ffmpeg/ffmpeg@0.12.15/dist/umd/ffmpeg.js");
-  await loadScriptOnce("https://unpkg.com/@ffmpeg/util@0.12.1/dist/umd/index.js");
-  const { FFmpeg } = window.FFmpegWASM;
-  const { fetchFile, toBlobURL } = window.FFmpegUtil;
-  return { FFmpeg, fetchFile, toBlobURL };
-}
 
 function withTimeout(promise, ms, message) {
   return Promise.race([
@@ -55,11 +35,15 @@ export default function AudioConverterClient() {
   const [progress, setProgress] = useState(0);
   const [resultUrl, setResultUrl] = useState(null);
   const [error, setError] = useState(null);
+  const [pickError, setPickError] = useState(null);
   const fileInputRef = useRef(null);
   const ffmpegRef = useRef(null);
+  const abortRef = useRef(null);
 
   const onPickFile = (f) => {
-    if (!f || !f.type.startsWith("audio/")) return;
+    const why = rejectFile(f, "audio");
+    if (why) { setPickError(why); return; }
+    setPickError(null);
     setFile(f);
     setResultUrl(null);
     setError(null);
@@ -69,21 +53,27 @@ export default function AudioConverterClient() {
 
   const convert = async () => {
     if (!file) return;
+    abortRef.current = new AbortController();
     setBusy(true);
     setError(null);
     setProgress(0);
     try {
       setStatusText("Loading audio engine…");
-      const { FFmpeg, fetchFile, toBlobURL } = await loadFFmpegGlobals();
+      const { FFmpeg, fetchFile } = await loadFfmpegGlobals();
 
       if (!ffmpegRef.current) {
+        const { coreURL, wasmURL } = await loadCoreUrls({
+          signal: abortRef.current?.signal,
+          onProgress: (done, total) => setStatusText(`Downloading video engine… ${Math.round((done / total) * 100)}% (one-time, about 31 MB)`),
+        });
+        setStatusText("Starting video engine…");
         const ffmpeg = new FFmpeg();
         ffmpeg.on("progress", ({ progress: p }) => setProgress(Math.min(100, Math.round(p * 100))));
         ffmpeg.on("log", ({ message }) => setStatusText(message.slice(0, 60)));
         await withTimeout(
           ffmpeg.load({
-            coreURL: await toBlobURL("/ffmpeg/ffmpeg-core.js", "text/javascript"),
-            wasmURL: await toBlobURL("/ffmpeg/ffmpeg-core.wasm", "application/wasm"),
+            coreURL,
+            wasmURL,
           }),
           30000,
           "Timed out loading the audio engine — check your network connection and try again"
@@ -95,24 +85,30 @@ export default function AudioConverterClient() {
       setStatusText("Reading audio file…");
       const inputName = "input" + (file.name.match(/\.\w+$/)?.[0] || ".mp3");
       const outputName = `output.${targetFormat}`;
-      await ffmpeg.writeFile(inputName, await fetchFile(file));
-
       setStatusText("Converting…");
-      await ffmpeg.exec(["-i", inputName, "-acodec", AUDIO_FORMATS[targetFormat].codec, outputName]);
-
-      const data = await ffmpeg.readFile(outputName);
+      const data = await runFfmpegJob(ffmpeg, {
+        inputName, inputData: await fetchFile(file), outputName,
+        args: ["-i", inputName, "-acodec", AUDIO_FORMATS[targetFormat].codec, outputName],
+      });
       const blob = new Blob([data.buffer], { type: AUDIO_FORMATS[targetFormat].type });
       setResultUrl((prev) => {
         if (prev) URL.revokeObjectURL(prev);
         return URL.createObjectURL(blob);
       });
     } catch (e) {
+      if (abortRef.current?.signal.aborted) { setError("Cancelled. Nothing was saved or changed."); return; }
       console.error("Audio conversion failed:", e);
-      setError("Couldn't convert that file. Try a different audio file or format.");
+      setError(e instanceof EngineError ? e.message : "Couldn't convert that file. Try a different audio file or format.");
     } finally {
       setBusy(false);
       setStatusText("");
     }
+  };
+
+  const cancel = () => {
+    abortRef.current?.abort();
+    try { ffmpegRef.current?.terminate(); } catch { /* engine already stopped */ }
+    ffmpegRef.current = null; // a terminated engine cannot be reused; the next run starts a fresh one
   };
 
   const download = () => {
@@ -125,6 +121,7 @@ export default function AudioConverterClient() {
 
   return (
     <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
+      {pickError && !file && <p role="alert" className="mb-3 text-xs text-red-400">{pickError}</p>}
       {!file ? (
         <div
           onClick={() => fileInputRef.current?.click()}
@@ -197,6 +194,19 @@ export default function AudioConverterClient() {
               {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Repeat className="h-4 w-4" />}
               {busy ? "Converting…" : `Convert to ${targetFormat.toUpperCase()}`}
             </button>
+            {busy && (
+              <button onClick={cancel} className="inline-flex h-12 items-center rounded-lg border border-slate-700 px-5 text-sm font-semibold text-slate-200 transition hover:bg-slate-800">
+                Cancel
+              </button>
+            )}
+            {!busy && (
+              <button
+                onClick={() => { setFile(null); setResultUrl(null); setError(null); }}
+                className="inline-flex h-12 items-center rounded-lg border border-slate-700 px-5 text-sm font-semibold text-slate-200 transition hover:bg-slate-800"
+              >
+                Choose another file
+              </button>
+            )}
             {resultUrl && (
               <button
                 onClick={download}

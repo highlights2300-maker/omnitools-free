@@ -1,0 +1,128 @@
+PASS timer: initial face 05:00
+PASS timer: 10 s after Start shows 04:50 (04:50)
+PASS timer: paused timer does not move for 30 s
+PASS timer: reaches 00:00 and beeps exactly once (beeps=1)
+PASS timer: Reset restores 05:00
+PASS timer: preset 1 min -> 01:00
+PASS timer: custom 2 min 30 s -> 02:30
+PASS timer: 3725 s is shown as 01:02:05 (01:02:05)
+PASS timer: negative minutes never shows NaN/Infinity/negative (00:00)
+PASS timer: negative minutes -> Start is disabled
+PASS timer: negative minutes fires no alarm
+PASS timer: blank fields never shows NaN/Infinity/negative (00:00)
+PASS timer: blank fields -> Start is disabled
+PASS timer: blank fields fires no alarm
+PASS timer: zero never shows NaN/Infinity/negative (00:00)
+PASS timer: zero -> Start is disabled
+PASS timer: zero fires no alarm
+PASS timer: negative seconds never shows NaN/Infinity/negative (00:00)
+PASS timer: negative seconds -> Start is disabled
+PASS timer: negative seconds fires no alarm
+PASS stopwatch: starts at 00:00.00
+PASS stopwatch: 1.23 s -> 00:01.23 (00:01.23)
+PASS stopwatch: two laps recorded at 1.2 s and 4.2 s
+PASS stopwatch: pause freezes the display
+PASS stopwatch: resume continues from the paused time
+PASS stopwatch: Reset clears time and laps
+PASS typing: idle shows 0 WPM, 100% accuracy
+PASS typing: 152 correct chars in 30 s -> 61 WPM, 100% (got 61 / 100%)
+PASS typing: finish banner shown
+PASS typing: 5 errors in 158 chars over 60 s -> 97% and 31 WPM (got 97% / 31)
+PASS typing: new passage resets the typed text and stats
+PASS typing: input cannot exceed the passage length
+PASS diff: removed word, added word and added line are all shown
+PASS diff: "brown" is marked removed and "red" added (removed=["1 line removed","","− \nRemoved:\nThe quick brown fox","brown"] added=[null,"2 lines added","","+ \nAdded:\nThe quick red fox","red","+ \nAdded:\nand )
+PASS diff: identical texts -> 0 lines added, 0 removed
+PASS diff: 'ignore case' removes a case-only difference (before 2 changed lines, after 0)
+PASS diff: 'ignore extra spaces' treats "a  b" and "a b" as equal (before 2, after 0)
+PASS diff: 'show only changed lines' hides unchanged lines
+PASS diff: Unicode, emoji and CJK text compared without errors
+PASS diff: Swap sides exchanges the two texts
+PASS diff: 3000-line texts with one changed line -> exactly 1 added / 1 removed in 635 ms
+PASS diff: two 6000-line totally different texts are refused with an explanation instead of freezing the tab
+PASS diff: HTML in the inputs is shown as text and never executed
+PASS lorem: 25 words -> exactly that many in the copied text (words=25)
+PASS lorem: 4 sentences -> exactly that many in the copied text (words=37)
+PASS lorem: 3 paragraphs -> exactly that many in the copied text (words=146)
+PASS lorem: 'classic opening' on -> starts with 'Lorem ipsum dolor sit amet'
+PASS lorem: 'classic opening' off -> random start, still 12 words
+PASS lorem: count zero ("0") -> explanation shown, no NaN
+PASS lorem: count zero -> Copy disabled, no output generated
+PASS lorem: count negative ("-3") -> explanation shown, no NaN
+PASS lorem: count negative -> Copy disabled, no output generated
+PASS lorem: count blank ("") -> explanation shown, no NaN
+PASS lorem: count blank -> Copy disabled, no output generated
+PASS lorem: count above the limit ("100000") -> explanation shown, no NaN
+PASS lorem: count above the limit -> Copy disabled, no output generated
+PASS lorem: count fractional ("1.5") -> explanation shown, no NaN
+PASS lorem: count fractional -> Copy disabled, no output generated
+PASS lorem: count e-notation ("1e2") -> explanation shown, no NaN
+PASS lorem: count e-notation -> Copy disabled, no output generated
+PASS lorem: the upper limit (100 paragraphs) works
+PASS lorem: 101 paragraphs refused
+PASS lorem: Regenerate keeps the requested length
+PASS contract: provider, services, exact fee 12,345.60 and governing law appear in the agreement text
+PASS contract: HTML typed into a name is shown as text, not rendered (no injected <b>)
+PASS contract: changing currency to € updates the agreement
+PASS contract: an invalid fee is replaced by a visible placeholder, never printed as a number
+PASS contract: print button present (the browser print dialog itself is an owner check)
+PASS signature: nothing drawn -> download is disabled
+PASS signature: file is named signature.png
+PASS signature: PNG with red ink (314/314 opaque pixels are red)
+PASS signature: cropped tightly to the ink (150x66), not the whole canvas
+PASS signature: a second stroke enlarges the export (66 -> 143 px high)
+PASS signature: Undo removes only the last stroke (export back to 150x66)
+PASS signature: Clear empties the pad and disables download
+PASS signature: pad is reusable after Clear
+PASS meme: empty captions -> exported PNG is pixel-identical to the source (same)
+<string>:7: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+PASS meme: export keeps the source resolution (400x300)
+PASS meme: text changed the top and bottom bands only (top=true mid=false bottom=true)
+PASS meme: caption pixels are white (1678 near-white pixels in the top band)
+PASS meme: HTML in a caption is drawn as text and never executed
+PASS meme: a corrupt image is refused with a clear message and no download button
+PASS meme: a non-image file is refused with a message
+PASS meme: after a refused file, a valid image works (retry)
+PASS collage: One row size is exactly 1128x384 (got 1128x384)
+PASS collage: cells are red, green, blue in upload order ([[220,30,30],[30,200,60],[40,60,230]])
+PASS collage: background colour #0f172a fills the margin ([15,23,42])
+PASS collage: 'Move photo 1 later' swaps red and green ([[30,200,60],[220,30,30],[40,60,230]])
+PASS collage: One column is 384x1128 (taller than wide)
+PASS collage: with a single photo the download is withheld and the tool says to add one more
+PASS collage: a corrupt image among valid ones does not break the page
+PASS slideshow: output has a video stream (vp9 960x540)
+PASS slideshow: 2 slides x 1.5 s -> about 3 s (ffprobe duration 2.96 s)
+PASS slideshow: first slide is red ([219,29,29])
+PASS slideshow: last slide is green ([29,199,59])
+PASS slideshow: without music the file has no audio stream
+PASS slideshow: with a music file the output contains an audio stream (vp9+opus)
+PASS slideshow: a corrupt image does not break the page
+PASS recorder: permission denied -> clear message and the Start button is usable again
+PASS recorder: file screen-recording.webm has a video stream (vp9)
+PASS recorder: recorded frames have the captured size 320x240 ((320, 240) (237, 0, 0) (0, 0, 238))
+PASS recorder: the tool can be used again after a recording
+PASS recorder: a browser without screen capture shows an explanation instead of a dead button
+PASS audio converter: WAV -> MP3 gives codec mp3, duration 2.04 s (source 2.0 s)
+PASS audio converter: MP3 output is not silent (RMS 0.084)
+PASS audio converter: WAV -> OGG gives codec vorbis, duration 2.00 s (source 2.0 s)
+PASS audio converter: OGG output is not silent (RMS 0.089)
+PASS audio converter: WAV -> M4A gives codec aac, duration 2.00 s (source 2.0 s)
+PASS audio converter: M4A output is not silent (RMS 0.088)
+PASS audio converter: MP3 -> WAV works as a second run on the same page (repeated use)
+PASS audio converter: a file that is not audio gives a clear error and no download
+PASS audio converter: after the failure, a valid file converts normally (recovery without reloading)
+PASS noise remover: output is a valid WAV of the same length (2.00 s, 44100 Hz, 1 ch)
+PASS noise remover: strength 60% puts the hiss 6.7 dB further below the tone than with the gate off
+PASS noise remover: strength 95% does more (14.6 dB) - the slider has a real, graded effect
+PASS noise remover: tone survives and nothing clips (tone RMS 0.664, peak 0.95)
+  INFO noise remover: overall hiss-to-tone ratio, gate off -27.5 dB, 60% -34.2 dB, 95% -42.1 dB (input -35.7 dB; the compressor narrows dynamic range, documented as a limitation)
+PASS noise remover: silence in -> silence out (peak 0)
+PASS noise remover: a file that is not audio gives an error and no download
+PASS transcriber: a wrong-type file is refused with a reason ("“pattern.png” is not an audio file. Choose an audio file ins") and never reaches the model
+PASS transcriber: model/library host unreachable -> "Couldn't transcribe that file. Try a shorter clip or a different forma" and the button is usable again (retry)
+PASS background remover: a wrong-type file is refused with a reason ("“not-audio.wav” is not an image. Choose an image instead.") and never reaches the model
+PASS background remover: model/library host unreachable -> "Couldn't process that image. Try a smaller file or a different photo." and the button is usable again (retry)
+PASS media suite: no uncaught page errors ()
+PASS media suite: zero Content-Security-Policy violations across all media tools ()
+
+124/124 passed (media suite)

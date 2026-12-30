@@ -1,5 +1,6 @@
 "use client";
 
+import { rejectFile } from "../../lib/limits.mjs";
 import { useRef, useState } from "react";
 import { Wand2, Loader2, FileOutput } from "lucide-react";
 
@@ -66,10 +67,13 @@ export default function BackgroundRemoverClient() {
   const [busy, setBusy] = useState(false);
   const [statusText, setStatusText] = useState("");
   const [error, setError] = useState(null);
+  const [pickError, setPickError] = useState(null);
   const fileInputRef = useRef(null);
 
   const onPickFile = (f) => {
-    if (!f || !f.type.startsWith("image/")) return;
+    const why = rejectFile(f, "image");
+    if (why) { setPickError(why); return; }
+    setPickError(null);
     setFile(f);
     setImageUrl(URL.createObjectURL(f));
     setResultUrl(null);
@@ -128,6 +132,7 @@ export default function BackgroundRemoverClient() {
 
   return (
     <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
+      {pickError && !file && <p role="alert" className="mb-3 text-xs text-red-400">{pickError}</p>}
       {!file ? (
         <div
           onClick={() => fileInputRef.current?.click()}

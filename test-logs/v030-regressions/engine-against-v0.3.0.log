@@ -1,0 +1,36 @@
+PASS baseline (no tampering): engine accepted
+PASS parts 0 and 1 swapped (each individually 'valid' parts of the real file): rejected with "The video engine file ffmpeg-core.wasm.part0 failed its integrity check twice. Reload the page and try again."
+PASS parts 0 and 1 swapped (each individually 'valid' parts of the real file): no download offered
+FAIL auditor attack: parts 0 and 1 swapped AND manifest rewritten to match (self-consistent per-part hashes): rejected with "Couldn't trim that video. Try a shorter clip or a different file."
+PASS auditor attack: parts 0 and 1 swapped AND manifest rewritten to match (self-consistent per-part hashes): no download offered
+PASS part 2 served as a duplicate of part 1: rejected with "The video engine file ffmpeg-core.wasm.part2 failed its integrity check twice. Reload the page and try again."
+PASS part 2 served as a duplicate of part 1: no download offered
+PASS part 1 missing (404): rejected with "Download failed (404) for ffmpeg-core.wasm.part1."
+PASS part 1 missing (404): no download offered
+FAIL part 3 truncated: rejected with "Incomplete download for ffmpeg-core.wasm.part3 (6963285 of 6963290 bytes)."
+PASS part 3 truncated: no download offered
+FAIL part 0 oversized (+1 MiB): rejected with "Incomplete download for ffmpeg-core.wasm.part0 (9437184 of 8388608 bytes)."
+PASS part 0 oversized (+1 MiB): no download offered
+PASS part 2 corrupted (1 byte): rejected with "The video engine file ffmpeg-core.wasm.part2 failed its integrity check twice. Reload the page and try again."
+PASS part 2 corrupted (1 byte): no download offered
+FAIL manifest malformed JSON: rejected with "Couldn't trim that video. Try a shorter clip or a different file."
+PASS manifest malformed JSON: no download offered
+FAIL manifest with reordered parts: rejected with "Couldn't trim that video. Try a shorter clip or a different file."
+PASS manifest with reordered parts: no download offered
+FAIL manifest naming an outside URL: rejected with "Download failed (404) for x."
+PASS manifest naming an outside URL: no download offered
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Timeout 120000ms exceeded.
+Call log:
+[2m  - waiting for locator('p.text-red-400').first() to be visible[22m
+
+    at attempt (/home/claude/qz/tests/engine.e2e.mjs:26:50)
+    at async file:///home/claude/qz/tests/engine.e2e.mjs:59:1 {
+  log: [ "  - waiting for locator('p.text-red-400').first() to be visible" ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.24.0

@@ -1,4 +1,5 @@
 import { Sparkles } from "lucide-react";
+import { alternatesFor } from "../lib/i18n/index.mjs";
 import CategoryHubShell from "../components/CategoryHubShell";
 import { CATEGORIES, socialMeta } from "../lib/site-meta";
 
@@ -12,7 +13,7 @@ export const metadata = {
     "typing test json formatter no sign up",
     "utility tools no upload",
   ],
-  alternates: { canonical: "https://quickzeta.com/everyday-tools" },
+  alternates: alternatesFor("/everyday-tools"),
   ...socialMeta({
     title: "Free Everyday Utilities — Password Generator, Screen Recorder & More",
     description: "Handy everyday utilities, computed and run entirely in your browser.",

@@ -1,0 +1,67 @@
+PASS svg: image-compressor: script and onload inside an SVG never execute
+PASS svg: image-compressor: page still responsive
+FAIL svg: image-compressor: a hostile SVG gets a clear explanation instead of a silent failure
+PASS svg: image-format-converter: script and onload inside an SVG never execute
+PASS svg: image-format-converter: page still responsive
+FAIL svg: image-format-converter: a hostile SVG gets a clear explanation instead of a silent failure
+PASS svg: image-cropper: script and onload inside an SVG never execute
+PASS svg: image-cropper: page still responsive
+PASS svg: meme-generator: script and onload inside an SVG never execute
+PASS svg: meme-generator: page still responsive
+PASS svg: photo-collage-maker: script and onload inside an SVG never execute
+PASS svg: photo-collage-maker: page still responsive
+PASS svg: gif-maker: script and onload inside an SVG never execute
+PASS svg: gif-maker: page still responsive
+PASS svg: image-to-pdf: script and onload inside an SVG never execute
+PASS svg: image-to-pdf: page still responsive
+PASS svg: video-slideshow-maker: script and onload inside an SVG never execute
+PASS svg: video-slideshow-maker: page still responsive
+PASS svg: business-card-designer: script and onload inside an SVG never execute
+PASS svg: business-card-designer: page still responsive
+PASS svg: no request was ever made to the host named inside the SVG ()
+FAIL limits: image-compressor: 20000x2 px (header wider than the 16,384 limit) -> explained ("")
+FAIL limits: image-compressor: 144-megapixel image -> explained ("")
+PASS limits: image-compressor: zero-byte file -> explained ("Could not read "empty.png" as an image. It may be corrupted or an unsupported fo")
+PASS limits: image-compressor: text file named .png -> explained ("Could not read "text-as.png" as an image. It may be corrupted or an unsupported ")
+FAIL limits: image-compressor: 51 MB file (limit 50 MB) -> explained ("")
+FAIL limits: image-format-converter: 20000x2 px (header wider than the 16,384 limit) -> explained ("")
+FAIL limits: image-format-converter: 144-megapixel image -> explained ("")
+PASS limits: image-format-converter: zero-byte file -> explained ("Could not read "empty.png" as an image. It may be corrupted or an unsupported fo")
+PASS limits: image-format-converter: text file named .png -> explained ("Could not read "text-as.png" as an image. It may be corrupted or an unsupported ")
+FAIL limits: image-format-converter: 51 MB file (limit 50 MB) -> explained ("")
+FAIL limits: image-cropper: 20000x2 px (header wider than the 16,384 limit) -> explained ("")
+FAIL limits: image-cropper: 144-megapixel image -> explained ("")
+PASS limits: image-cropper: zero-byte file -> explained ("This browser couldn't read that image. Try a JPG, PNG or WebP file (some formats")
+PASS limits: image-cropper: text file named .png -> explained ("This browser couldn't read that image. Try a JPG, PNG or WebP file (some formats")
+FAIL limits: image-cropper: 51 MB file (limit 50 MB) -> explained ("")
+FAIL limits: image-to-pdf: 20000x2 px (header wider than the 16,384 limit) -> explained ("")
+FAIL limits: image-to-pdf: 144-megapixel image -> explained ("")
+PASS limits: image-to-pdf: zero-byte file -> explained ("Couldn't build the PDF from those images. Try different files.")
+FAIL limits: image-to-pdf: text file named .png -> explained ("Couldn't build the PDF from those images. Try different files.")
+FAIL limits: image-to-pdf: 51 MB file (limit 50 MB) -> explained ("")
+FAIL limits: meme-generator: 20000x2 px (header wider than the 16,384 limit) -> explained ("")
+FAIL limits: meme-generator: 144-megapixel image -> explained ("")
+PASS limits: meme-generator: zero-byte file -> explained ("")
+FAIL limits: meme-generator: text file named .png -> explained ("")
+FAIL limits: meme-generator: 51 MB file (limit 50 MB) -> explained ("")
+FAIL limits: gif-maker: 20000x2 px (header wider than the 16,384 limit) -> explained ("")
+FAIL limits: gif-maker: 144-megapixel image -> explained ("")
+PASS limits: gif-maker: zero-byte file -> explained (""empty.png" could not be read as an image (corrupted or unsupported format).")
+PASS limits: gif-maker: text file named .png -> explained (""text-as.png" could not be read as an image (corrupted or unsupported format).")
+FAIL limits: gif-maker: 51 MB file (limit 50 MB) -> explained ("")
+PASS unsupported: pdf-merger: a fake PDF is refused with a message ("Couldn't merge those files — make sure each one is a valid, unencrypte")
+PASS unsupported: pdf-splitter: a fake PDF is refused with a message ("Couldn't read that PDF — make sure it isn't password-protected.")
+PASS unsupported: pdf-compressor: a fake PDF is refused with a message ("Couldn't compress that PDF. Try a different file.")
+PASS unsupported: pdf-watermarker: a fake PDF is refused with a message ("Couldn't watermark that PDF. Try a different file.")
+FAIL archiver: two files with the same name both survive in the ZIP (["../","../../","../../etc/","../../etc/passwd","ok.txt"])
+FAIL archiver: hostile file name cannot create a path-traversal entry in the ZIP (["../","../../","../../etc/","../../etc/passwd","ok.txt"])
+PASS exhaustion: json-formatter: 200,000 levels of nesting does not freeze or crash the tab
+PASS exhaustion: word-counter: 9 million characters handled (3618 ms), page responsive
+FAIL exhaustion: csv-json-converter: 300,000 rows does not freeze the tab
+PASS exhaustion: text-diff-checker: two 40,000-line texts that differ almost everywhere do not freeze the tab
+PASS exhaustion: qr-code-generator: 20,000 characters is refused with an explanation, not a blank result
+PASS exhaustion: hash-generator: 5 MB of text hashed without freezing
+PASS adversarial suite: no Content-Security-Policy violations ()
+FAIL adversarial suite: no uncaught page errors (/tools/image-compressor :: SecurityError: Failed to execute 'toBlob' on 'HTMLCanvasElement': Tainted canvases may not be export | /tools/image-format-converter :: SecurityError: Failed to execute 'toBlob' on 'HTMLCanvasElement': Tainted canvases may not be export | /tools/image-cropper :: SecurityError: Failed to execute 'toBlob' on 'HTMLCanvasElement': Tainted canvases may not be export)
+
+39/65 passed (adversarial suite)

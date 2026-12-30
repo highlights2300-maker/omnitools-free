@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { alternatesFor } from "../../lib/i18n/index.mjs";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import JsonFormatterClient from "./JsonFormatterClient";
@@ -15,7 +16,7 @@ export const metadata = {
     "minify json online",
     "json pretty print tool",
   ],
-  alternates: { canonical: "https://quickzeta.com/tools/json-formatter" },
+  alternates: alternatesFor("/tools/json-formatter"),
   ...toolSocialMeta({
     slug: "json-formatter",
     title: "Free JSON Formatter & Validator Online — No Sign Up",

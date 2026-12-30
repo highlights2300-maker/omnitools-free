@@ -1,5 +1,6 @@
 "use client";
 
+import { safeEntryNames } from "../../lib/zip-names.mjs";
 import { useRef, useState } from "react";
 import JSZip from "jszip";
 import { Archive, Trash2, Loader2, FileOutput } from "lucide-react";
@@ -45,7 +46,8 @@ export default function FileArchiverClient() {
     setBusy(true);
     try {
       const zip = new JSZip();
-      files.forEach(({ file }) => zip.file(file.name, file));
+      const names = safeEntryNames(files.map(({ file }) => file.name));
+      files.forEach(({ file }, i) => zip.file(names[i], file));
       const blob = await zip.generateAsync({ type: "blob" });
       setResultUrl((prev) => {
         if (prev) URL.revokeObjectURL(prev);

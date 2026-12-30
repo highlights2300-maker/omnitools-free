@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { alternatesFor } from "../../lib/i18n/index.mjs";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import TimesheetCalculatorClient from "./TimesheetCalculatorClient";
@@ -15,7 +16,7 @@ export const metadata = {
     "time card calculator online",
     "hourly pay calculator",
   ],
-  alternates: { canonical: "https://quickzeta.com/tools/timesheet-calculator" },
+  alternates: alternatesFor("/tools/timesheet-calculator"),
   ...toolSocialMeta({
     slug: "timesheet-calculator",
     title: "Free Timesheet Calculator Online — Hours & Pay, No Sign Up",

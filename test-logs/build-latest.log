@@ -1,0 +1,101 @@
+
+> omnitools-free@0.3.0 prebuild
+> node scripts/gen-lastmod.mjs && node scripts/copy-vendor.mjs
+
+[lastmod] skipped (Command failed: git rev-parse --is-inside-work-tree); keeping the existing app/lib/lastmod.json
+[vendor] copied PDF.js worker (1271915 bytes)
+[vendor] copied gif.js + gif.worker.js
+[vendor] wrote public/sw.js build 0.3.0-my8vs1cj
+
+> omnitools-free@0.3.0 build
+> next build
+
+▲ Next.js 16.5.3 (Turbopack)
+✓ Running next.config.mjs took 12ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 1132ms
+  Running TypeScript ...
+  Finished TypeScript in 3ms ...
+  Collecting page data using 1 worker ...
+  Generating static pages using 1 worker (0/75) ...
+  Generating static pages using 1 worker (18/75) 
+  Generating static pages using 1 worker (37/75) 
+  Generating static pages using 1 worker (56/75) 
+✓ Generating static pages using 1 worker (75/75) in 1058ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /about
+├ ○ /business-kits
+├ ○ /contact
+├ ○ /document-desk
+├ ○ /everyday-tools
+├ ○ /faq
+├ ○ /guides
+├   /guides/[slug]
+│ ├ ● /guides/how-to-merge-pdf-files
+│ ├ ● /guides/how-to-compress-a-pdf
+│ ├ ● /guides/how-to-compress-images-for-the-web
+│ └ ● [+7 more paths]
+├ ○ /icon.svg
+├ ○ /manifest.webmanifest
+├ ○ /media-studio
+├ ○ /privacy
+├ ○ /quick-calculators
+├ ○ /robots.txt
+├ ○ /sitemap.xml
+├ ○ /terms
+├ ○ /tools/age-calculator
+├ ○ /tools/audio-converter
+├ ○ /tools/audio-noise-remover
+├ ○ /tools/audio-transcriber
+├ ○ /tools/background-remover
+├ ○ /tools/business-card-designer
+├ ○ /tools/color-picker-converter
+├ ○ /tools/contract-template-kit
+├ ○ /tools/countdown-timer-stopwatch
+├ ○ /tools/csv-json-converter
+├ ○ /tools/e-signature-pad
+├ ○ /tools/file-archiver
+├ ○ /tools/gif-maker
+├ ○ /tools/hash-generator
+├ ○ /tools/image-compressor
+├ ○ /tools/image-cropper
+├ ○ /tools/image-format-converter
+├ ○ /tools/image-to-pdf
+├ ○ /tools/invoice-generator
+├ ○ /tools/json-formatter
+├ ○ /tools/lorem-ipsum-generator
+├ ○ /tools/meme-generator
+├ ○ /tools/password-generator
+├ ○ /tools/pdf-compressor
+├ ○ /tools/pdf-merger
+├ ○ /tools/pdf-splitter
+├ ○ /tools/pdf-watermarker
+├ ○ /tools/percentage-calculator
+├ ○ /tools/photo-collage-maker
+├ ○ /tools/proposal-builder
+├ ○ /tools/qr-code-generator
+├ ○ /tools/quote-builder
+├ ○ /tools/receipt-generator
+├ ○ /tools/screen-recorder
+├ ○ /tools/text-case-converter
+├ ○ /tools/text-diff-checker
+├ ○ /tools/text-to-speech
+├ ○ /tools/timesheet-calculator
+├ ○ /tools/tip-calculator
+├ ○ /tools/typing-speed-test
+├ ○ /tools/unit-converter
+├ ○ /tools/video-slideshow-maker
+├ ○ /tools/video-trimmer
+├ ○ /tools/word-counter
+├ ○ /welcome
+└ ○ /your-data
+
+
+○  (Static)  prerendered as static content
+●  (SSG)     prerendered as static HTML (uses generateStaticParams)
+

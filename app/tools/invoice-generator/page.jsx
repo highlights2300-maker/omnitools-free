@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { alternatesFor } from "../../lib/i18n/index.mjs";
 import { ArrowLeft, ShieldCheck, Lock, Zap } from "lucide-react";
 import LogoMark from "../../components/Logo";
 import RelatedTools from "../../components/RelatedTools";
@@ -17,7 +18,7 @@ export const metadata = {
     "invoice generator for freelancers",
     "print invoice to pdf",
   ],
-  alternates: { canonical: "https://quickzeta.com/tools/invoice-generator" },
+  alternates: alternatesFor("/tools/invoice-generator"),
   ...toolSocialMeta({
     slug: "invoice-generator",
     title: "Free Invoice Generator — No Sign Up, Instant PDF",
@@ -63,6 +64,9 @@ export default function InvoiceGeneratorPage() {
               Quick<span className="text-amber-400">Zeta</span>
             </span>
           </Link>
+          <nav aria-label="Language" className="flex items-center gap-1 text-xs">
+            <Link href="/fr/tools/invoice-generator" hrefLang="fr" lang="fr" className="rounded px-2 py-1 text-slate-400 hover:bg-slate-900 hover:text-slate-100">Français</Link>
+          </nav>
           <Link
             href="/"
             className="inline-flex h-10 items-center gap-1.5 rounded-lg px-3 text-sm font-medium text-slate-400 transition hover:bg-slate-900 hover:text-slate-100"
@@ -204,6 +208,7 @@ export default function InvoiceGeneratorPage() {
         <footer className="no-print mt-12 border-t border-slate-900 pt-6 text-center text-[11px] text-slate-600">
           <nav className="mb-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-slate-500">
             <Link href="/about" className="hover:text-slate-300">About</Link>
+            <Link href="/guides" className="hover:text-slate-300">Guides</Link>
             <Link href="/faq" className="hover:text-slate-300">FAQ</Link>
             <Link href="/privacy" className="hover:text-slate-300">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-slate-300">Terms</Link>

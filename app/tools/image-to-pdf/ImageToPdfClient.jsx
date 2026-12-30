@@ -1,5 +1,6 @@
 "use client";
 
+import { acceptImages, checkImageDims } from "../../lib/limits.mjs";
 import { useRef, useState } from "react";
 import { PDFDocument } from "pdf-lib";
 import { Image as ImageIcon, ChevronUp, ChevronDown, Trash2, Loader2, FileOutput } from "lucide-react";
@@ -24,10 +25,10 @@ export default function ImageToPdfClient() {
   const idCounter = useRef(0);
 
   const addFiles = (fileList) => {
-    const picked = Array.from(fileList || []).filter((f) => f.type.startsWith("image/"));
-    if (!picked.length) return;
+    const { picked, message } = acceptImages(fileList, files.length);
     setResultUrl(null);
-    setError(null);
+    setError(message);
+    if (!picked.length) return;
     setFiles((prev) => [
       ...prev,
       ...picked.map((file) => {
@@ -52,8 +53,8 @@ export default function ImageToPdfClient() {
   const loadImage = (src) =>
     new Promise((resolve, reject) => {
       const img = new Image();
-      img.onload = () => resolve(img);
-      img.onerror = reject;
+      img.onload = () => { const why = checkImageDims(img.naturalWidth, img.naturalHeight); if (why) reject(Object.assign(new Error(why), { userFacing: true })); else resolve(img); };
+      img.onerror = () => reject(Object.assign(new Error("One of the images could not be read (corrupted or unsupported format)."), { userFacing: true }));
       img.src = src;
     });
 
@@ -95,7 +96,8 @@ export default function ImageToPdfClient() {
         return URL.createObjectURL(blob);
       });
     } catch (e) {
-      setError("Couldn't build the PDF from those images. Try different files.");
+      // Messages written by this tool (size limits, unreadable image) are safe to show; anything else gets the generic text.
+      setError(e && e.userFacing ? e.message : "Couldn't build the PDF from those images. Try different files.");
     } finally {
       setBusy(false);
     }

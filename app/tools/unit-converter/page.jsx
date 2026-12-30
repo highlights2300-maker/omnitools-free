@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { alternatesFor } from "../../lib/i18n/index.mjs";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import UnitConverterClient from "./UnitConverterClient";
@@ -15,7 +16,7 @@ export const metadata = {
     "metric to imperial converter free",
     "precise unit conversion tool",
   ],
-  alternates: { canonical: "https://quickzeta.com/tools/unit-converter" },
+  alternates: alternatesFor("/tools/unit-converter"),
   ...toolSocialMeta({
     slug: "unit-converter",
     title: "Free Unit Converter Online — Exact, No Sign Up",

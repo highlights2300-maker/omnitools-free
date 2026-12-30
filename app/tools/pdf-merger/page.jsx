@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { alternatesFor } from "../../lib/i18n/index.mjs";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import PdfMergerClient from "./PdfMergerClient";
@@ -15,7 +16,7 @@ export const metadata = {
     "join multiple pdfs into one",
     "pdf combiner no watermark",
   ],
-  alternates: { canonical: "https://quickzeta.com/tools/pdf-merger" },
+  alternates: alternatesFor("/tools/pdf-merger"),
   ...toolSocialMeta({
     slug: "pdf-merger",
     title: "Free PDF Merger Online — Combine PDFs, No Upload",
@@ -84,7 +85,7 @@ export default function PdfMergerPage() {
               <table className="w-full text-xs">
                 <thead>
                   <tr className="border-b border-slate-800 text-left text-slate-400">
-                    <th className="py-2 pr-4 font-medium"> </th>
+                    <th className="py-2 pr-4 font-medium"><span className="sr-only">Feature</span></th>
                     <th className="py-2 pr-4 font-medium">Typical free PDF site</th>
                     <th className="py-2 font-medium text-amber-400">QuickZeta</th>
                   </tr>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { alternatesFor } from "../../lib/i18n/index.mjs";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import ImageCropperClient from "./ImageCropperClient";
@@ -17,7 +18,7 @@ export const metadata = {
     "online photo cropper",
     "crop for instagram profile picture",
   ],
-  alternates: { canonical: "https://quickzeta.com/tools/image-cropper" },
+  alternates: alternatesFor("/tools/image-cropper"),
   ...toolSocialMeta({
     slug: "image-cropper",
     title: "Free Photo & Image Cropper Online – No Upload",

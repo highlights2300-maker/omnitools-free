@@ -1,0 +1,9 @@
+# Example only. Nothing here has been deployed. Create a KV namespace in your own Cloudflare account (free plan) and paste its id.
+name = "quickzeta-events"
+main = "worker.mjs"
+compatibility_date = "2026-01-01"
+[vars]
+ALLOWED_ORIGIN = "https://quickzeta.com"
+[[kv_namespaces]]
+binding = "COUNTERS"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"

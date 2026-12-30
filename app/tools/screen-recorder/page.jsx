@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { alternatesFor } from "../../lib/i18n/index.mjs";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import ScreenRecorderClient from "./ScreenRecorderClient";
@@ -15,7 +16,7 @@ export const metadata = {
     "browser screen recorder free",
     "record tab or window online",
   ],
-  alternates: { canonical: "https://quickzeta.com/tools/screen-recorder" },
+  alternates: alternatesFor("/tools/screen-recorder"),
   ...toolSocialMeta({
     slug: "screen-recorder",
     title: "Free Screen Recorder Online — No Download, No Sign Up",

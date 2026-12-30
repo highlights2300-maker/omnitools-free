@@ -1,0 +1,29 @@
+PASS format converter: red.png -> PNG: Pillow reads PNG 240x160 centre pixel 220,30,30 (file converted.png)
+PASS format converter: red.png -> JPG: Pillow reads JPEG 240x160 centre pixel 220,30,30 (file converted.jpg)
+PASS format converter: red.png -> WebP: Pillow reads WEBP 240x160 centre pixel 221,30,31 (file converted.webp)
+PASS format converter: red.png -> BMP: Pillow reads BMP 240x160 centre pixel 220,30,30 (file converted.bmp)
+PASS image compressor: valid JPEG 240x160, 986 bytes
+PASS image compressor: corrupt image shows an error and Download stays disabled
+PASS image cropper: 1:1 crop is square (160x160)
+PASS image -> PDF: 3 images produce 3 pages
+PASS PDF splitter: 3 single-page PDFs in original order [[1,300],[1,310],[1,320]]
+PASS PDF splitter: no path traversal in zip entry names
+PASS PDF watermarker: full watermark text + original text on all 3 pages ["1 width 300||QZ-WATERMARK-TEST","2 width 310||QZ-WATERMARK-TEST","3 width 320||QZ-WATERMARK-TEST"]
+PASS PDF watermarker: rotated 45deg (45.0) and centred (161,193 vs page 300x400)
+PASS file archiver: both files byte-identical inside "my-archive.zip"
+PASS QR link round-trips through jsQR (decoded "https://quickzeta.com/?a=1&b=héllo")
+PASS QR text with newline/Unicode round-trips
+PASS QR Wi-Fi payload escapes ; : " \ , (decoded "WIFI:T:WPA;S:My\\;Net\\:\\\"x\\\";P:pa\\;ss\\\\word\\,1;;")
+PASS password: 20 generated passwords are all different
+PASS password: all 4 selected classes present in every one of 40 default passwords (0 missing)
+PASS password: default 16 chars with all four classes (16)
+PASS password: 40 chars, lower+digits only (40)
+PASS password: 'exclude ambiguous' never emits i l I 1 L o 0 O over 30 passwords
+PASS password: all character classes off shows guidance
+PASS colour picker: #ff0000 -> RGB 255,0,0 HSL 0,100,50
+PASS colour picker: 3-digit hex #123 expands (red=17)
+PASS colour picker: invalid hex does not show NaN
+PASS no third-party requests during suite (0)
+PASS no uncaught page errors (0) 
+
+27/27 passed

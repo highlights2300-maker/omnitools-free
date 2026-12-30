@@ -1,0 +1,12 @@
+PASS CSV -> JSON keeps commas, doubled quotes and line breaks inside quoted fields
+PASS large id is not corrupted by number rounding ("9007199254740993")
+PASS duplicate and empty headers are renamed and the user is told
+PASS ragged row is reported with its row number
+PASS unterminated quote shows an error alert
+PASS JSON -> CSV writes nested values as JSON text ("x,y\n=1+1,\"{\"\"n\"\":1}\"\nok,")
+PASS special property names survive JSON -> CSV
+PASS formula protection prefixes dangerous cells with an apostrophe
+PASS downloaded CSV starts with a UTF-8 BOM when requested
+PASS no page errors (0)
+
+10/10 passed

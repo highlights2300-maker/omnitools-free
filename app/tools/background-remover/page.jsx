@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { alternatesFor } from "../../lib/i18n/index.mjs";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import BackgroundRemoverClient from "./BackgroundRemoverClient";
@@ -15,7 +16,7 @@ export const metadata = {
     "transparent background png maker",
     "background eraser no sign up",
   ],
-  alternates: { canonical: "https://quickzeta.com/tools/background-remover" },
+  alternates: alternatesFor("/tools/background-remover"),
   ...toolSocialMeta({
     slug: "background-remover",
     title: "Free Background Remover Online — No Upload, AI-Powered",

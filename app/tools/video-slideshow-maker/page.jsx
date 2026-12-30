@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { alternatesFor } from "../../lib/i18n/index.mjs";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import VideoSlideshowMakerClient from "./VideoSlideshowMakerClient";
@@ -15,7 +16,7 @@ export const metadata = {
     "photo video maker no sign up",
     "crossfade slideshow generator",
   ],
-  alternates: { canonical: "https://quickzeta.com/tools/video-slideshow-maker" },
+  alternates: alternatesFor("/tools/video-slideshow-maker"),
   ...toolSocialMeta({
     slug: "video-slideshow-maker",
     title: "Free Video Slideshow Maker Online — Photos to Video",

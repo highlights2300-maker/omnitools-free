@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { alternatesFor } from "../../lib/i18n/index.mjs";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import AgeCalculatorClient from "./AgeCalculatorClient";
@@ -15,7 +16,7 @@ export const metadata = {
     "days between dates calculator",
     "how old am i calculator",
   ],
-  alternates: { canonical: "https://quickzeta.com/tools/age-calculator" },
+  alternates: alternatesFor("/tools/age-calculator"),
   ...toolSocialMeta({
     slug: "age-calculator",
     title: "Free Age Calculator Online — Exact Age & Duration",

@@ -19,10 +19,14 @@ function H2({ children }) {
   return <h2 className="mt-2 text-lg font-semibold text-slate-100">{children}</h2>;
 }
 
+// Fixed date, updated by hand when this policy changes (a build-time date would
+// change on every deploy and say nothing about when the policy last changed).
+const LAST_UPDATED = "29 December 2026";
+
 export default function PrivacyPage() {
   return (
     <StaticPageShell eyebrow="Legal" title="Privacy Policy">
-      <p className="text-slate-400">Last updated: {new Date().toISOString().slice(0, 10)}</p>
+      <p className="text-slate-400">Last updated: {LAST_UPDATED}</p>
 
       <p>
         QuickZeta is built around a simple idea: your files should never leave your device. Every
@@ -57,11 +61,13 @@ export default function PrivacyPage() {
 
       <H2>Advertising</H2>
       <p>
-        This site is supported by Google AdSense. To show relevant ads and measure their performance,
-        Google and its advertising partners may place cookies in your browser and use device
-        identifiers. This is separate from anything QuickZeta itself does — we don't control or
-        see the data Google's advertising systems collect. You can learn more about how Google uses
-        this information, and adjust your ad personalization settings, at{" "}
+        QuickZeta does not currently show advertisements and does not load any advertising script.
+        We intend to apply for Google AdSense to help cover running costs. If advertising is ever
+        switched on, it will be limited to selected article pages (the guides), never inside the tools
+        where you work with your files. Nothing advertising-related is loaded until you choose
+        "Allow ads" in a clear banner where "Decline" is just as easy, you can change your mind at any
+        time, and a kill switch lets us turn all ads off at once. We will update this page before that happens. Google would then be able to use cookies and device
+        identifiers to show and measure ads; see{" "}
         <a
           href="https://policies.google.com/technologies/partner-sites"
           className="text-amber-400 underline underline-offset-2"
@@ -69,8 +75,8 @@ export default function PrivacyPage() {
           rel="noopener noreferrer"
         >
           Google's Partner Sites policy
-        </a>
-        , and manage your preferences at{" "}
+        </a>{" "}
+        and{" "}
         <a
           href="https://adssettings.google.com"
           className="text-amber-400 underline underline-offset-2"
@@ -82,21 +88,49 @@ export default function PrivacyPage() {
         .
       </p>
 
-      <H2>Cookies</H2>
+      <H2>Usage measurement</H2>
       <p>
-        QuickZeta does not set its own tracking cookies, and our own site analytics don't use cookies
-        either. Cookies you may see in your browser while using this site come from our advertising
-        partner (Google) as described above. You can block or delete cookies at any time through your
-        browser's settings; doing so will not affect any tool's functionality, since none of them depend
-        on cookies to work.
+        We want to know which tools are useful, without learning anything about you. Where analytics are
+        switched on they record page views and a small fixed set of events (a tool was opened, started,
+        finished with a download or copy, showed an error, or a related tool was clicked). An event
+        contains only the event name and the tool name. It never contains file names, file contents,
+        text you type, passwords, e-mail addresses or numbers. The analytics we use do not set cookies.
+        "Finished" is inferred from a download or copy click, so it is an approximation.
       </p>
 
-      <H2>Third-party libraries loaded from a CDN</H2>
+      <H2>Your data on this device</H2>
       <p>
-        A small number of tools (such as the PDF compressor, background remover, and video/audio tools)
-        load an open-source processing library from a public content delivery network the first time
-        you use them, so your browser can run that tool. These requests fetch code only — they do not
-        send your files anywhere.
+        QuickZeta has no accounts. Your browser keeps a few small items so the home page can show your
+        pinned and recent tools and remember an advertising choice. You can look at, download, import or
+        delete all of it on the{" "}
+        <a href="/your-data" className="text-amber-400 underline underline-offset-2">Your data page</a>.
+      </p>
+
+      <H2>Cookies</H2>
+      <p>
+        QuickZeta does not set cookies of its own, and our site analytics do not use cookies. While
+        advertising is switched off, no advertising cookies are set by this site. You can block or
+        delete cookies in your browser settings at any time; none of the tools depend on cookies.
+      </p>
+
+      <H2>Libraries and models downloaded when you use a tool</H2>
+      <p>
+        Most processing code is served from QuickZeta itself (the PDF, GIF and video/audio engines).
+        Two tools still download code and an AI model from public hosts the first time you use them:
+        the background remover (the imgly library from cdn.jsdelivr.net and its model files from that
+        library's model host) and the audio transcriber (transformers.js from cdn.jsdelivr.net and a
+        speech model from Hugging Face). Your browser makes these requests, so those hosts can see your
+        IP address, as with any website. They fetch code and models only; your files, text and
+        recordings are not sent with them.
+      </p>
+
+      <H2>Text to speech</H2>
+      <p>
+        The text-to-speech tool uses the speech voices built into your browser and, by default, only
+        offers voices your browser reports as on-device. Some browsers, notably Chrome and Edge, also
+        have voices processed by an online service run by the browser vendor. Those are hidden until
+        you tick "Allow online voices", and the tool never switches to one by itself: if no on-device
+        voice is available it tells you instead. Whether a voice is on-device is what the browser reports.
       </p>
 
       <H2>Children's privacy</H2>

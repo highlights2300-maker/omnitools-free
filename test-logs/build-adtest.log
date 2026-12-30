@@ -1,0 +1,88 @@
+▲ Next.js 16.5.3 (Turbopack)
+✓ Running next.config.mjs took 12ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 5.5s
+  Running TypeScript ...
+  Finished TypeScript in 5ms ...
+  Collecting page data using 1 worker ...
+  Generating static pages using 1 worker (0/74) ...
+  Generating static pages using 1 worker (18/74) 
+  Generating static pages using 1 worker (36/74) 
+  Generating static pages using 1 worker (55/74) 
+✓ Generating static pages using 1 worker (74/74) in 1225ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /about
+├ ○ /business-kits
+├ ○ /contact
+├ ○ /document-desk
+├ ○ /everyday-tools
+├ ○ /faq
+├ ○ /guides
+├   /guides/[slug]
+│ ├ ● /guides/how-to-merge-pdf-files
+│ ├ ● /guides/how-to-compress-a-pdf
+│ ├ ● /guides/how-to-compress-images-for-the-web
+│ └ ● [+7 more paths]
+├ ○ /icon.svg
+├ ○ /manifest.webmanifest
+├ ○ /media-studio
+├ ○ /privacy
+├ ○ /quick-calculators
+├ ○ /robots.txt
+├ ○ /sitemap.xml
+├ ○ /terms
+├ ○ /tools/age-calculator
+├ ○ /tools/audio-converter
+├ ○ /tools/audio-noise-remover
+├ ○ /tools/audio-transcriber
+├ ○ /tools/background-remover
+├ ○ /tools/business-card-designer
+├ ○ /tools/color-picker-converter
+├ ○ /tools/contract-template-kit
+├ ○ /tools/countdown-timer-stopwatch
+├ ○ /tools/csv-json-converter
+├ ○ /tools/e-signature-pad
+├ ○ /tools/file-archiver
+├ ○ /tools/gif-maker
+├ ○ /tools/hash-generator
+├ ○ /tools/image-compressor
+├ ○ /tools/image-cropper
+├ ○ /tools/image-format-converter
+├ ○ /tools/image-to-pdf
+├ ○ /tools/invoice-generator
+├ ○ /tools/json-formatter
+├ ○ /tools/lorem-ipsum-generator
+├ ○ /tools/meme-generator
+├ ○ /tools/password-generator
+├ ○ /tools/pdf-compressor
+├ ○ /tools/pdf-merger
+├ ○ /tools/pdf-splitter
+├ ○ /tools/pdf-watermarker
+├ ○ /tools/percentage-calculator
+├ ○ /tools/photo-collage-maker
+├ ○ /tools/proposal-builder
+├ ○ /tools/qr-code-generator
+├ ○ /tools/quote-builder
+├ ○ /tools/receipt-generator
+├ ○ /tools/screen-recorder
+├ ○ /tools/text-case-converter
+├ ○ /tools/text-diff-checker
+├ ○ /tools/text-to-speech
+├ ○ /tools/timesheet-calculator
+├ ○ /tools/tip-calculator
+├ ○ /tools/typing-speed-test
+├ ○ /tools/unit-converter
+├ ○ /tools/video-slideshow-maker
+├ ○ /tools/video-trimmer
+├ ○ /tools/word-counter
+└ ○ /welcome
+
+
+○  (Static)  prerendered as static content
+●  (SSG)     prerendered as static HTML (uses generateStaticParams)
+

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { alternatesFor } from "../../lib/i18n/index.mjs";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import FileArchiverClient from "./FileArchiverClient";
@@ -15,7 +16,7 @@ export const metadata = {
     "combine files into zip online",
     "compress files browser",
   ],
-  alternates: { canonical: "https://quickzeta.com/tools/file-archiver" },
+  alternates: alternatesFor("/tools/file-archiver"),
   ...toolSocialMeta({
     slug: "file-archiver",
     title: "Free File Archiver Online — Zip Files, No Upload",

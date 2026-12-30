@@ -1,4 +1,5 @@
 import { FileStack } from "lucide-react";
+import { alternatesFor } from "../lib/i18n/index.mjs";
 import CategoryHubShell from "../components/CategoryHubShell";
 import { CATEGORIES, socialMeta } from "../lib/site-meta";
 
@@ -12,7 +13,7 @@ export const metadata = {
     "merge split compress pdf free",
     "document tools no sign up",
   ],
-  alternates: { canonical: "https://quickzeta.com/document-desk" },
+  alternates: alternatesFor("/document-desk"),
   ...socialMeta({
     title: "Free Document Tools Online — PDF, Word Count & More",
     description: "Merge, split, compress, and edit documents entirely in your browser.",
@@ -24,6 +25,7 @@ export const metadata = {
 
 const TOOLS = [
   { name: "PDF Merger", desc: "Combine multiple PDFs into one, in order.", href: "/tools/pdf-merger" },
+  { name: "PDF Organiser", desc: "Reorder, rotate, delete and extract pages, with previews.", href: "/tools/pdf-organizer" },
   { name: "PDF Splitter", desc: "Break a large PDF into single-page files.", href: "/tools/pdf-splitter" },
   { name: "Image → PDF", desc: "Turn scans into one clean, print-ready PDF.", href: "/tools/image-to-pdf" },
   { name: "Word Counter", desc: "Instant word, character & reading-time count.", href: "/tools/word-counter" },

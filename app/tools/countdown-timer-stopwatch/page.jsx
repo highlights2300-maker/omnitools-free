@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { alternatesFor } from "../../lib/i18n/index.mjs";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import CountdownTimerStopwatchClient from "./CountdownTimerStopwatchClient";
@@ -15,7 +16,7 @@ export const metadata = {
     "5 minute timer online",
     "pomodoro timer no app",
   ],
-  alternates: { canonical: "https://quickzeta.com/tools/countdown-timer-stopwatch" },
+  alternates: alternatesFor("/tools/countdown-timer-stopwatch"),
   ...toolSocialMeta({
     slug: "countdown-timer-stopwatch",
     title: "Free Online Timer & Stopwatch — No Sign Up, No App",

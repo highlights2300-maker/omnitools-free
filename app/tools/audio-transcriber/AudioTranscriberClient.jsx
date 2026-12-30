@@ -1,5 +1,6 @@
 "use client";
 
+import { rejectFile } from "../../lib/limits.mjs";
 import { useRef, useState } from "react";
 import { Mic, Loader2, Download, Copy, Check } from "lucide-react";
 
@@ -84,11 +85,14 @@ export default function AudioTranscriberClient() {
   const [transcript, setTranscript] = useState("");
   const [chunks, setChunks] = useState([]);
   const [error, setError] = useState(null);
+  const [pickError, setPickError] = useState(null);
   const [copied, setCopied] = useState(false);
   const transcriberRef = useRef(null);
 
   const onPickFile = (f) => {
-    if (!f || !f.type.startsWith("audio/")) return;
+    const why = rejectFile(f, "audio");
+    if (why) { setPickError(why); return; }
+    setPickError(null);
     setFile(f);
     setTranscript("");
     setChunks([]);
@@ -166,6 +170,7 @@ export default function AudioTranscriberClient() {
 
   return (
     <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
+      {pickError && !file && <p role="alert" className="mb-3 text-xs text-red-400">{pickError}</p>}
       {!file ? (
         <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-700 bg-slate-950/40 px-6 py-16 text-center transition hover:border-violet-400/40">
           <Mic className="mb-3 h-9 w-9 text-slate-600" />

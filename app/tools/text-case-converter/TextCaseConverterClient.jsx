@@ -1,5 +1,6 @@
 "use client";
 
+import { useToolText } from "../../lib/i18n/useToolText";
 import { useState } from "react";
 import { Copy, Check, Trash2 } from "lucide-react";
 
@@ -33,6 +34,7 @@ const TRANSFORMS = {
 };
 
 export default function TextCaseConverterClient() {
+  const { t } = useToolText("text-case-converter");
   const [text, setText] = useState("The Quick Brown Fox Jumps Over the Lazy Dog");
   const [copied, setCopied] = useState(false);
 
@@ -50,7 +52,7 @@ export default function TextCaseConverterClient() {
       <textarea
         value={text}
         onChange={(e) => setText(e.target.value)}
-        placeholder="Paste or type your text here…"
+        placeholder={t("placeholder")}
         className="h-40 w-full resize-none rounded-xl border border-slate-800 bg-slate-950/60 p-4 text-sm text-slate-100 outline-none transition focus:border-violet-400/50"
       />
 
@@ -61,7 +63,7 @@ export default function TextCaseConverterClient() {
             onClick={() => apply(fn)}
             className="h-11 rounded-lg border border-slate-700 px-3 text-xs font-medium text-slate-300 transition hover:bg-slate-800"
           >
-            {label}
+            {t(`case.${label}`)}
           </button>
         ))}
       </div>
@@ -73,14 +75,14 @@ export default function TextCaseConverterClient() {
           className="inline-flex h-12 items-center gap-2 rounded-lg bg-violet-400 px-5 text-sm font-semibold text-slate-950 transition hover:bg-violet-300 disabled:cursor-not-allowed disabled:opacity-40"
         >
           {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-          {copied ? "Copied!" : "Copy to clipboard"}
+          {copied ? t("copied") : t("copy")}
         </button>
         <button
           onClick={() => setText("")}
           className="inline-flex h-12 items-center gap-2 rounded-lg border border-slate-700 px-5 text-sm font-medium text-slate-300 transition hover:bg-slate-800"
         >
           <Trash2 className="h-4 w-4" />
-          Clear
+          {t("clear")}
         </button>
       </div>
     </div>

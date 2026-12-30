@@ -1,9 +1,11 @@
+export const dynamic = "force-static";
+
 export default function manifest() {
   return {
     name: "QuickZeta — Free Browser-Based Tools",
     short_name: "QuickZeta",
     description:
-      "44 free tools for PDFs, images, and everyday business documents. No file uploads and no login — your files stay on your own device.",
+      "45 free tools for PDFs, images, and everyday business documents. No file uploads and no login — your files stay on your own device.",
     start_url: "/",
     display: "standalone",
     background_color: "#020617",

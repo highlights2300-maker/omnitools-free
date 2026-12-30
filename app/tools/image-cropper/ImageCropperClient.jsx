@@ -1,5 +1,7 @@
 "use client";
 
+import { canvasTaintMessage } from "../../lib/canvas-export.mjs";
+import { checkImageDims, checkFileSize } from "../../lib/limits.mjs";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { UploadCloud, Loader2, FileOutput, RotateCcw, RotateCw, AlertCircle } from "lucide-react";
 
@@ -116,10 +118,14 @@ export default function ImageCropperClient() {
       setError("That file isn't an image. Please choose a JPG, PNG, WebP or similar image file.");
       return;
     }
+    const tooLarge = checkFileSize(f, "image");
+    if (tooLarge) { setError(tooLarge); return; }
     setError("");
     const url = URL.createObjectURL(f);
     const img = new Image();
     img.onload = () => {
+      const tooBig = checkImageDims(img.naturalWidth, img.naturalHeight);
+      if (tooBig) { URL.revokeObjectURL(url); setError(tooBig); return; }
       swapImageUrl(url);
       setFile(f);
       setNatural({ w: img.naturalWidth, h: img.naturalHeight });
@@ -150,6 +156,8 @@ export default function ImageCropperClient() {
       ctx.translate(c.width / 2, c.height / 2);
       ctx.rotate((dir * Math.PI) / 2);
       ctx.drawImage(img, -img.naturalWidth / 2, -img.naturalHeight / 2);
+      const taintR = canvasTaintMessage(c);
+      if (taintR) { setError(taintR); return; }
       c.toBlob((blob) => {
         if (!blob) {
           setError("Couldn't rotate this image — it may be too large for your browser.");
@@ -223,6 +231,8 @@ export default function ImageCropperClient() {
         }
         ctx.imageSmoothingQuality = "high";
         ctx.drawImage(img, rect.sx, rect.sy, rect.sw, rect.sh, 0, 0, canvas.width, canvas.height);
+        const taint = canvasTaintMessage(canvas);
+        if (taint) { setError(taint); return; }
         canvas.toBlob(
           (blob) => {
             if (cancelled || !blob) return;

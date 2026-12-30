@@ -1,0 +1,2232 @@
+
+> omnitools-free@0.4.0 release:check
+> node scripts/release-check.mjs
+
+
+=== lint (0 errors required) ===
+
+/tmp/clean/quickzeta-0.4.0/app/tools/background-remover/BackgroundRemoverClient.jsx
+  165:17  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  180:19  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/tmp/clean/quickzeta-0.4.0/app/tools/business-card-designer/BusinessCardDesignerClient.jsx
+   33:3   warning  Unused eslint-disable directive (no problems were reported from 'react-hooks/set-state-in-effect')
+  255:28  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  270:27  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/tmp/clean/quickzeta-0.4.0/app/tools/gif-maker/GifMakerClient.jsx
+  245:15  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  299:13  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/tmp/clean/quickzeta-0.4.0/app/tools/image-compressor/ImageCompressorClient.jsx
+  164:17  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  174:19  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/tmp/clean/quickzeta-0.4.0/app/tools/image-format-converter/ImageFormatConverterClient.jsx
+  139:17  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  149:19  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/tmp/clean/quickzeta-0.4.0/app/tools/image-to-pdf/ImageToPdfClient.jsx
+  145:15  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/tmp/clean/quickzeta-0.4.0/app/tools/meme-generator/MemeGeneratorClient.jsx
+  127:15  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/tmp/clean/quickzeta-0.4.0/app/tools/qr-code-generator/QrCodeGeneratorClient.jsx
+  151:13  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/tmp/clean/quickzeta-0.4.0/app/tools/video-slideshow-maker/VideoSlideshowMakerClient.jsx
+  231:15  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/tmp/clean/quickzeta-0.4.0/cloudflare/analytics-worker/worker.mjs
+  14:1  warning  Assign object to a variable before exporting as module default  import/no-anonymous-default-export
+
+✖ 16 problems (0 errors, 16 warnings)
+  0 errors and 1 warning potentially fixable with the `--fix` option.
+
+
+=== unit tests (csv/json, money, calc, ads policy, events + worker, card, tts, sw, engine integrity, ffmpeg-run, csp, zip names, organiser, i18n, notices) ===
+
+> omnitools-free@0.4.0 test:unit
+> node --test tests/csv-json.test.mjs tests/tts.unit.test.mjs tests/sw.unit.test.cjs tests/money.test.mjs tests/ads-policy.test.mjs tests/events.test.mjs tests/card-spec.test.mjs tests/engine-integrity.test.mjs tests/calc.test.mjs tests/ffmpeg-run.test.mjs tests/csp.test.mjs tests/zip-names.test.mjs tests/pdf-organize.test.mjs tests/i18n.test.mjs tests/notices.test.mjs tests/events-worker.test.mjs
+
+TAP version 13
+# (node:19325) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/clean/quickzeta-0.4.0/app/lib/ads-config.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /tmp/clean/quickzeta-0.4.0/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: shipped configuration shows ads nowhere
+ok 1 - shipped configuration shows ads nowhere
+  ---
+  duration_ms: 1.025294
+  type: 'test'
+  ...
+# Subtest: everything correct => allowed
+ok 2 - everything correct => allowed
+  ---
+  duration_ms: 0.226305
+  type: 'test'
+  ...
+# Subtest: emergency disable beats everything
+ok 3 - emergency disable beats everything
+  ---
+  duration_ms: 0.068853
+  type: 'test'
+  ...
+# Subtest: disabled flag
+ok 4 - disabled flag
+  ---
+  duration_ms: 0.072327
+  type: 'test'
+  ...
+# Subtest: remote kill: disabled, unreachable and unchecked all block (fail closed)
+ok 5 - remote kill: disabled, unreachable and unchecked all block (fail closed)
+  ---
+  duration_ms: 0.11243
+  type: 'test'
+  ...
+# Subtest: consent must be granted: unknown and denied block
+ok 6 - consent must be granted: unknown and denied block
+  ---
+  duration_ms: 0.086999
+  type: 'test'
+  ...
+# Subtest: private pages are blocked even when someone allow-lists them
+ok 7 - private pages are blocked even when someone allow-lists them
+  ---
+  duration_ms: 0.115836
+  type: 'test'
+  ...
+# Subtest: pages not on the allow-list are blocked
+ok 8 - pages not on the allow-list are blocked
+  ---
+  duration_ms: 0.063141
+  type: 'test'
+  ...
+# Subtest: missing ad unit or malformed publisher id blocks
+ok 9 - missing ad unit or malformed publisher id blocks
+  ---
+  duration_ms: 0.160331
+  type: 'test'
+  ...
+# Subtest: config cannot bypass consent or kill switch by any combination
+ok 10 - config cannot bypass consent or kill switch by any combination
+  ---
+  duration_ms: 0.442602
+  type: 'test'
+  ...
+# Subtest: consentNeeded only on pages where ads could appear
+ok 11 - consentNeeded only on pages where ads could appear
+  ---
+  duration_ms: 0.107692
+  type: 'test'
+  ...
+# Subtest: path helpers
+ok 12 - path helpers
+  ---
+  duration_ms: 0.052964
+  type: 'test'
+  ...
+# Subtest: consent: default unknown, grant, deny, withdraw
+ok 13 - consent: default unknown, grant, deny, withdraw
+  ---
+  duration_ms: 0.13937
+  type: 'test'
+  ...
+# Subtest: consent expires after 180 days and rejects corrupt or future records
+ok 14 - consent expires after 180 days and rejects corrupt or future records
+  ---
+  duration_ms: 0.165109
+  type: 'test'
+  ...
+# Subtest: storage that throws is treated as unknown
+ok 15 - storage that throws is treated as unknown
+  ---
+  duration_ms: 0.049374
+  type: 'test'
+  ...
+# Subtest: live mode without a certified consent platform never allows ads, even with everything else correct
+ok 16 - live mode without a certified consent platform never allows ads, even with everything else correct
+  ---
+  duration_ms: 0.042407
+  type: 'test'
+  ...
+# Subtest: test mode needs no CMP (stub endpoints only)
+ok 17 - test mode needs no CMP (stub endpoints only)
+  ---
+  duration_ms: 0.658741
+  type: 'test'
+  ...
+# Subtest: shipped config is live-mode with no CMP: flipping ADS_ENABLED alone would still show nothing
+ok 18 - shipped config is live-mode with no CMP: flipping ADS_ENABLED alone would still show nothing
+  ---
+  duration_ms: 0.08299
+  type: 'test'
+  ...
+# Subtest: shipped script host is the real AdSense host, publisher id is the ads.txt one (test build uses fakes)
+ok 19 - shipped script host is the real AdSense host, publisher id is the ads.txt one (test build uses fakes)
+  ---
+  duration_ms: 0.031794
+  type: 'test'
+  ...
+# Subtest: adEligiblePath: only allow-listed non-private pages; index, tools and everything else need a full page load
+ok 20 - adEligiblePath: only allow-listed non-private pages; index, tools and everything else need a full page load
+  ---
+  duration_ms: 0.061866
+  type: 'test'
+  ...
+# Subtest: parseStrict: rejects everything that is not a plain, in-range number
+ok 21 - parseStrict: rejects everything that is not a plain, in-range number
+  ---
+  duration_ms: 17.417814
+  type: 'test'
+  ...
+# Subtest: parseStrict: accepts normal values, limits themselves, trailing zeros beyond the precision and comma thousands
+ok 22 - parseStrict: accepts normal values, limits themselves, trailing zeros beyond the precision and comma thousands
+  ---
+  duration_ms: 0.256123
+  type: 'test'
+  ...
+# Subtest: timesheet: normal case is exact (8 + 8 h at 20.00 = 16 h, 320.00)
+ok 23 - timesheet: normal case is exact (8 + 8 h at 20.00 = 16 h, 320.00)
+  ---
+  duration_ms: 0.426144
+  type: 'test'
+  ...
+# Subtest: timesheet: decimals are exact where floats are not (0.1 + 0.2 h at 10)
+ok 24 - timesheet: decimals are exact where floats are not (0.1 + 0.2 h at 10)
+  ---
+  duration_ms: 0.113169
+  type: 'test'
+  ...
+# Subtest: timesheet: rounding happens once, half away from zero (10 h at 0.0015 = 1.5 cents -> 2 cents)
+ok 25 - timesheet: rounding happens once, half away from zero (10 h at 0.0015 = 1.5 cents -> 2 cents)
+  ---
+  duration_ms: 0.087231
+  type: 'test'
+  ...
+# Subtest: timesheet: negative, blank, NaN, Infinity, e-notation and >24 h/day hours are rejected with a message on that row
+ok 26 - timesheet: negative, blank, NaN, Infinity, e-notation and >24 h/day hours are rejected with a message on that row
+  ---
+  duration_ms: 0.32342
+  type: 'test'
+  ...
+# Subtest: timesheet: invalid rates are rejected (negative, blank, huge, e-notation, 5 decimals)
+ok 27 - timesheet: invalid rates are rejected (negative, blank, huge, e-notation, 5 decimals)
+  ---
+  duration_ms: 0.118983
+  type: 'test'
+  ...
+# Subtest: timesheet: monetary boundary — max rate x 366 days x 24 h does not overflow or lose cents
+ok 28 - timesheet: monetary boundary — max rate x 366 days x 24 h does not overflow or lose cents
+  ---
+  duration_ms: 1.223034
+  type: 'test'
+  ...
+# Subtest: timesheet: an error in one row blocks the totals (no partial/wrong total)
+ok 29 - timesheet: an error in one row blocks the totals (no partial/wrong total)
+  ---
+  duration_ms: 0.222118
+  type: 'test'
+  ...
+# Subtest: tip: standard values and exact cents (bill 50.00, 15%, 1 person)
+ok 30 - tip: standard values and exact cents (bill 50.00, 15%, 1 person)
+  ---
+  duration_ms: 0.313002
+  type: 'test'
+  ...
+# Subtest: tip: float trap 0.07 x 15% and uneven splits keep every cent accounted for
+ok 31 - tip: float trap 0.07 x 15% and uneven splits keep every cent accounted for
+  ---
+  duration_ms: 0.116458
+  type: 'test'
+  ...
+# Subtest: tip: invalid bill, percent and people are rejected individually
+ok 32 - tip: invalid bill, percent and people are rejected individually
+  ---
+  duration_ms: 0.124797
+  type: 'test'
+  ...
+# Subtest: percentages: exact results and rounding
+ok 33 - percentages: exact results and rounding
+  ---
+  duration_ms: 0.786238
+  type: 'test'
+  ...
+# Subtest: percentages: undefined cases are explained, never NaN/Infinity
+ok 34 - percentages: undefined cases are explained, never NaN/Infinity
+  ---
+  duration_ms: 0.179665
+  type: 'test'
+  ...
+# Subtest: documents: exact totals and tax rounding (910 x 8.25% = 75.08)
+ok 35 - documents: exact totals and tax rounding (910 x 8.25% = 75.08)
+  ---
+  duration_ms: 0.1377
+  type: 'test'
+  ...
+# Subtest: documents: negative / blank / non-finite / e-notation quantities, rates and tax are rejected per field
+ok 36 - documents: negative / blank / non-finite / e-notation quantities, rates and tax are rejected per field
+  ---
+  duration_ms: 0.199148
+  type: 'test'
+  ...
+# Subtest: documents: boundary values — qty 1,000,000 x rate 1,000,000,000 x 500 lines stays exact
+ok 37 - documents: boundary values — qty 1,000,000 x rate 1,000,000,000 x 500 lines stays exact
+  ---
+  duration_ms: 2.044408
+  type: 'test'
+  ...
+# Subtest: documents: sub-cent quantity x rate rounds once per line (0.333 x 0.01 -> 0.00, 0.5 x 0.01 -> 0.01)
+ok 38 - documents: sub-cent quantity x rate rounds once per line (0.333 x 0.01 -> 0.00, 0.5 x 0.01 -> 0.01)
+  ---
+  duration_ms: 0.086419
+  type: 'test'
+  ...
+# Subtest: receipt/proposal amounts: validated and exact
+ok 39 - receipt/proposal amounts: validated and exact
+  ---
+  duration_ms: 0.195348
+  type: 'test'
+  ...
+# Subtest: formatCents handles values beyond 2^53 exactly
+ok 40 - formatCents handles values beyond 2^53 exactly
+  ---
+  duration_ms: 0.051275
+  type: 'test'
+  ...
+# Subtest: divRound: half away from zero, zero denominator throws
+ok 41 - divRound: half away from zero, zero denominator throws
+  ---
+  duration_ms: 0.134353
+  type: 'test'
+  ...
+# Subtest: localDateISO: uses the local calendar day, not UTC, and adds days across month/year/DST boundaries
+ok 42 - localDateISO: uses the local calendar day, not UTC, and adds days across month/year/DST boundaries
+  ---
+  duration_ms: 0.145553
+  type: 'test'
+  ...
+# Subtest: US card without bleed is exactly 1050x600 px at 300 dpi
+ok 43 - US card without bleed is exactly 1050x600 px at 300 dpi
+  ---
+  duration_ms: 0.91851
+  type: 'test'
+  ...
+# Subtest: US card with 0.125in bleed is 1125x675 px and 270x162 pt, trim box inset 9pt
+ok 44 - US card with 0.125in bleed is 1125x675 px and 270x162 pt, trim box inset 9pt
+  ---
+  duration_ms: 0.178035
+  type: 'test'
+  ...
+# Subtest: safe area is inside the trim area on every side
+ok 45 - safe area is inside the trim area on every side
+  ---
+  duration_ms: 0.171417
+  type: 'test'
+  ...
+# Subtest: international card trim is 85x55 mm
+ok 46 - international card trim is 85x55 mm
+  ---
+  duration_ms: 0.1107
+  type: 'test'
+  ...
+# Subtest: fitFontSize shrinks long text and respects the minimum
+ok 47 - fitFontSize shrinks long text and respects the minimum
+  ---
+  duration_ms: 0.771239
+  type: 'test'
+  ...
+# Subtest: shipped policy has no ad hosts and blocks plugins, framing and foreign form posts
+ok 48 - shipped policy has no ad hosts and blocks plugins, framing and foreign form posts
+  ---
+  duration_ms: 1.150008
+  type: 'test'
+  ...
+# Subtest: no wildcard script sources and no unsafe-eval
+ok 49 - no wildcard script sources and no unsafe-eval
+  ---
+  duration_ms: 0.714722
+  type: 'test'
+  ...
+# Subtest: live ad mode adds only Google ad hosts and test mode only the .invalid stub
+ok 50 - live ad mode adds only Google ad hosts and test mode only the .invalid stub
+  ---
+  duration_ms: 0.228096
+  type: 'test'
+  ...
+# Subtest: cloudflare/_headers carries exactly the shipped policy
+ok 51 - cloudflare/_headers carries exactly the shipped policy
+  ---
+  duration_ms: 0.258326
+  type: 'test'
+  ...
+# Subtest: every external host referenced by tool code is allowed by the policy
+ok 52 - every external host referenced by tool code is allowed by the policy
+  ---
+  duration_ms: 0.231336
+  type: 'test'
+  ...
+# Subtest: the events endpoint origin is added to connect-src only when the optional provider is configured with https
+ok 53 - the events endpoint origin is added to connect-src only when the optional provider is configured with https
+  ---
+  duration_ms: 0.180052
+  type: 'test'
+  ...
+# Subtest: basic csv -> json
+ok 54 - basic csv -> json
+  ---
+  duration_ms: 1.476965
+  type: 'test'
+  ...
+# Subtest: BOM stripped from first header
+ok 55 - BOM stripped from first header
+  ---
+  duration_ms: 0.143987
+  type: 'test'
+  ...
+# Subtest: CRLF, CR and LF endings
+ok 56 - CRLF, CR and LF endings
+  ---
+  duration_ms: 0.238461
+  type: 'test'
+  ...
+# Subtest: multiline quoted value, escaped quotes, delimiter in field
+ok 57 - multiline quoted value, escaped quotes, delimiter in field
+  ---
+  duration_ms: 0.087236
+  type: 'test'
+  ...
+# Subtest: empty fields and unicode
+ok 58 - empty fields and unicode
+  ---
+  duration_ms: 0.099041
+  type: 'test'
+  ...
+# Subtest: semicolon / tab / pipe auto-detected
+ok 59 - semicolon / tab / pipe auto-detected
+  ---
+  duration_ms: 0.143262
+  type: 'test'
+  ...
+# Subtest: duplicate headers are renamed with a warning, no data lost
+ok 60 - duplicate headers are renamed with a warning, no data lost
+  ---
+  duration_ms: 0.142043
+  type: 'test'
+  ...
+# Subtest: empty header named and reported
+ok 61 - empty header named and reported
+  ---
+  duration_ms: 0.758431
+  type: 'test'
+  ...
+# Subtest: ragged rows rejected with row numbers
+ok 62 - ragged rows rejected with row numbers
+  ---
+  duration_ms: 0.198936
+  type: 'test'
+  ...
+# Subtest: quote inside unquoted field rejected
+ok 63 - quote inside unquoted field rejected
+  ---
+  duration_ms: 0.20303
+  type: 'test'
+  ...
+# Subtest: text after closing quote rejected
+ok 64 - text after closing quote rejected
+  ---
+  duration_ms: 0.083002
+  type: 'test'
+  ...
+# Subtest: unterminated quote rejected
+ok 65 - unterminated quote rejected
+  ---
+  duration_ms: 0.045227
+  type: 'test'
+  ...
+# Subtest: special property names kept as ordinary keys
+ok 66 - special property names kept as ordinary keys
+  ---
+  duration_ms: 0.066553
+  type: 'test'
+  ...
+# Subtest: binary and oversize input rejected
+ok 67 - binary and oversize input rejected
+  ---
+  duration_ms: 13.047503
+  type: 'test'
+  ...
+# Subtest: empty input
+ok 68 - empty input
+  ---
+  duration_ms: 0.126204
+  type: 'test'
+  ...
+# Subtest: json -> csv escaping of CR, LF, quotes, delimiters, leading space
+ok 69 - json -> csv escaping of CR, LF, quotes, delimiters, leading space
+  ---
+  duration_ms: 0.707411
+  type: 'test'
+  ...
+# Subtest: round trip json -> csv -> json preserves strings exactly
+ok 70 - round trip json -> csv -> json preserves strings exactly
+  ---
+  duration_ms: 0.422877
+  type: 'test'
+  ...
+# Subtest: round trip csv -> json -> csv -> json
+ok 71 - round trip csv -> json -> csv -> json
+  ---
+  duration_ms: 0.141425
+  type: 'test'
+  ...
+# Subtest: non-object items rejected
+ok 72 - non-object items rejected
+  ---
+  duration_ms: 0.139897
+  type: 'test'
+  ...
+# Subtest: invalid json reports error
+ok 73 - invalid json reports error
+  ---
+  duration_ms: 0.059881
+  type: 'test'
+  ...
+# Subtest: nested values: lossless json cell by default, flatten optional, warnings shown
+ok 74 - nested values: lossless json cell by default, flatten optional, warnings shown
+  ---
+  duration_ms: 0.320069
+  type: 'test'
+  ...
+# Subtest: union of keys, missing and null reported, not hidden
+ok 75 - union of keys, missing and null reported, not hidden
+  ---
+  duration_ms: 0.076625
+  type: 'test'
+  ...
+# Subtest: formula risk detected but data unchanged by default; prefix only when opted in
+ok 76 - formula risk detected but data unchanged by default; prefix only when opted in
+  ---
+  duration_ms: 0.156443
+  type: 'test'
+  ...
+# Subtest: isFormulaRisk
+ok 77 - isFormulaRisk
+  ---
+  duration_ms: 0.040542
+  type: 'test'
+  ...
+# Subtest: big integer is kept digit for digit and flagged
+ok 78 - big integer is kept digit for digit and flagged
+  ---
+  duration_ms: 0.053998
+  type: 'test'
+  ...
+# Subtest: tokenizer: blank line kept as its own record, trailing newline adds none
+ok 79 - tokenizer: blank line kept as its own record, trailing newline adds none
+  ---
+  duration_ms: 0.031864
+  type: 'test'
+  ...
+# Subtest: JSON -> CSV keeps __proto__ and constructor as ordinary columns (regression)
+ok 80 - JSON -> CSV keeps __proto__ and constructor as ordinary columns (regression)
+  ---
+  duration_ms: 0.072172
+  type: 'test'
+  ...
+# Subtest: quoted empty record in a one-column CSV is kept; truly blank lines are skipped and reported
+ok 81 - quoted empty record in a one-column CSV is kept; truly blank lines are skipped and reported
+  ---
+  duration_ms: 0.075958
+  type: 'test'
+  ...
+# Subtest: a line of only spaces is a record, not a blank line
+ok 82 - a line of only spaces is a record, not a blank line
+  ---
+  duration_ms: 0.049336
+  type: 'test'
+  ...
+# Subtest: quoted empty record survives a full round trip
+ok 83 - quoted empty record survives a full round trip
+  ---
+  duration_ms: 0.055861
+  type: 'test'
+  ...
+# Subtest: header whitespace is preserved exactly and flagged
+ok 84 - header whitespace is preserved exactly and flagged
+  ---
+  duration_ms: 0.052746
+  type: 'test'
+  ...
+# Subtest: flatten collision {a.b} vs {a:{b}} is refused, not overwritten
+ok 85 - flatten collision {a.b} vs {a:{b}} is refused, not overwritten
+  ---
+  duration_ms: 0.123774
+  type: 'test'
+  ...
+# Subtest: 9007199254740993 stays exactly 9007199254740993
+ok 86 - 9007199254740993 stays exactly 9007199254740993
+  ---
+  duration_ms: 0.076195
+  type: 'test'
+  ...
+# Subtest: duplicate JSON properties are refused
+ok 87 - duplicate JSON properties are refused
+  ---
+  duration_ms: 0.042535
+  type: 'test'
+  ...
+# Subtest: numbers beyond the finite range are kept as exact text and flagged, never Infinity
+ok 88 - numbers beyond the finite range are kept as exact text and flagged, never Infinity
+  ---
+  duration_ms: 0.048785
+  type: 'test'
+  ...
+# Subtest: formula risk with leading whitespace or control characters
+ok 89 - formula risk with leading whitespace or control characters
+  ---
+  duration_ms: 0.117373
+  type: 'test'
+  ...
+# Subtest: lossless parser: grammar edge cases
+ok 90 - lossless parser: grammar edge cases
+  ---
+  duration_ms: 1.08716
+  type: 'test'
+  ...
+# Subtest: Unicode, emoji, empty arrays/objects and nesting round-trip as text
+ok 91 - Unicode, emoji, empty arrays/objects and nesting round-trip as text
+  ---
+  duration_ms: 0.238617
+  type: 'test'
+  ...
+# Subtest: numeric boundaries survive JSON -> CSV exactly
+ok 92 - numeric boundaries survive JSON -> CSV exactly
+  ---
+  duration_ms: 0.070233
+  type: 'test'
+  ...
+# Subtest: malformed JSON gives a line number, not a crash
+ok 93 - malformed JSON gives a line number, not a crash
+  ---
+  duration_ms: 0.03884
+  type: 'test'
+  ...
+# (node:19360) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/clean/quickzeta-0.4.0/app/lib/engine-trust.generated.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /tmp/clean/quickzeta-0.4.0/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: the shipped manifest matches the compiled-in trusted digests
+ok 94 - the shipped manifest matches the compiled-in trusted digests
+  ---
+  duration_ms: 0.864533
+  type: 'test'
+  ...
+# Subtest: untouched parts verify (per part and whole file)
+ok 95 - untouched parts verify (per part and whole file)
+  ---
+  duration_ms: 80.304026
+  type: 'test'
+  ...
+# Subtest: swapping two VALID parts of equal size is rejected (v0.3.0 accepted this)
+ok 96 - swapping two VALID parts of equal size is rejected (v0.3.0 accepted this)
+  ---
+  duration_ms: 29.865324
+  type: 'test'
+  ...
+# Subtest: per-part hash alone is NOT enough: simulate v0.3.0 logic accepts the swap, new logic does not
+ok 97 - per-part hash alone is NOT enough: simulate v0.3.0 logic accepts the swap, new logic does not
+  ---
+  duration_ms: 0.463863
+  type: 'test'
+  ...
+# Subtest: duplicated part
+ok 98 - duplicated part
+  ---
+  duration_ms: 34.098937
+  type: 'test'
+  ...
+# Subtest: missing part
+ok 99 - missing part
+  ---
+  duration_ms: 14.071588
+  type: 'test'
+  ...
+# Subtest: extra part
+ok 100 - extra part
+  ---
+  duration_ms: 9.958895
+  type: 'test'
+  ...
+# Subtest: truncated part
+ok 101 - truncated part
+  ---
+  duration_ms: 23.238894
+  type: 'test'
+  ...
+# Subtest: oversized part
+ok 102 - oversized part
+  ---
+  duration_ms: 31.312993
+  type: 'test'
+  ...
+# Subtest: one flipped bit in any part
+ok 103 - one flipped bit in any part
+  ---
+  duration_ms: 118.319972
+  type: 'test'
+  ...
+# Subtest: whole-file digest independently catches what part digests cannot (parts all valid, trusted whole differs)
+ok 104 - whole-file digest independently catches what part digests cannot (parts all valid, trusted whole differs)
+  ---
+  duration_ms: 65.440277
+  type: 'test'
+  ...
+# Subtest: concatParts bounds
+ok 105 - concatParts bounds
+  ---
+  duration_ms: 0.505167
+  type: 'test'
+  ...
+# Subtest: malformed manifests are all rejected
+ok 106 - malformed manifests are all rejected
+  ---
+  duration_ms: 0.60544
+  type: 'test'
+  ...
+# Subtest: script verification: exact bytes only
+ok 107 - script verification: exact bytes only
+  ---
+  duration_ms: 0.858
+  type: 'test'
+  ...
+# Subtest: every executable engine asset has a trusted digest and matches the file on disk
+ok 108 - every executable engine asset has a trusted digest and matches the file on disk
+  ---
+  duration_ms: 1.692612
+  type: 'test'
+  ...
+# Subtest: wrapper patch: exactly one expression replaced with a verified blob URL; anything else is refused
+ok 109 - wrapper patch: exactly one expression replaced with a verified blob URL; anything else is refused
+  ---
+  duration_ms: 0.281674
+  type: 'test'
+  ...
+# Subtest: counts an allow-listed event and stores only an aggregate counter
+ok 110 - counts an allow-listed event and stores only an aggregate counter
+  ---
+  duration_ms: 17.610122
+  type: 'test'
+  ...
+# Subtest: extra fields (filename, text, email) are dropped, never stored
+ok 111 - extra fields (filename, text, email) are dropped, never stored
+  ---
+  duration_ms: 0.472424
+  type: 'test'
+  ...
+# Subtest: rejects unknown events, unknown tools, bad JSON, big bodies, wrong origin and wrong method
+ok 112 - rejects unknown events, unknown tools, bad JSON, big bodies, wrong origin and wrong method
+  ---
+  duration_ms: 1.720031
+  type: 'test'
+  ...
+# Subtest: the worker never reads identifying request headers
+ok 113 - the worker never reads identifying request headers
+  ---
+  duration_ms: 0.708864
+  type: 'test'
+  ...
+# Subtest: related-tool events keep both slugs in the key
+ok 114 - related-tool events keep both slugs in the key
+  ---
+  duration_ms: 0.088863
+  type: 'test'
+  ...
+# Subtest: tool slug list equals the folders in app/tools
+ok 115 - tool slug list equals the folders in app/tools
+  ---
+  duration_ms: 1.057186
+  type: 'test'
+  ...
+# Subtest: valid event passes with only tool
+ok 116 - valid event passes with only tool
+  ---
+  duration_ms: 0.179917
+  type: 'test'
+  ...
+# Subtest: extra properties (file names, text, e-mail, numbers) are dropped, never forwarded
+ok 117 - extra properties (file names, text, e-mail, numbers) are dropped, never forwarded
+  ---
+  duration_ms: 0.182476
+  type: 'test'
+  ...
+# Subtest: unknown events and tools are rejected
+ok 118 - unknown events and tools are rejected
+  ---
+  duration_ms: 0.078298
+  type: 'test'
+  ...
+# Subtest: related click needs a valid destination tool
+ok 119 - related click needs a valid destination tool
+  ---
+  duration_ms: 0.118512
+  type: 'test'
+  ...
+# Subtest: exactly the documented eight events exist
+ok 120 - exactly the documented eight events exist
+  ---
+  duration_ms: 0.056923
+  type: 'test'
+  ...
+# Subtest: returns the output of a successful job and cleans the file system
+ok 121 - returns the output of a successful job and cleans the file system
+  ---
+  duration_ms: 1.073584
+  type: 'test'
+  ...
+# Subtest: a failed job after a successful one never returns the earlier output
+ok 122 - a failed job after a successful one never returns the earlier output
+  ---
+  duration_ms: 0.451643
+  type: 'test'
+  ...
+# Subtest: stale output left by an earlier crash is not returned when the new job fails
+ok 123 - stale output left by an earlier crash is not returned when the new job fails
+  ---
+  duration_ms: 0.899182
+  type: 'test'
+  ...
+# Subtest: an empty output is an error
+ok 124 - an empty output is an error
+  ---
+  duration_ms: 0.179803
+  type: 'test'
+  ...
+# Subtest: UI dictionaries: identical keys, no empty strings, same placeholders
+ok 125 - UI dictionaries: identical keys, no empty strings, same placeholders
+  ---
+  duration_ms: 1.19233
+  type: 'test'
+  ...
+# Subtest: French is actually French: no UI string is a copy of the English one (except brand/language names)
+ok 126 - French is actually French: no UI string is a copy of the English one (except brand/language names)
+  ---
+  duration_ms: 0.143539
+  type: 'test'
+  ...
+# Subtest: every tool has a complete French entry
+ok 127 - every tool has a complete French entry
+  ---
+  duration_ms: 0.242448
+  type: 'test'
+  ...
+# Subtest: French tool copy is not left in English
+ok 128 - French tool copy is not left in English
+  ---
+  duration_ms: 0.39416
+  type: 'test'
+  ...
+# Subtest: SEO titles fit and descriptions are a sensible length
+ok 129 - SEO titles fit and descriptions are a sensible length
+  ---
+  duration_ms: 0.169084
+  type: 'test'
+  ...
+# Subtest: honest model-download notes exist for the two tools that fetch third-party code
+ok 130 - honest model-download notes exist for the two tools that fetch third-party code
+  ---
+  duration_ms: 0.124464
+  type: 'test'
+  ...
+# Subtest: categories are translated and cover all five hubs
+ok 131 - categories are translated and cover all five hubs
+  ---
+  duration_ms: 0.709681
+  type: 'test'
+  ...
+# Subtest: translated tool widgets have identical keys in both languages
+ok 132 - translated tool widgets have identical keys in both languages
+  ---
+  duration_ms: 0.194705
+  type: 'test'
+  ...
+# Subtest: path helpers
+ok 133 - path helpers
+  ---
+  duration_ms: 0.272737
+  type: 'test'
+  ...
+# Subtest: the French client registry lists every tool folder
+ok 134 - the French client registry lists every tool folder
+  ---
+  duration_ms: 0.49598
+  type: 'test'
+  ...
+# Subtest: float trap: 10% tax on 0.15 is 0.02 (half up), but floats give 0.01
+ok 135 - float trap: 10% tax on 0.15 is 0.02 (half up), but floats give 0.01
+  ---
+  duration_ms: 0.744469
+  type: 'test'
+  ...
+# Subtest: 910 at 8.25% tax is 75.08
+ok 136 - 910 at 8.25% tax is 75.08
+  ---
+  duration_ms: 0.122867
+  type: 'test'
+  ...
+# Subtest: 3 x 0.10 is exactly 30 cents
+ok 137 - 3 x 0.10 is exactly 30 cents
+  ---
+  duration_ms: 0.127871
+  type: 'test'
+  ...
+# Subtest: 0.1 + 0.2 style sums are exact
+ok 138 - 0.1 + 0.2 style sums are exact
+  ---
+  duration_ms: 0.219986
+  type: 'test'
+  ...
+# Subtest: line totals round half up to cents
+ok 139 - line totals round half up to cents
+  ---
+  duration_ms: 0.098224
+  type: 'test'
+  ...
+# Subtest: empty, garbage and negative input
+ok 140 - empty, garbage and negative input
+  ---
+  duration_ms: 0.08388
+  type: 'test'
+  ...
+# Subtest: big values stay exact
+ok 141 - big values stay exact
+  ---
+  duration_ms: 9.959561
+  type: 'test'
+  ...
+# Subtest: format
+ok 142 - format
+  ---
+  duration_ms: 0.138729
+  type: 'test'
+  ...
+# Subtest: parseDecimal keeps 6 places and rounds the 7th
+ok 143 - parseDecimal keeps 6 places and rounds the 7th
+  ---
+  duration_ms: 0.199395
+  type: 'test'
+  ...
+# (node:19402) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/clean/quickzeta-0.4.0/app/lib/engine-trust.generated.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /tmp/clean/quickzeta-0.4.0/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: every runtime dependency in package.json appears in the notices
+ok 144 - every runtime dependency in package.json appears in the notices
+  ---
+  duration_ms: 0.536945
+  type: 'test'
+  ...
+# Subtest: listed versions and licences match the installed packages
+ok 145 - listed versions and licences match the installed packages
+  ---
+  duration_ms: 1.405932
+  type: 'test'
+  ...
+# Subtest: the two tools that load third-party libraries are pinned to the versions the notices state
+ok 146 - the two tools that load third-party libraries are pinned to the versions the notices state
+  ---
+  duration_ms: 0.236999
+  type: 'test'
+  ...
+# Subtest: the FFmpeg notice records the GPL configuration and the unresolved zimg gap
+ok 147 - the FFmpeg notice records the GPL configuration and the unresolved zimg gap
+  ---
+  duration_ms: 0.09095
+  type: 'test'
+  ...
+# Subtest: the shipped FFmpeg digests are the trusted ones (notices describe the files actually served)
+ok 148 - the shipped FFmpeg digests are the trusted ones (notices describe the files actually served)
+  ---
+  duration_ms: 0.726767
+  type: 'test'
+  ...
+# Subtest: legal documents ship with the project
+ok 149 - legal documents ship with the project
+  ---
+  duration_ms: 0.107607
+  type: 'test'
+  ...
+# Subtest: reorder: move later, earlier, clamp at the ends, drag to an index
+ok 150 - reorder: move later, earlier, clamp at the ends, drag to an index
+  ---
+  duration_ms: 1.158809
+  type: 'test'
+  ...
+# Subtest: rotate: stacks, wraps and handles negatives
+ok 151 - rotate: stacks, wraps and handles negatives
+  ---
+  duration_ms: 0.165485
+  type: 'test'
+  ...
+# Subtest: delete and restore
+ok 152 - delete and restore
+  ---
+  duration_ms: 0.403335
+  type: 'test'
+  ...
+# Subtest: selection and extract
+ok 153 - selection and extract
+  ---
+  duration_ms: 0.164451
+  type: 'test'
+  ...
+# Subtest: range parsing: valid, open-ended, and every kind of invalid input
+ok 154 - range parsing: valid, open-ended, and every kind of invalid input
+  ---
+  duration_ms: 0.473652
+  type: 'test'
+  ...
+# Subtest: page limit
+ok 155 - page limit
+  ---
+  duration_ms: 0.190353
+  type: 'test'
+  ...
+# Subtest: identity detection
+ok 156 - identity detection
+  ---
+  duration_ms: 0.135243
+  type: 'test'
+  ...
+# Subtest: export: order, rotation (added to an existing rotation), deletion and extraction produce the right pages
+ok 157 - export: order, rotation (added to an existing rotation), deletion and extraction produce the right pages
+  ---
+  duration_ms: 39.720828
+  type: 'test'
+  ...
+# Subtest: export refuses a plan that points outside the file
+ok 158 - export refuses a plan that points outside the file
+  ---
+  duration_ms: 4.666789
+  type: 'test'
+  ...
+# Subtest: pages allow-listed, others passed through
+ok 159 - pages allow-listed, others passed through
+  ---
+  duration_ms: 0.889917
+  type: 'test'
+  ...
+# Subtest: static allow-list
+ok 160 - static allow-list
+  ---
+  duration_ms: 0.3436
+  type: 'test'
+  ...
+# Subtest: analytics, api, non-GET, range and cross-origin are never handled
+ok 161 - analytics, api, non-GET, range and cross-origin are never handled
+  ---
+  duration_ms: 0.131703
+  type: 'test'
+  ...
+# Subtest: only complete same-origin 200 responses are cacheable
+ok 162 - only complete same-origin 200 responses are cacheable
+  ---
+  duration_ms: 0.079503
+  type: 'test'
+  ...
+# Subtest: cleanup deletes only old quickzeta caches, never foreign ones
+ok 163 - cleanup deletes only old quickzeta caches, never foreign ones
+  ---
+  duration_ms: 0.494661
+  type: 'test'
+  ...
+# Subtest: empty text gives no chunks
+ok 164 - empty text gives no chunks
+  ---
+  duration_ms: 0.864439
+  type: 'test'
+  ...
+# Subtest: short text stays one chunk
+ok 165 - short text stays one chunk
+  ---
+  duration_ms: 0.27157
+  type: 'test'
+  ...
+# Subtest: long text is split on sentences, every chunk <= 220 and nothing is lost
+ok 166 - long text is split on sentences, every chunk <= 220 and nothing is lost
+  ---
+  duration_ms: 0.997243
+  type: 'test'
+  ...
+# Subtest: one giant sentence is split at commas/spaces without loss
+ok 167 - one giant sentence is split at commas/spaces without loss
+  ---
+  duration_ms: 0.156333
+  type: 'test'
+  ...
+# Subtest: unicode and CJK punctuation are kept intact (short sentences are merged up to the limit)
+ok 168 - unicode and CJK punctuation are kept intact (short sentences are merged up to the limit)
+  ---
+  duration_ms: 0.159112
+  type: 'test'
+  ...
+# Subtest: online voices are filtered unless opted in
+ok 169 - online voices are filtered unless opted in
+  ---
+  duration_ms: 0.11364
+  type: 'test'
+  ...
+# Subtest: path traversal and absolute paths are neutralised
+ok 170 - path traversal and absolute paths are neutralised
+  ---
+  duration_ms: 0.751458
+  type: 'test'
+  ...
+# Subtest: duplicate names are kept apart, case-insensitively, instead of overwriting
+ok 171 - duplicate names are kept apart, case-insensitively, instead of overwriting
+  ---
+  duration_ms: 0.450723
+  type: 'test'
+  ...
+# Subtest: empty or control-character names get a usable name
+ok 172 - empty or control-character names get a usable name
+  ---
+  duration_ms: 0.08168
+  type: 'test'
+  ...
+# Subtest: ordinary names are unchanged
+ok 173 - ordinary names are unchanged
+  ---
+  duration_ms: 0.0628
+  type: 'test'
+  ...
+1..173
+# tests 173
+# suites 0
+# pass 173
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1282.198514
+
+=== FFmpeg trust file matches the shipped engine ===
+engine trust file is up to date
+
+=== cloudflare/_headers matches the CSP source ===
+cloudflare/_headers matches scripts/csp.mjs
+
+=== clean production build ===
+
+> omnitools-free@0.4.0 prebuild
+> node scripts/gen-lastmod.mjs && node scripts/copy-vendor.mjs
+
+[lastmod] skipped (Command failed: git rev-parse --is-inside-work-tree); keeping the existing app/lib/lastmod.json
+[vendor] copied PDF.js worker (1271915 bytes)
+[vendor] copied gif.js + gif.worker.js
+[vendor] wrote public/sw.js build 0.4.0-my94daa1
+
+> omnitools-free@0.4.0 build
+> next build
+
+▲ Next.js 16.5.3 (Turbopack)
+✓ Running next.config.mjs took 12ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 5.7s
+  Running TypeScript ...
+  Finished TypeScript in 5ms ...
+  Collecting page data using 1 worker ...
+  Generating static pages using 1 worker (0/128) ...
+  Generating static pages using 1 worker (32/128) 
+  Generating static pages using 1 worker (64/128) 
+  Generating static pages using 1 worker (96/128) 
+✓ Generating static pages using 1 worker (128/128) in 1881ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /about
+├ ○ /business-kits
+├ ○ /contact
+├ ○ /document-desk
+├ ○ /everyday-tools
+├ ○ /faq
+├ ○ /fr
+├   /fr/[hub]
+│ ├ ● /fr/document-desk
+│ ├ ● /fr/media-studio
+│ ├ ● /fr/business-kits
+│ └ ● [+2 more paths]
+├   /fr/tools/[slug]
+│ ├ ● /fr/tools/age-calculator
+│ ├ ● /fr/tools/audio-converter
+│ ├ ● /fr/tools/audio-noise-remover
+│ └ ● [+42 more paths]
+├ ○ /guides
+├   /guides/[slug]
+│ ├ ● /guides/how-to-merge-pdf-files
+│ ├ ● /guides/how-to-compress-a-pdf
+│ ├ ● /guides/how-to-compress-images-for-the-web
+│ └ ● [+7 more paths]
+├ ○ /icon.svg
+├ ○ /manifest.webmanifest
+├ ○ /media-studio
+├ ○ /open-source
+├ ○ /privacy
+├ ○ /quick-calculators
+├ ○ /robots.txt
+├ ○ /sitemap.xml
+├ ○ /terms
+├ ○ /tools/age-calculator
+├ ○ /tools/audio-converter
+├ ○ /tools/audio-noise-remover
+├ ○ /tools/audio-transcriber
+├ ○ /tools/background-remover
+├ ○ /tools/business-card-designer
+├ ○ /tools/color-picker-converter
+├ ○ /tools/contract-template-kit
+├ ○ /tools/countdown-timer-stopwatch
+├ ○ /tools/csv-json-converter
+├ ○ /tools/e-signature-pad
+├ ○ /tools/file-archiver
+├ ○ /tools/gif-maker
+├ ○ /tools/hash-generator
+├ ○ /tools/image-compressor
+├ ○ /tools/image-cropper
+├ ○ /tools/image-format-converter
+├ ○ /tools/image-to-pdf
+├ ○ /tools/invoice-generator
+├ ○ /tools/json-formatter
+├ ○ /tools/lorem-ipsum-generator
+├ ○ /tools/meme-generator
+├ ○ /tools/password-generator
+├ ○ /tools/pdf-compressor
+├ ○ /tools/pdf-merger
+├ ○ /tools/pdf-organizer
+├ ○ /tools/pdf-splitter
+├ ○ /tools/pdf-watermarker
+├ ○ /tools/percentage-calculator
+├ ○ /tools/photo-collage-maker
+├ ○ /tools/proposal-builder
+├ ○ /tools/qr-code-generator
+├ ○ /tools/quote-builder
+├ ○ /tools/receipt-generator
+├ ○ /tools/screen-recorder
+├ ○ /tools/text-case-converter
+├ ○ /tools/text-diff-checker
+├ ○ /tools/text-to-speech
+├ ○ /tools/timesheet-calculator
+├ ○ /tools/tip-calculator
+├ ○ /tools/typing-speed-test
+├ ○ /tools/unit-converter
+├ ○ /tools/video-slideshow-maker
+├ ○ /tools/video-trimmer
+├ ○ /tools/word-counter
+├ ○ /welcome
+└ ○ /your-data
+
+
+○  (Static)  prerendered as static content
+●  (SSG)     prerendered as static HTML (uses generateStaticParams)
+
+
+=== ads-enabled TEST build (stub endpoints only) ===
+▲ Next.js 16.5.3 (Turbopack)
+✓ Running next.config.mjs took 11ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 5.7s
+  Running TypeScript ...
+  Finished TypeScript in 12ms ...
+  Collecting page data using 1 worker ...
+  Generating static pages using 1 worker (0/128) ...
+  Generating static pages using 1 worker (32/128) 
+  Generating static pages using 1 worker (64/128) 
+  Generating static pages using 1 worker (96/128) 
+✓ Generating static pages using 1 worker (128/128) in 1912ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /about
+├ ○ /business-kits
+├ ○ /contact
+├ ○ /document-desk
+├ ○ /everyday-tools
+├ ○ /faq
+├ ○ /fr
+├   /fr/[hub]
+│ ├ ● /fr/document-desk
+│ ├ ● /fr/media-studio
+│ ├ ● /fr/business-kits
+│ └ ● [+2 more paths]
+├   /fr/tools/[slug]
+│ ├ ● /fr/tools/age-calculator
+│ ├ ● /fr/tools/audio-converter
+│ ├ ● /fr/tools/audio-noise-remover
+│ └ ● [+42 more paths]
+├ ○ /guides
+├   /guides/[slug]
+│ ├ ● /guides/how-to-merge-pdf-files
+│ ├ ● /guides/how-to-compress-a-pdf
+│ ├ ● /guides/how-to-compress-images-for-the-web
+│ └ ● [+7 more paths]
+├ ○ /icon.svg
+├ ○ /manifest.webmanifest
+├ ○ /media-studio
+├ ○ /open-source
+├ ○ /privacy
+├ ○ /quick-calculators
+├ ○ /robots.txt
+├ ○ /sitemap.xml
+├ ○ /terms
+├ ○ /tools/age-calculator
+├ ○ /tools/audio-converter
+├ ○ /tools/audio-noise-remover
+├ ○ /tools/audio-transcriber
+├ ○ /tools/background-remover
+├ ○ /tools/business-card-designer
+├ ○ /tools/color-picker-converter
+├ ○ /tools/contract-template-kit
+├ ○ /tools/countdown-timer-stopwatch
+├ ○ /tools/csv-json-converter
+├ ○ /tools/e-signature-pad
+├ ○ /tools/file-archiver
+├ ○ /tools/gif-maker
+├ ○ /tools/hash-generator
+├ ○ /tools/image-compressor
+├ ○ /tools/image-cropper
+├ ○ /tools/image-format-converter
+├ ○ /tools/image-to-pdf
+├ ○ /tools/invoice-generator
+├ ○ /tools/json-formatter
+├ ○ /tools/lorem-ipsum-generator
+├ ○ /tools/meme-generator
+├ ○ /tools/password-generator
+├ ○ /tools/pdf-compressor
+├ ○ /tools/pdf-merger
+├ ○ /tools/pdf-organizer
+├ ○ /tools/pdf-splitter
+├ ○ /tools/pdf-watermarker
+├ ○ /tools/percentage-calculator
+├ ○ /tools/photo-collage-maker
+├ ○ /tools/proposal-builder
+├ ○ /tools/qr-code-generator
+├ ○ /tools/quote-builder
+├ ○ /tools/receipt-generator
+├ ○ /tools/screen-recorder
+├ ○ /tools/text-case-converter
+├ ○ /tools/text-diff-checker
+├ ○ /tools/text-to-speech
+├ ○ /tools/timesheet-calculator
+├ ○ /tools/tip-calculator
+├ ○ /tools/typing-speed-test
+├ ○ /tools/unit-converter
+├ ○ /tools/video-slideshow-maker
+├ ○ /tools/video-trimmer
+├ ○ /tools/word-counter
+├ ○ /welcome
+└ ○ /your-data
+
+
+○  (Static)  prerendered as static content
+●  (SSG)     prerendered as static HTML (uses generateStaticParams)
+
+
+=== dependency audit (production, fails on any advisory) ===
+found 0 vulnerabilities
+
+=== static, header, SEO, sitemap and ads-off checks ===
+PASS header present: x-content-type-options
+PASS header present: referrer-policy
+PASS header present: x-frame-options
+PASS header present: content-security-policy
+PASS header present: permissions-policy
+PASS x-powered-by header removed
+PASS found 123 prerendered pages
+PASS no advertising script references in any prerendered page
+PASS every page has a title
+PASS no title over 60 characters
+PASS no meta description over 160 characters
+PASS every indexable page has a canonical
+PASS every indexable page has exactly one H1
+PASS ads.txt has a valid Google line
+PASS robots.txt allows crawling and lists sitemap
+PASS sitemap lists 119 URLs
+PASS every sitemap URL returns 200 locally
+
+ALL PASSED
+
+=== privacy network test (with positive control) ===
+PASS word-counter: marker not found in any of 39 outgoing requests
+PASS json-formatter: marker not found in any of 39 outgoing requests
+PASS text-case-converter: marker not found in any of 39 outgoing requests
+PASS hash-generator: marker not found in any of 39 outgoing requests
+PASS text-diff-checker: marker not found in any of 39 outgoing requests
+PASS positive control: harness detected the deliberate leak (2 hits)
+
+ALL PASSED
+
+=== 45 tools x phone/desktop + axe accessibility scan ===
+
+90 page/viewport checks, 0 failing
+axe violations by rule (pages affected): {}
+
+=== PDF merger + compressor ===
+PASS merger: 5 pages in output (got 5)
+PASS merger: page order preserved [300,310,320,500,510]
+  compressor buttons: ["Compress PDF","How your files are handled"]
+PASS compressor: 3 pages in output (got 3)
+PASS compressor: no request to unpkg.com (worker is self-hosted)
+PASS no uncaught page errors ()
+
+ALL PASSED
+
+=== text, developer and calculator tools ===
+PASS hash: MD5/SHA-1/SHA-256/SHA-512 match Node crypto for "abc" (3 chars)
+PASS hash: MD5/SHA-1/SHA-256/SHA-512 match Node crypto for "héllo 🌍 世界" (11 chars)
+PASS hash: MD5/SHA-1/SHA-256/SHA-512 match Node crypto for "aaaaaaaaaaaa" (100000 chars)
+PASS hash: output changes when the input changes
+PASS hash: empty input shows either the MD5 of the empty string or no digest at all (never a stale hash)
+PASS hash: no page errors
+PASS case: UPPERCASE -> "THE QUICK BROWN FOX"
+PASS case: lowercase -> "the quick brown fox"
+PASS case: snake_case -> "the_quick_brown_fox"
+PASS case: kebab-case -> "the-quick-brown-fox"
+PASS case: camelCase -> "theQuickBrownFox"
+PASS case: PascalCase -> "TheQuickBrownFox"
+PASS case: CONSTANT_CASE -> "THE_QUICK_BROWN_FOX"
+PASS case: Unicode lowercase
+PASS case: Clear empties the box
+PASS word counter: Words stat shows exactly 9 (got "9")
+PASS word counter: Characters stat is exact (got "51")
+PASS word counter: empty input, no errors
+PASS json: Unicode preserved when beautifying
+PASS json: trailing comma reported as invalid
+PASS json: Minify output exact
+PASS json: empty input, no page error
+PASS tip: tip 22.22 total 145.67 per person 36.42
+PASS tip: 0 people does not produce NaN/Infinity
+PASS tip: negative bill does not produce NaN/Infinity
+PASS percentage: 12.5% of 240 = 30
+PASS percentage: 200 -> 150 is a 25% decrease
+PASS percentage: cost 80 + 25% markup = 100, margin 20%
+PASS percentage: division by zero is handled
+PASS age: leap-day span of 8766 days
+PASS age: 2000-02-29 -> 2024-02-29 = 24 years 0 months
+PASS age: end before start handled
+PASS unit: length units present (8)
+PASS unit: 100 C = 212 F
+PASS unit: -40 C = -40 F
+PASS unit: 0 K = -273.15 C
+PASS unit: 1 m = 3.28084 ft
+PASS unit: 1 mi = 1.609344 km (exact definition)
+PASS unit: 1 lb = 0.453592 kg (6 d.p., exact 0.45359237)
+PASS timesheet: 2 days x 8h x $25 = 16 h, $400.00
+PASS no uncaught page errors across suite (0)
+
+41/41 passed
+
+=== file, image, PDF, QR, password and colour tools ===
+PASS format converter: red.png -> PNG: Pillow reads PNG 240x160 centre pixel 220,30,30 (file converted.png)
+PASS format converter: red.png -> JPG: Pillow reads JPEG 240x160 centre pixel 220,30,30 (file converted.jpg)
+PASS format converter: red.png -> WebP: Pillow reads WEBP 240x160 centre pixel 221,30,31 (file converted.webp)
+PASS format converter: red.png -> BMP: Pillow reads BMP 240x160 centre pixel 220,30,30 (file converted.bmp)
+PASS image compressor: valid JPEG 240x160, 986 bytes
+PASS image compressor: corrupt image shows an error and Download stays disabled
+PASS image cropper: 1:1 crop is square (160x160)
+PASS image -> PDF: 3 images produce 3 pages
+PASS PDF splitter: 3 single-page PDFs in original order [[1,300],[1,310],[1,320]]
+PASS PDF splitter: no path traversal in zip entry names
+PASS PDF watermarker: full watermark text + original text on all 3 pages ["1 width 300||QZ-WATERMARK-TEST","2 width 310||QZ-WATERMARK-TEST","3 width 320||QZ-WATERMARK-TEST"]
+PASS PDF watermarker: rotated 45deg (45.0) and centred (161,193 vs page 300x400)
+PASS file archiver: both files byte-identical inside "my-archive.zip"
+PASS QR link round-trips through jsQR (decoded "https://quickzeta.com/?a=1&b=héllo")
+PASS QR text with newline/Unicode round-trips
+PASS QR Wi-Fi payload escapes ; : " \ , (decoded "WIFI:T:WPA;S:My\\;Net\\:\\\"x\\\";P:pa\\;ss\\\\word\\,1;;")
+PASS password: 20 generated passwords are all different
+PASS password: all 4 selected classes present in every one of 40 default passwords (0 missing)
+PASS password: default 16 chars with all four classes (16)
+PASS password: 40 chars, lower+digits only (40)
+PASS password: 'exclude ambiguous' never emits i l I 1 L o 0 O over 30 passwords
+PASS password: all character classes off shows guidance
+PASS colour picker: #ff0000 -> RGB 255,0,0 HSL 0,100,50
+PASS colour picker: 3-digit hex #123 expands (red=17)
+PASS colour picker: invalid hex does not show NaN
+PASS no third-party requests during suite (0)
+PASS no uncaught page errors (0) 
+
+27/27 passed
+
+=== CSV/JSON converter through the page ===
+PASS CSV -> JSON keeps commas, doubled quotes and line breaks inside quoted fields
+PASS large id is not corrupted by number rounding ("9007199254740993")
+PASS duplicate and empty headers are renamed and the user is told
+PASS ragged row is reported with its row number
+PASS unterminated quote shows an error alert
+PASS JSON -> CSV writes nested values as JSON text ("x,y\n=1+1,\"{\"\"n\"\":1}\"\nok,")
+PASS special property names survive JSON -> CSV
+PASS formula protection prefixes dangerous cells with an apostrophe
+PASS downloaded CSV starts with a UTF-8 BOM when requested
+PASS no page errors (0)
+
+10/10 passed
+
+=== invoice / quote / receipt / proposal / contract ===
+PASS invoice-generator: default items give subtotal $910.00
+PASS invoice-generator: 8.25% tax on 910.00 = $75.08, total $985.08 (half-up, exact)
+PASS invoice-generator: 3 x 19.995 = $59.99 (no float error)
+PASS invoice-generator: empty qty / non-numeric rate never shows NaN
+PASS invoice-generator: 1,000,000 x 999,999.99 = $999,999,990,000.00 exactly
+PASS invoice-generator: Print / Save as PDF calls window.print once
+PASS invoice-generator: currency symbol switches to €
+PASS quote-builder: default items give subtotal $1,850.00
+PASS quote-builder: 8.25% tax on 1,850.00 = $152.63, total $2,002.63 (half-up, exact)
+PASS quote-builder: 3 x 19.995 = $59.99 (no float error)
+PASS quote-builder: empty qty / non-numeric rate never shows NaN
+PASS quote-builder: 1,000,000 x 999,999.99 = $999,999,990,000.00 exactly
+PASS quote-builder: Print / Save as PDF calls window.print once
+PASS quote-builder: currency symbol switches to €
+PASS receipt: 0.1 + 0.2 = $0.30 (2 lines)
+PASS proposal: 1200.55 + 99.45 = 1,300.00 (2 lines)
+PASS contract: sections render
+PASS contract: print hook fires
+PASS no console/page errors incl. hydration (0) 
+
+19/19 passed
+
+=== business card bleed, safe area, QR and print PDF ===
+PASS bleed ON: front PNG is 1125x675 px (3.75x2.25 in @300dpi) - got 1125,675
+PASS bleed ON: bleed corner/edge pixels are the card background colour (15, 23, 42) (15, 23, 42)
+PASS safe area: 0 non-background pixels in the outer 0.25in margin (must be 0)
+PASS PDF: 2 pages (front+back), page size 270x162 pt = 3.75x2.25 in
+PASS PDF: TrimBox {"x":9,"y":9,"width":252,"height":144} (252x144 pt = 3.5x2 in), BleedBox 270x162
+PASS bleed OFF: front PNG is 1050x600 px (3.5x2 in) - got 1050,600
+PASS PDF without bleed: 252x144 pt
+PASS PDF 85x55 mm card: 85.00x55.00 mm
+PASS QR on back decodes to the website URL (https://studionorth.co/hello?x=1)
+PASS long name is shrunk to fit: 0 text pixels in the right-hand safe margin
+PASS no page errors (0)
+
+11/11 passed
+
+=== GIF maker ===
+PASS corrupt image: error shown
+PASS corrupt image: error names the file
+PASS corrupt image: Build button usable again (no stuck busy state)
+PASS GIF has 3 frames (got 3)
+PASS frame order follows the on-screen order ["green","red","blue"]
+PASS frame delay 300 ms (got [300,300,300])
+PASS loops forever (loop=0)
+PASS 480x480 (got 480,480)
+PASS changing delay invalidates the old result
+PASS cancel: the Cancel button is offered while a build is running
+PASS cancel: message says Cancelled and nothing was produced
+PASS cancel: no download appears afterwards (the abandoned job's result is discarded)
+PASS cancel: Build is usable again
+PASS cancel: a new build after cancelling succeeds (retry)
+PASS no third-party requests ()
+PASS no uncaught page errors 
+
+ALL PASSED
+
+=== service worker offline / update / cleanup ===
+PASS SW created its cache quickzeta-0.4.0-my94daa1
+PASS visited page stored in cache
+PASS only same-origin entries in cache
+PASS no analytics requests cached
+PASS foreign cache survives (not deleted)
+PASS offline: cached page loads
+PASS offline: reload of cached page works
+PASS offline: uncached page shows the offline page
+PASS back online: page loads normally again
+PASS update installed a new build cache
+PASS old quickzeta caches removed after update
+PASS foreign cache still present after update
+
+ALL PASSED
+
+=== text to speech (SIMULATED speech engine) ===
+PASS default list shows only on-device voices ["Local A (en-US) — on this device","Local B (fr-FR) — on this device"]
+PASS default selected voice is a local voice
+PASS long text queued as 6 chunks, each with the explicit local voice
+PASS every chunk <= 220 characters
+PASS pause reached the speech engine (pause calls: 1)
+PASS resume reached the speech engine (resume calls: 1)
+PASS stop cancels the queue
+PASS switching voice mid-speech stops the old reading
+PASS after switching, the new voice and language are used
+PASS after opting in, online voices appear and are labelled ONLINE
+PASS choosing an online voice shows a clear warning
+PASS opting out hides online voices again
+PASS no on-device voice: Play is disabled
+PASS no on-device voice: nothing was spoken (no silent fallback to default/online voice)
+PASS unsupported browser: clear message
+
+ALL PASSED
+
+=== video trimmer with real ffmpeg.wasm + tamper tests ===
+PASS 1a: corrupted part detected and re-downloaded once (part1 requested 2x) and the trim then succeeded
+PASS 1b: permanent corruption shows "The video engine failed its integrity check (part 1 failed its digest)."
+PASS 1b: no download offered after the failure
+PASS trimmed duration ~2.0s (ffprobe says 2.00s)
+PASS video stream h264 320x240 (h264 320x240)
+PASS audio stream present (aac)
+PASS all 4 engine parts fetched from our own origin (ffmpeg-core.wasm.part0, ffmpeg-core.wasm.part1, ffmpeg-core.wasm.part2, ffmpeg-core.wasm.part3)
+PASS no third-party requests ()
+PASS no uncaught page errors 
+
+ALL PASSED
+
+=== usage events carry no private data ===
+PASS opening a tool records only tool_opened (tool_opened)
+PASS merge + download records started, downloaded, succeeded (tool_opened,tool_started,output_downloaded,tool_succeeded)
+PASS no file name or content in any event payload: [{"name":"tool_opened","props":{"tool":"pdf-merger"}},{"name":"tool_started","props":{"tool":"pdf-merger"}},{"name":"output_downloaded","props":{"tool":"pdf-mer
+PASS typing text records tool_started but never the text
+PASS copy button records output_copied (no clipboard content)
+PASS an error message records tool_failed
+PASS related-tool click is counted for pdf-merger (-> pdf-organizer)
+PASS visiting on a later day than the first recorded day records returning_use
+PASS default build sends no analytics requests (provider none): 0 found
+
+9/9 passed
+
+=== ads consent, allow-list and kill switch (stub ad endpoints) ===
+PASS shipped build: 0 ad-network requests on guide, tool and home pages even with stored consent (0)
+PASS shipped build: no ad slot and no consent banner
+PASS ads build: banner asks on a guide page when consent is unknown
+PASS ads build: nothing loads before the visitor chooses (0 requests)
+PASS ads build: Decline is as prominent as Allow (same size)
+PASS ads build: after Decline no ad request and no ad slot
+PASS ads build: Decline persists across reload (no banner, no ads)
+PASS ads build: after Allow exactly one ad script request with the publisher id (1)
+PASS ads build: an ad slot with a unit id is rendered after consent
+PASS ads build: the slot is labelled 'Advertisement'
+PASS ads build: withdrawing consent clears the record, removes ads and asks again
+PASS ads build: no further ad requests after withdrawal (0 new)
+PASS kill switch: kill file says disabled:true -> no ads even though visitor consented (0 requests)
+PASS kill switch: kill file returns HTTP 500 -> no ads even though visitor consented (0 requests)
+PASS kill switch: kill file is not JSON -> no ads even though visitor consented (0 requests)
+PASS kill switch: kill file missing the field -> no ads even though visitor consented (0 requests)
+PASS kill switch: kill file disabled:'false' (string, not boolean) -> no ads even though visitor consented (0 requests)
+PASS control: with consent and kill-file ok, the guide page DOES load ads (so the zero results elsewhere are meaningful)
+PASS private/non-article page /tools/pdf-merger: no ads, no banner, no ad request
+PASS private/non-article page /tools/invoice-generator: no ads, no banner, no ad request
+PASS private/non-article page /tools/password-generator: no ads, no banner, no ad request
+PASS private/non-article page /: no ads, no banner, no ad request
+PASS private/non-article page /guides: no ads, no banner, no ad request
+PASS private/non-article page /privacy: no ads, no banner, no ad request
+PASS private/non-article page /welcome: no ads, no banner, no ad request
+PASS private/non-article page /business-kits: no ads, no banner, no ad request
+PASS C1: ad script is running on the guide before navigating
+PASS C1: the guide contains a link into a tool
+PASS C1: guide -> tool was a FULL page load (document replaced), not a client-side transition
+PASS C1: no ad script, global or slot exists on the tool page
+PASS C1: no ad requests after reaching the tool page
+PASS C2: back from the tool to the guide shows the ad slot again (consent still granted)
+PASS C3: tool page loads no ad script
+PASS C3: opening a guide afterwards loads exactly one ad script
+PASS C4: router.push from a guide to a tool reloads the page and drops the ad script
+PASS C5: tab 1 shows an ad
+PASS C5: tab 1 reloaded itself when consent was withdrawn in tab 2
+PASS C5: tab 1 has no ad slot or script afterwards
+PASS C5: no ad requests after withdrawal in either tab (0)
+PASS C6: ad visible before the kill switch is flipped
+PASS C6: kill switch flipped mid-session -> page reloaded, no ad slot, no ad script
+PASS C6: no ad requests after the kill switch (0)
+PASS C7: kill file unreachable -> ad slot removed (fails closed)
+PASS C7: the page was not reloaded (an offline reload would have broken it)
+PASS C7: when the kill file is reachable and ok again the slot returns
+PASS C8: ads-enabled test build contacts only ad-stub.invalid (ad-stub.invalid)
+PASS C8: the test build's page never mentions the real AdSense host or the real publisher id
+
+47/47 passed
+
+=== FFmpeg engine integrity in the browser (tamper, retry) ===
+PASS baseline (no tampering): engine accepted
+PASS parts 0 and 1 swapped (each individually 'valid' parts of the real file): rejected with "The video engine failed its integrity check (part 0 failed its digest)."
+PASS parts 0 and 1 swapped (each individually 'valid' parts of the real file): no download offered
+PASS auditor attack: parts 0 and 1 swapped AND manifest rewritten to match (self-consistent per-part hashes): rejected with "Engine manifest rejected: part 0 does not match this release"
+PASS auditor attack: parts 0 and 1 swapped AND manifest rewritten to match (self-consistent per-part hashes): no download offered
+PASS part 2 served as a duplicate of part 1: rejected with "The video engine failed its integrity check (part 2 failed its digest)."
+PASS part 2 served as a duplicate of part 1: no download offered
+PASS part 1 missing (404): rejected with "Download failed (404)."
+PASS part 1 missing (404): no download offered
+PASS part 3 truncated: rejected with "The video engine failed its integrity check (part 3 is 6963285 bytes, expected 6963290)."
+PASS part 3 truncated: no download offered
+PASS part 0 oversized (+1 MiB): rejected with "A video engine file is larger than expected and was refused."
+PASS part 0 oversized (+1 MiB): no download offered
+PASS part 2 corrupted (1 byte): rejected with "The video engine failed its integrity check (part 2 failed its digest)."
+PASS part 2 corrupted (1 byte): no download offered
+PASS manifest malformed JSON: rejected with "Engine manifest rejected: it is not valid JSON."
+PASS manifest malformed JSON: no download offered
+PASS manifest with reordered parts: rejected with "Engine manifest rejected: part 0 has the wrong name or is out of order"
+PASS manifest with reordered parts: no download offered
+PASS manifest naming an outside URL: rejected with "Engine manifest rejected: part 1 has the wrong name or is out of order"
+PASS manifest naming an outside URL: no download offered
+PASS executable core script tampered (same length, 1 byte changed): rejected with "The video engine file ffmpeg-core.js failed its integrity check twice. Reload the page and try again."
+PASS executable core script tampered (same length, 1 byte changed): no download offered
+PASS executable core script with appended code (size cap): rejected with "A video engine file is larger than expected and was refused."
+PASS executable core script with appended code (size cap): no download offered
+PASS wrapper script tampered (same length): rejected with "The video engine file ffmpeg.js failed its integrity check twice. Reload the page and try again."
+PASS wrapper script tampered (same length): no download offered
+PASS worker chunk tampered (same length): rejected with "The video engine file 814.ffmpeg.js failed its integrity check twice. Reload the page and try again."
+PASS worker chunk tampered (same length): no download offered
+PASS cancel: clicked while part 1 was still downloading (held 1x)
+PASS cancel: no download offered
+PASS cancel: tool is usable again (Trim button enabled)
+PASS cancel: a retry after cancelling succeeds with the full verified engine
+
+ALL PASSED
+
+=== calculators: exact money, errors, hydration ===
+PASS timesheet default: 16 h, $320.00
+PASS timesheet: negative hours -> totals hidden (v0.3.0 summed -3 and showed 100)
+PASS timesheet: row error says hours cannot be negative
+PASS timesheet: blank hours is an error, not a silent 0
+PASS timesheet: 25 h in a day rejected
+PASS timesheet: 0.1 + 0.2 h at 10 = exactly 0.3 h, $3.00
+PASS timesheet: negative rate rejected
+PASS timesheet: rate above the limit rejected with the limit named
+PASS timesheet: boundary 48 h x 1,000,000 = $48,000,000.00 exactly (got $48,000,000.00)
+PASS timesheet: 1 h at 20.005 rounds half up to $20.01 (got $20.01)
+PASS timesheet: after fixing every field the totals come back and no error remains
+PASS tip default: $7.50 tip, $57.50 total
+PASS tip: negative bill rejected
+PASS tip: $115 / 3 = $38.33 with the leftover cent explained
+PASS tip: "0" people -> no result
+PASS tip: "-2" people -> no result
+PASS tip: "1.5" people -> no result
+PASS tip: "" people -> no result
+PASS tip: 1001 people over the limit
+PASS tip: boundary bill 1,000,000,000 and 1000 people still calculates ($1,150,000,000.00)
+PASS percentage: 8.25% of 910 = 75.08 (floats give 75.07)
+PASS percentage: dividing by zero explained
+PASS percentage: 1e5 rejected with an explanation
+PASS percentage: 1e999 (browser reports it as invalid) rejected
+PASS percentage: page never shows Infinity or NaN
+PASS percentage: negative percent is allowed and exact (-5% of 200 = -10.00)
+PASS percentage: change from 0 explained
+PASS invoice-generator: 910 + 8.25% tax = tax 75.08, total 985.08
+PASS invoice-generator: negative quantity -> totals hidden and print disabled
+PASS invoice-generator: e-notation rate rejected
+PASS invoice-generator: rate over the limit rejected
+PASS invoice-generator: tax over 100% rejected
+PASS invoice-generator: negative tax rejected
+PASS invoice-generator: boundary 1,000,000 x 1,000,000,000 = 1,000,000,000,000,000.00 exactly
+PASS invoice-generator: after fixing everything totals return and print is enabled again
+PASS quote-builder: 910 + 8.25% tax = tax 75.08, total 985.08
+PASS quote-builder: negative quantity -> totals hidden and print disabled
+PASS quote-builder: e-notation rate rejected
+PASS quote-builder: rate over the limit rejected
+PASS quote-builder: tax over 100% rejected
+PASS quote-builder: negative tax rejected
+PASS quote-builder: boundary 1,000,000 x 1,000,000,000 = 1,000,000,000,000,000.00 exactly
+PASS quote-builder: after fixing everything totals return and print is enabled again
+PASS receipt-generator: negative amount blocks the total and print
+PASS receipt-generator: e-notation rejected
+PASS receipt-generator: boundary amount shown exactly
+PASS receipt-generator: amount over the limit blocks print
+PASS receipt-generator: valid again
+PASS proposal-builder: negative amount blocks the total and print
+PASS proposal-builder: e-notation rejected
+PASS proposal-builder: boundary amount shown exactly
+PASS proposal-builder: amount over the limit blocks print
+PASS proposal-builder: valid again
+PASS unit converter: 1 m = 3.28084 ft
+PASS unit converter: "" shows a reason, not 0 or Infinity
+PASS unit converter: "1e999" shows a reason, not 0 or Infinity
+PASS unit converter: "1e5" shows a reason, not 0 or Infinity
+PASS unit converter: "1000000000001" shows a reason, not 0 or Infinity
+PASS unit converter: -300 C is below absolute zero
+PASS contract: negative fee is refused and left as a visible placeholder
+PASS contract: fee printed exactly with 2 decimals
+PASS no uncaught page errors 
+
+ALL PASSED
+
+=== 14 media/functional tools (real outputs, ffprobe-checked) ===
+PASS timer: initial face 05:00
+PASS timer: 10 s after Start shows 04:50 (04:50)
+PASS timer: paused timer does not move for 30 s
+PASS timer: reaches 00:00 and beeps exactly once (beeps=1)
+PASS timer: Reset restores 05:00
+PASS timer: preset 1 min -> 01:00
+PASS timer: custom 2 min 30 s -> 02:30
+PASS timer: 3725 s is shown as 01:02:05 (01:02:05)
+PASS timer: negative minutes never shows NaN/Infinity/negative (00:00)
+PASS timer: negative minutes -> Start is disabled
+PASS timer: negative minutes fires no alarm
+PASS timer: blank fields never shows NaN/Infinity/negative (00:00)
+PASS timer: blank fields -> Start is disabled
+PASS timer: blank fields fires no alarm
+PASS timer: zero never shows NaN/Infinity/negative (00:00)
+PASS timer: zero -> Start is disabled
+PASS timer: zero fires no alarm
+PASS timer: negative seconds never shows NaN/Infinity/negative (00:00)
+PASS timer: negative seconds -> Start is disabled
+PASS timer: negative seconds fires no alarm
+PASS stopwatch: starts at 00:00.00
+PASS stopwatch: 1.23 s -> 00:01.23 (00:01.23)
+PASS stopwatch: two laps recorded at 1.2 s and 4.2 s
+PASS stopwatch: pause freezes the display
+PASS stopwatch: resume continues from the paused time
+PASS stopwatch: Reset clears time and laps
+PASS typing: idle shows 0 WPM, 100% accuracy
+PASS typing: 152 correct chars in 30 s -> 61 WPM, 100% (got 61 / 100%)
+PASS typing: finish banner shown
+PASS typing: 5 errors in 157 chars over 60 s -> 97% and 30 WPM (got 97% / 30)
+PASS typing: new passage resets the typed text and stats
+PASS typing: input cannot exceed the passage length
+PASS diff: removed word, added word and added line are all shown
+PASS diff: "brown" is marked removed and "red" added (removed=["1 line removed","","− \nRemoved:\nThe quick brown fox","brown"] added=[null,"2 lines added","","+ \nAdded:\nThe quick red fox","red","+ \nAdded:\nand )
+PASS diff: identical texts -> 0 lines added, 0 removed
+PASS diff: 'ignore case' removes a case-only difference (before 2 changed lines, after 0)
+PASS diff: 'ignore extra spaces' treats "a  b" and "a b" as equal (before 2, after 0)
+PASS diff: 'show only changed lines' hides unchanged lines
+PASS diff: Unicode, emoji and CJK text compared without errors
+PASS diff: Swap sides exchanges the two texts
+PASS diff: 3000-line texts with one changed line -> exactly 1 added / 1 removed in 648 ms
+PASS diff: two 6000-line totally different texts are refused with an explanation instead of freezing the tab
+PASS diff: HTML in the inputs is shown as text and never executed
+PASS lorem: 25 words -> exactly that many in the copied text (words=25)
+PASS lorem: 4 sentences -> exactly that many in the copied text (words=37)
+PASS lorem: 3 paragraphs -> exactly that many in the copied text (words=146)
+PASS lorem: 'classic opening' on -> starts with 'Lorem ipsum dolor sit amet'
+PASS lorem: 'classic opening' off -> random start, still 12 words
+PASS lorem: count zero ("0") -> explanation shown, no NaN
+PASS lorem: count zero -> Copy disabled, no output generated
+PASS lorem: count negative ("-3") -> explanation shown, no NaN
+PASS lorem: count negative -> Copy disabled, no output generated
+PASS lorem: count blank ("") -> explanation shown, no NaN
+PASS lorem: count blank -> Copy disabled, no output generated
+PASS lorem: count above the limit ("100000") -> explanation shown, no NaN
+PASS lorem: count above the limit -> Copy disabled, no output generated
+PASS lorem: count fractional ("1.5") -> explanation shown, no NaN
+PASS lorem: count fractional -> Copy disabled, no output generated
+PASS lorem: count e-notation ("1e2") -> explanation shown, no NaN
+PASS lorem: count e-notation -> Copy disabled, no output generated
+PASS lorem: the upper limit (100 paragraphs) works
+PASS lorem: 101 paragraphs refused
+PASS lorem: Regenerate keeps the requested length
+PASS contract: provider, services, exact fee 12,345.60 and governing law appear in the agreement text
+PASS contract: HTML typed into a name is shown as text, not rendered (no injected <b>)
+PASS contract: changing currency to € updates the agreement
+PASS contract: an invalid fee is replaced by a visible placeholder, never printed as a number
+PASS contract: print button present (the browser print dialog itself is an owner check)
+PASS signature: nothing drawn -> download is disabled
+PASS signature: file is named signature.png
+PASS signature: PNG with red ink (314/314 opaque pixels are red)
+PASS signature: cropped tightly to the ink (150x66), not the whole canvas
+PASS signature: a second stroke enlarges the export (66 -> 143 px high)
+PASS signature: Undo removes only the last stroke (export back to 150x66)
+PASS signature: Clear empties the pad and disables download
+PASS signature: pad is reusable after Clear
+PASS meme: empty captions -> exported PNG is pixel-identical to the source (same)
+<string>:7: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+PASS meme: export keeps the source resolution (400x300)
+PASS meme: text changed the top and bottom bands only (top=true mid=false bottom=true)
+PASS meme: caption pixels are white (1678 near-white pixels in the top band)
+PASS meme: HTML in a caption is drawn as text and never executed
+PASS meme: a corrupt image is refused with a clear message and no download button
+PASS meme: a non-image file is refused with a message
+PASS meme: after a refused file, a valid image works (retry)
+PASS collage: One row size is exactly 1128x384 (got 1128x384)
+PASS collage: cells are red, green, blue in upload order ([[220,30,30],[30,200,60],[40,60,230]])
+PASS collage: background colour #0f172a fills the margin ([15,23,42])
+PASS collage: 'Move photo 1 later' swaps red and green ([[30,200,60],[220,30,30],[40,60,230]])
+PASS collage: One column is 384x1128 (taller than wide)
+PASS collage: with a single photo the download is withheld and the tool says to add one more
+PASS collage: a corrupt image among valid ones does not break the page
+PASS slideshow: output has a video stream (vp9 960x540)
+PASS slideshow: 2 slides x 1.5 s -> about 3 s (ffprobe duration 2.96 s)
+PASS slideshow: first slide is red ([219,29,29])
+PASS slideshow: last slide is green ([29,199,59])
+PASS slideshow: without music the file has no audio stream
+PASS slideshow: with a music file the output contains an audio stream (vp9+opus)
+PASS slideshow: a corrupt image does not break the page
+PASS recorder: permission denied -> clear message and the Start button is usable again
+PASS recorder: file screen-recording.webm has a video stream (vp9)
+PASS recorder: recorded frames have the captured size 320x240 ((320, 240) (237, 0, 0) (0, 0, 238))
+PASS recorder: the tool can be used again after a recording
+PASS recorder: a browser without screen capture shows an explanation instead of a dead button
+PASS audio converter: WAV -> MP3 gives codec mp3, duration 2.04 s (source 2.0 s)
+PASS audio converter: MP3 output is not silent (RMS 0.084)
+PASS audio converter: WAV -> OGG gives codec vorbis, duration 2.00 s (source 2.0 s)
+PASS audio converter: OGG output is not silent (RMS 0.089)
+PASS audio converter: WAV -> M4A gives codec aac, duration 2.00 s (source 2.0 s)
+PASS audio converter: M4A output is not silent (RMS 0.088)
+PASS audio converter: MP3 -> WAV works as a second run on the same page (repeated use)
+PASS audio converter: a file that is not audio gives a clear error and no download
+PASS audio converter: after the failure, a valid file converts normally (recovery without reloading)
+PASS noise remover: output is a valid WAV of the same length (2.00 s, 44100 Hz, 1 ch)
+PASS noise remover: strength 60% puts the hiss 6.7 dB further below the tone than with the gate off
+PASS noise remover: strength 95% does more (14.6 dB) - the slider has a real, graded effect
+PASS noise remover: tone survives and nothing clips (tone RMS 0.664, peak 0.95)
+  INFO noise remover: overall hiss-to-tone ratio, gate off -27.5 dB, 60% -34.2 dB, 95% -42.1 dB (input -35.7 dB; the compressor narrows dynamic range, documented as a limitation)
+PASS noise remover: silence in -> silence out (peak 0)
+PASS noise remover: a file that is not audio gives an error and no download
+PASS transcriber: a wrong-type file is refused with a reason ("“pattern.png” is not an audio file. Choose an audio file ins") and never reaches the model
+PASS transcriber: model/library host unreachable -> "Couldn't transcribe that file. Try a shorter clip or a different forma" and the button is usable again (retry)
+PASS background remover: a wrong-type file is refused with a reason ("“not-audio.wav” is not an image. Choose an image instead.") and never reaches the model
+PASS background remover: model/library host unreachable -> "Couldn't process that image. Try a smaller file or a different photo." and the button is usable again (retry)
+PASS media suite: no uncaught page errors ()
+PASS media suite: zero Content-Security-Policy violations across all media tools ()
+
+124/124 passed (media suite)
+
+=== search, related tools, /your-data ===
+(node:26527) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/clean/quickzeta-0.4.0/app/lib/related-tools.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/clean/quickzeta-0.4.0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS search: with no query all 45 tools are listed (45 links)
+PASS search: "invoice" finds the invoice generator and narrows the list (1 tools)
+PASS search: a query with no match lists nothing
+PASS search: no-match state is shown rather than a broken page
+PASS search: a blank query restores the full list
+PASS search: typing each of the 45 tool names finds that tool 
+PASS search: case-insensitive match ("PDF")
+PASS search: markup typed into the box is treated as plain text
+PASS related tools: all 45 tool pages show their related links, none self-referencing, all targets exist (147 links) 
+PASS related tools: clicking the first link navigates to /tools/pdf-organizer and renders it
+PASS related tools: Back returns to the previous tool
+PASS your-data: pinning a tool is stored locally (omnitools:recent, qz:usage:v1, omnitools:favorites)
+PASS your-data: text typed into a tool is NOT stored anywhere in localStorage
+PASS your-data: the page shows exactly what is stored for pinned tools
+PASS your-data: export downloads valid JSON containing the pinned tools
+PASS your-data: the export contains no typed text
+PASS your-data: Delete on one item removes only that item
+PASS your-data: importing the export restores the pinned tools exactly
+PASS your-data: a malformed import is refused with a message and changes nothing
+PASS your-data: an import cannot create keys that QuickZeta does not own
+PASS your-data: data persists across a reload
+PASS your-data: Delete everything leaves no QuickZeta keys ()
+PASS your-data: after deleting, the home page shows nothing pinned
+PASS repeated use: pin, unpin, pin again leaves exactly one pinned tool in storage
+PASS no uncaught page errors 
+
+25/25 passed (site suite)
+
+=== adversarial: hostile SVG/images/PDFs, exhaustion, CSP ===
+PASS svg: image-compressor: script and onload inside an SVG never execute
+PASS svg: image-compressor: page still responsive
+PASS svg: image-compressor: a hostile SVG gets a clear explanation instead of a silent failure
+PASS svg: image-format-converter: script and onload inside an SVG never execute
+PASS svg: image-format-converter: page still responsive
+PASS svg: image-format-converter: a hostile SVG gets a clear explanation instead of a silent failure
+PASS svg: image-cropper: script and onload inside an SVG never execute
+PASS svg: image-cropper: page still responsive
+PASS svg: meme-generator: script and onload inside an SVG never execute
+PASS svg: meme-generator: page still responsive
+PASS svg: photo-collage-maker: script and onload inside an SVG never execute
+PASS svg: photo-collage-maker: page still responsive
+PASS svg: gif-maker: script and onload inside an SVG never execute
+PASS svg: gif-maker: page still responsive
+PASS svg: image-to-pdf: script and onload inside an SVG never execute
+PASS svg: image-to-pdf: page still responsive
+PASS svg: video-slideshow-maker: script and onload inside an SVG never execute
+PASS svg: video-slideshow-maker: page still responsive
+PASS svg: business-card-designer: script and onload inside an SVG never execute
+PASS svg: business-card-designer: page still responsive
+PASS svg: no request was ever made to the host named inside the SVG ()
+PASS limits: image-compressor: 20000x2 px (header wider than the 16,384 limit) -> explained ("That image is 20000×2 pixels. The longest side can be at most 16,384 pixels. Shr")
+PASS limits: image-compressor: 144-megapixel image -> explained ("That image has 144 megapixels. The limit is 100 megapixels so your browser can h")
+PASS limits: image-compressor: zero-byte file -> explained ("That file is empty (0 bytes).")
+PASS limits: image-compressor: text file named .png -> explained ("Could not read "text-as.png" as an image. It may be corrupted or an unsupported ")
+PASS limits: image-compressor: 51 MB file (limit 50 MB) -> explained ("That file is 51 MB. This tool accepts image files up to 50 MB so your browser ta")
+PASS limits: image-format-converter: 20000x2 px (header wider than the 16,384 limit) -> explained ("That image is 20000×2 pixels. The longest side can be at most 16,384 pixels. Shr")
+PASS limits: image-format-converter: 144-megapixel image -> explained ("That image has 144 megapixels. The limit is 100 megapixels so your browser can h")
+PASS limits: image-format-converter: zero-byte file -> explained ("That file is empty (0 bytes).")
+PASS limits: image-format-converter: text file named .png -> explained ("Could not read "text-as.png" as an image. It may be corrupted or an unsupported ")
+PASS limits: image-format-converter: 51 MB file (limit 50 MB) -> explained ("That file is 51 MB. This tool accepts image files up to 50 MB so your browser ta")
+PASS limits: image-cropper: 20000x2 px (header wider than the 16,384 limit) -> explained ("That image is 20000×2 pixels. The longest side can be at most 16,384 pixels. Shr")
+PASS limits: image-cropper: 144-megapixel image -> explained ("That image has 144 megapixels. The limit is 100 megapixels so your browser can h")
+PASS limits: image-cropper: zero-byte file -> explained ("That file is empty (0 bytes).")
+PASS limits: image-cropper: text file named .png -> explained ("This browser couldn't read that image. Try a JPG, PNG or WebP file (some formats")
+PASS limits: image-cropper: 51 MB file (limit 50 MB) -> explained ("That file is 51 MB. This tool accepts image files up to 50 MB so your browser ta")
+PASS limits: image-to-pdf: 20000x2 px (header wider than the 16,384 limit) -> explained ("That image is 20000×2 pixels. The longest side can be at most 16,384 pixels. Shr")
+PASS limits: image-to-pdf: 144-megapixel image -> explained ("That image has 144 megapixels. The limit is 100 megapixels so your browser can h")
+PASS limits: image-to-pdf: zero-byte file -> explained ("“empty.png”: That file is empty (0 bytes). “empty.png”: That file is empty (0 by")
+PASS limits: image-to-pdf: text file named .png -> explained ("One of the images could not be read (corrupted or unsupported format).")
+PASS limits: image-to-pdf: 51 MB file (limit 50 MB) -> explained ("“big.png”: That file is 51 MB. This tool accepts image files up to 50 MB so your")
+PASS limits: meme-generator: 20000x2 px (header wider than the 16,384 limit) -> explained ("That image is 20000×2 pixels. The longest side can be at most 16,384 pixels. Shr")
+PASS limits: meme-generator: 144-megapixel image -> explained ("That image has 144 megapixels. The limit is 100 megapixels so your browser can h")
+PASS limits: meme-generator: zero-byte file -> explained ("That file is empty (0 bytes).")
+PASS limits: meme-generator: text file named .png -> explained ("That file could not be read as an image. It may be damaged or in an unsupported ")
+PASS limits: meme-generator: 51 MB file (limit 50 MB) -> explained ("That file is 51 MB. This tool accepts image files up to 50 MB so your browser ta")
+PASS limits: gif-maker: 20000x2 px (header wider than the 16,384 limit) -> explained (""wide.png": That image is 20000×2 pixels. The longest side can be at most 16,384")
+PASS limits: gif-maker: 144-megapixel image -> explained (""huge-pixels.png": That image has 144 megapixels. The limit is 100 megapixels so")
+PASS limits: gif-maker: zero-byte file -> explained ("“empty.png”: That file is empty (0 bytes). “empty.png”: That file is empty (0 by")
+PASS limits: gif-maker: text file named .png -> explained (""text-as.png" could not be read as an image (corrupted or unsupported format).")
+PASS limits: gif-maker: 51 MB file (limit 50 MB) -> explained ("“big.png”: That file is 51 MB. This tool accepts image files up to 50 MB so your")
+PASS unsupported: pdf-merger: a fake PDF is refused with a message ("Couldn't merge those files — make sure each one is a valid, unencrypte")
+PASS unsupported: pdf-splitter: a fake PDF is refused with a message ("Couldn't read that PDF — make sure it isn't password-protected.")
+PASS unsupported: pdf-compressor: a fake PDF is refused with a message ("Couldn't compress that PDF. Try a different file.")
+PASS unsupported: pdf-watermarker: a fake PDF is refused with a message ("Couldn't watermark that PDF. Try a different file.")
+PASS archiver: two files with the same name both survive in the ZIP (["_._etc_passwd","ok.txt","ok (2).txt"])
+PASS archiver: hostile file name cannot create a path-traversal entry in the ZIP (["_._etc_passwd","ok.txt","ok (2).txt"])
+PASS exhaustion: json-formatter: 200,000 levels of nesting does not freeze or crash the tab
+PASS exhaustion: word-counter: 9 million characters handled (3839 ms), page responsive
+PASS exhaustion: csv-json-converter: 300,000 rows does not freeze the tab
+PASS exhaustion: text-diff-checker: two 40,000-line texts that differ almost everywhere do not freeze the tab
+PASS exhaustion: qr-code-generator: 20,000 characters is refused with an explanation, not a blank result
+PASS exhaustion: hash-generator: 5 MB of text hashed without freezing
+PASS adversarial suite: no Content-Security-Policy violations ()
+PASS adversarial suite: no uncaught page errors ()
+
+65/65 passed (adversarial suite)
+
+=== PDF organiser ===
+PASS organiser: a text file is refused ("is not a PDF")
+PASS organiser: a damaged / fake PDF is refused with a message
+PASS organiser: a password-protected PDF is refused with its own explanation ("That PDF is password-protected or encrypted. Remove the pass")
+PASS organiser: a 2,001-page PDF is refused because of the 2,000-page limit, with the reason
+PASS organiser: six pages load in their original order
+PASS organiser: all six thumbnails are real renderings of the pages (dark pixels 866/886/886/889/897/898)
+PASS organiser: page 1 moved two places later (2,3,1,4,5,6)
+PASS organiser: last page moved earlier
+PASS organiser: first page cannot move earlier, last cannot move later
+PASS organiser: dragging a page card to the front reorders (6,2,3,1,4,5)
+PASS organiser: Start over restores the original order and rotation
+PASS organiser: rotation per page (0,180,270,0,0,0)
+PASS organiser: the preview card is visibly rotated to match
+PASS organiser: deleting page 4 removes it from the list
+PASS organiser: restoring brings the deleted page back (at the end)
+PASS organiser: page order repaired by hand after restore
+PASS organiser: range "2-3, 6" ticks exactly three pages
+PASS organiser: invalid range "9" is explained ("“9” is outside this document (it has 6 pages).")
+PASS organiser: invalid range "x" is explained ("“x” is not a page number or a range like 3-5.")
+PASS organiser: invalid range "5-2" is explained ("“5-2” goes backwards. Write it as 2-5.")
+PASS organiser: invalid range "" is explained ("Type page numbers such as 1-3, 7.")
+PASS organiser: extract produces exactly pages 2, 3 and 6 in order (PAGE-2|PAGE-3|PAGE-6)
+PASS organiser: combined edit gives 1,3,5,6,4
+PASS organiser: exported file has the pages in the chosen order (PAGE-1|PAGE-3|PAGE-5|PAGE-6|PAGE-4)
+PASS organiser: exported rotation matches the cards: page 1 turned right (90), page 3 turned left earlier (270) (90,270,0,0,0)
+PASS organiser: the deleted page is absent from the export
+PASS organiser: the original file on disk is untouched
+PASS organiser: editing after an export removes the now-outdated download button
+PASS organiser: preview renders the page at a readable size (700px wide)
+PASS organiser: Next page in the preview shows page 2
+PASS organiser: Escape closes the preview
+PASS organiser: with every page deleted, Export is disabled and the page explains how to recover
+PASS organiser: restore after deleting everything brings all six pages back (including the one deleted earlier)
+PASS organiser: choosing another file replaces the document (repeated use)
+PASS organiser: an unchanged export keeps the source page's own rotation (90,0,0)
+PASS organiser: rotation is added to the page's existing rotation (90 + 90 = 180)
+PASS organiser: no third-party requests ()
+PASS organiser: no Content-Security-Policy violations ()
+PASS organiser: no uncaught page errors ()
+
+39/39 passed (organiser suite)
+
+=== French localisation (EN/FR routes, switching, axe) ===
+(node:27739) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/clean/quickzeta-0.4.0/app/lib/related-tools.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/clean/quickzeta-0.4.0/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS fr: /fr returns 200
+PASS fr: content is marked lang=fr and <html lang> follows once the page is live
+PASS fr: home heading is in French
+PASS fr: home title is French ("QuickZeta — Outils gratuits en ligne, sans envoi de fichiers")
+PASS fr: the home lists all 45 tools, each linking to its French page (45)
+PASS fr: searching "facture" finds the invoice tool (/fr/tools/invoice-generator)
+PASS fr: search ignores accents ("generateur" matches "Générateur")
+PASS fr: no-match message is French
+PASS fr: typing each French tool name finds that tool 
+PASS fr: the language switch on the French home leads to the English home
+PASS fr: hub document-desk: 200, 10 French tool links, no English chrome
+PASS fr: hub document-desk: hreflang en/fr/x-default present
+PASS fr: hub media-studio: 200, 13 French tool links, no English chrome
+PASS fr: hub media-studio: hreflang en/fr/x-default present
+PASS fr: hub business-kits: 200, 6 French tool links, no English chrome
+PASS fr: hub business-kits: hreflang en/fr/x-default present
+PASS fr: hub quick-calculators: 200, 5 French tool links, no English chrome
+PASS fr: hub quick-calculators: hreflang en/fr/x-default present
+PASS fr: hub everyday-tools: 200, 11 French tool links, no English chrome
+PASS fr: hub everyday-tools: hreflang en/fr/x-default present
+PASS fr: all 45 French tool pages: 200, French h1/title/canonical/hreflang/JSON-LD, no English chrome, French related links, round-trip language switch 
+PASS fr: sitemap lists the French home, hubs and all tool pages, with hreflang alternates
+PASS fr widget: word counter in French counts exactly (14 mots / 3 phrases / 2 paragraphes: 14/3/2)
+PASS fr widget: French stop words ("le", "et"…) are left out of the repeated words ("Mots les plus répétés chat ×2  Les mots courants comme « le », « et » ")
+PASS fr widget: limits section is French
+PASS fr widget: empty text shows 0 mots
+PASS fr widget: the "MAJUSCULES" button converts the text
+PASS fr widget: snake_case works on the French page
+PASS fr widget: Effacer clears
+PASS fr widget: PDF merger on the French page produces a merged PDF (1763 bytes)
+PASS fr widget: tip calculator on the French page still computes exactly (100 + 15% = $115.00; $38.33 each; the 1-cent remainder is explained)
+PASS fr widget: PDF organiser loads a PDF on the French page
+PASS fr: a related-tool link keeps the person in French
+PASS fr: “Tous les outils” returns to the French home
+PASS fr: the breadcrumb category link leads to the French hub
+PASS fr layout: no horizontal scrolling at 375 px on the home, a hub and all 45 tool pages 
+PASS fr accessibility: no serious or critical axe violations on 7 French pages 
+PASS fr: no Content-Security-Policy violations ()
+PASS fr: no uncaught page errors ()
+
+39/39 passed (French suite)
+
+=== Cloudflare static build + asset limit check ===
+
+> omnitools-free@0.4.0 build:cloudflare
+> node scripts/build-cloudflare.mjs
+
+[lastmod] skipped (Command failed: git rev-parse --is-inside-work-tree); keeping the existing app/lib/lastmod.json
+[vendor] copied PDF.js worker (1271915 bytes)
+[vendor] copied gif.js + gif.worker.js
+[vendor] wrote public/sw.js build 0.4.0-my94vzji
+▲ Next.js 16.5.3 (Turbopack)
+✓ Running next.config.mjs took 13ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 8.7s
+  Running TypeScript ...
+  Finished TypeScript in 4ms ...
+  Collecting page data using 1 worker ...
+  Generating static pages using 1 worker (0/128) ...
+  Generating static pages using 1 worker (32/128) 
+  Generating static pages using 1 worker (64/128) 
+  Generating static pages using 1 worker (96/128) 
+✓ Generating static pages using 1 worker (128/128) in 2.6s
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /about
+├ ○ /business-kits
+├ ○ /contact
+├ ○ /document-desk
+├ ○ /everyday-tools
+├ ○ /faq
+├ ○ /fr
+├   /fr/[hub]
+│ ├ ● /fr/document-desk
+│ ├ ● /fr/media-studio
+│ ├ ● /fr/business-kits
+│ └ ● [+2 more paths]
+├   /fr/tools/[slug]
+│ ├ ● /fr/tools/age-calculator
+│ ├ ● /fr/tools/audio-converter
+│ ├ ● /fr/tools/audio-noise-remover
+│ └ ● [+42 more paths]
+├ ○ /guides
+├   /guides/[slug]
+│ ├ ● /guides/how-to-merge-pdf-files
+│ ├ ● /guides/how-to-compress-a-pdf
+│ ├ ● /guides/how-to-compress-images-for-the-web
+│ └ ● [+7 more paths]
+├ ○ /icon.svg
+├ ○ /manifest.webmanifest
+├ ○ /media-studio
+├ ○ /open-source
+├ ○ /privacy
+├ ○ /quick-calculators
+├ ○ /robots.txt
+├ ○ /sitemap.xml
+├ ○ /terms
+├ ○ /tools/age-calculator
+├ ○ /tools/audio-converter
+├ ○ /tools/audio-noise-remover
+├ ○ /tools/audio-transcriber
+├ ○ /tools/background-remover
+├ ○ /tools/business-card-designer
+├ ○ /tools/color-picker-converter
+├ ○ /tools/contract-template-kit
+├ ○ /tools/countdown-timer-stopwatch
+├ ○ /tools/csv-json-converter
+├ ○ /tools/e-signature-pad
+├ ○ /tools/file-archiver
+├ ○ /tools/gif-maker
+├ ○ /tools/hash-generator
+├ ○ /tools/image-compressor
+├ ○ /tools/image-cropper
+├ ○ /tools/image-format-converter
+├ ○ /tools/image-to-pdf
+├ ○ /tools/invoice-generator
+├ ○ /tools/json-formatter
+├ ○ /tools/lorem-ipsum-generator
+├ ○ /tools/meme-generator
+├ ○ /tools/password-generator
+├ ○ /tools/pdf-compressor
+├ ○ /tools/pdf-merger
+├ ○ /tools/pdf-organizer
+├ ○ /tools/pdf-splitter
+├ ○ /tools/pdf-watermarker
+├ ○ /tools/percentage-calculator
+├ ○ /tools/photo-collage-maker
+├ ○ /tools/proposal-builder
+├ ○ /tools/qr-code-generator
+├ ○ /tools/quote-builder
+├ ○ /tools/receipt-generator
+├ ○ /tools/screen-recorder
+├ ○ /tools/text-case-converter
+├ ○ /tools/text-diff-checker
+├ ○ /tools/text-to-speech
+├ ○ /tools/timesheet-calculator
+├ ○ /tools/tip-calculator
+├ ○ /tools/typing-speed-test
+├ ○ /tools/unit-converter
+├ ○ /tools/video-slideshow-maker
+├ ○ /tools/video-trimmer
+├ ○ /tools/word-counter
+├ ○ /welcome
+└ ○ /your-data
+
+
+○  (Static)  prerendered as static content
+●  (SSG)     prerendered as static HTML (uses generateStaticParams)
+
+PASS 613 files (limit 20000)
+PASS largest file out/ffmpeg/wasm/ffmpeg-core.wasm.part0 = 8.00 MiB (limit 25 MiB)
+     total 46.3 MiB in 613 files
+PASS FFmpeg parts reassemble to 32129114 bytes with sha256 2390efa7fb66…
+PASS no unsplit ffmpeg-core.wasm in the deploy folder
+PASS _headers present
+PASS ads.txt present
+PASS sitemap.xml present
+PASS robots.txt present
+PASS 404.html present
+PASS index.html present
+
+Static site ready in ./out  (deploy with: npx wrangler deploy)
+
+=== SUMMARY ===
+PASS  lint (0 errors required)
+PASS  unit tests (csv/json, money, calc, ads policy, events + worker, card, tts, sw, engine integrity, ffmpeg-run, csp, zip names, organiser, i18n, notices)
+PASS  FFmpeg trust file matches the shipped engine
+PASS  cloudflare/_headers matches the CSP source
+PASS  clean production build
+PASS  ads-enabled TEST build (stub endpoints only)
+PASS  dependency audit (production, fails on any advisory)
+PASS  static, header, SEO, sitemap and ads-off checks
+PASS  privacy network test (with positive control)
+PASS  45 tools x phone/desktop + axe accessibility scan
+PASS  PDF merger + compressor
+PASS  text, developer and calculator tools
+PASS  file, image, PDF, QR, password and colour tools
+PASS  CSV/JSON converter through the page
+PASS  invoice / quote / receipt / proposal / contract
+PASS  business card bleed, safe area, QR and print PDF
+PASS  GIF maker
+PASS  service worker offline / update / cleanup
+PASS  text to speech (SIMULATED speech engine)
+PASS  video trimmer with real ffmpeg.wasm + tamper tests
+PASS  usage events carry no private data
+PASS  ads consent, allow-list and kill switch (stub ad endpoints)
+PASS  FFmpeg engine integrity in the browser (tamper, retry)
+PASS  calculators: exact money, errors, hydration
+PASS  14 media/functional tools (real outputs, ffprobe-checked)
+PASS  search, related tools, /your-data
+PASS  adversarial: hostile SVG/images/PDFs, exhaustion, CSP
+PASS  PDF organiser
+PASS  French localisation (EN/FR routes, switching, axe)
+PASS  Cloudflare static build + asset limit check
+
+30/30 steps passed
+exit=0

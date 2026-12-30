@@ -35,21 +35,23 @@ export default function ScreenRecorderClient() {
   const chunksRef = useRef([]);
   const timerRef = useRef(null);
 
+  const cleanupStream = () => {
+    streamRef.current?.getTracks().forEach((track) => track.stop());
+    streamRef.current = null;
+  };
+
+  /* eslint-disable react-hooks/set-state-in-effect -- feature detection is only possible in the browser, after mount */
   useEffect(() => {
     if (typeof navigator === "undefined" || !navigator.mediaDevices?.getDisplayMedia || typeof MediaRecorder === "undefined") {
       setSupported(false);
     }
     return () => {
-      cleanupStream();
+      streamRef.current?.getTracks().forEach((track) => track.stop());
+      streamRef.current = null;
       clearInterval(timerRef.current);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  const cleanupStream = () => {
-    streamRef.current?.getTracks().forEach((track) => track.stop());
-    streamRef.current = null;
-  };
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   const startRecording = async () => {
     setError(null);

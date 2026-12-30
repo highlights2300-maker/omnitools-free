@@ -1,0 +1,49 @@
+PASS shipped build: 0 ad-network requests on guide, tool and home pages even with stored consent (0)
+PASS shipped build: no ad slot and no consent banner
+PASS ads build: banner asks on a guide page when consent is unknown
+PASS ads build: nothing loads before the visitor chooses (0 requests)
+PASS ads build: Decline is as prominent as Allow (same size)
+PASS ads build: after Decline no ad request and no ad slot
+PASS ads build: Decline persists across reload (no banner, no ads)
+PASS ads build: after Allow exactly one ad script request with the publisher id (1)
+PASS ads build: an ad slot with a unit id is rendered after consent
+PASS ads build: the slot is labelled 'Advertisement'
+PASS ads build: withdrawing consent clears the record, removes ads and asks again
+PASS ads build: no further ad requests after withdrawal (0 new)
+PASS kill switch: kill file says disabled:true -> no ads even though visitor consented (0 requests)
+PASS kill switch: kill file returns HTTP 500 -> no ads even though visitor consented (0 requests)
+PASS kill switch: kill file is not JSON -> no ads even though visitor consented (0 requests)
+PASS kill switch: kill file missing the field -> no ads even though visitor consented (0 requests)
+PASS kill switch: kill file disabled:'false' (string, not boolean) -> no ads even though visitor consented (0 requests)
+PASS control: with consent and kill-file ok, the guide page DOES load ads (so the zero results elsewhere are meaningful)
+PASS private/non-article page /tools/pdf-merger: no ads, no banner, no ad request
+PASS private/non-article page /tools/invoice-generator: no ads, no banner, no ad request
+PASS private/non-article page /tools/password-generator: no ads, no banner, no ad request
+PASS private/non-article page /: no ads, no banner, no ad request
+PASS private/non-article page /guides: no ads, no banner, no ad request
+PASS private/non-article page /privacy: no ads, no banner, no ad request
+PASS private/non-article page /welcome: no ads, no banner, no ad request
+PASS private/non-article page /business-kits: no ads, no banner, no ad request
+PASS C1: ad script is running on the guide before navigating
+PASS C1: the guide contains a link into a tool
+PASS C1: guide -> tool was a FULL page load (document replaced), not a client-side transition
+PASS C1: no ad script, global or slot exists on the tool page
+PASS C1: no ad requests after reaching the tool page
+PASS C2: back from the tool to the guide shows the ad slot again (consent still granted)
+PASS C3: tool page loads no ad script
+PASS C3: opening a guide afterwards loads exactly one ad script
+PASS C4: router.push from a guide to a tool reloads the page and drops the ad script
+PASS C5: tab 1 shows an ad
+PASS C5: tab 1 reloaded itself when consent was withdrawn in tab 2
+PASS C5: tab 1 has no ad slot or script afterwards
+PASS C5: no ad requests after withdrawal in either tab (0)
+PASS C6: ad visible before the kill switch is flipped
+PASS C6: kill switch flipped mid-session -> page reloaded, no ad slot, no ad script
+PASS C6: no ad requests after the kill switch (0)
+PASS C7: kill file unreachable -> ad slot removed (fails closed)
+PASS C7: the page was not reloaded (an offline reload would have broken it)
+PASS C7: when the kill file is reachable and ok again the slot returns
+PASS C8: ads-enabled test build contacts only ad-stub.invalid (ad-stub.invalid)
+PASS C8: the test build's page never mentions the real AdSense host or the real publisher id
+
+47/47 passed

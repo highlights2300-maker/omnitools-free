@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { alternatesFor } from "../../lib/i18n/index.mjs";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import ReceiptGeneratorClient from "./ReceiptGeneratorClient";
@@ -15,7 +16,7 @@ export const metadata = {
     "receipt template for small business",
     "print receipt to pdf",
   ],
-  alternates: { canonical: "https://quickzeta.com/tools/receipt-generator" },
+  alternates: alternatesFor("/tools/receipt-generator"),
   ...toolSocialMeta({
     slug: "receipt-generator",
     title: "Free Receipt Generator — No Sign Up, Instant PDF",

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { alternatesFor } from "../../lib/i18n/index.mjs";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import TipCalculatorClient from "./TipCalculatorClient";
@@ -15,7 +16,7 @@ export const metadata = {
     "restaurant tip calculator online",
     "bill splitter tool",
   ],
-  alternates: { canonical: "https://quickzeta.com/tools/tip-calculator" },
+  alternates: alternatesFor("/tools/tip-calculator"),
   ...toolSocialMeta({
     slug: "tip-calculator",
     title: "Free Tip Calculator Online — Split the Bill, No Sign Up",

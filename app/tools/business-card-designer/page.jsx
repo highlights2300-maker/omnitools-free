@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { alternatesFor } from "../../lib/i18n/index.mjs";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import BusinessCardDesignerClient from "./BusinessCardDesignerClient";
@@ -15,7 +16,7 @@ export const metadata = {
     "design business card no upload",
     "double sided business card maker",
   ],
-  alternates: { canonical: "https://quickzeta.com/tools/business-card-designer" },
+  alternates: alternatesFor("/tools/business-card-designer"),
   ...toolSocialMeta({
     slug: "business-card-designer",
     title: "Free Business Card Designer Online — No Upload",

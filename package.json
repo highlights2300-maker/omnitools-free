@@ -1,6 +1,6 @@
 {
   "name": "omnitools-free",
-  "version": "0.1.0",
+  "version": "0.4.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -8,23 +8,36 @@
     "start": "next start",
     "lint": "eslint",
     "lastmod": "node scripts/gen-lastmod.mjs",
-    "prebuild": "node scripts/gen-lastmod.mjs"
+    "prebuild": "node scripts/gen-lastmod.mjs && node scripts/copy-vendor.mjs",
+    "predev": "node scripts/copy-vendor.mjs",
+    "test:static": "node tests/static-checks.mjs",
+    "test:privacy": "node tests/privacy.e2e.mjs",
+    "release:check": "node scripts/release-check.mjs",
+    "build:cloudflare": "node scripts/build-cloudflare.mjs",
+    "test:unit": "node --test tests/csv-json.test.mjs tests/tts.unit.test.mjs tests/sw.unit.test.cjs tests/money.test.mjs tests/ads-policy.test.mjs tests/events.test.mjs tests/card-spec.test.mjs tests/engine-integrity.test.mjs tests/calc.test.mjs tests/ffmpeg-run.test.mjs tests/csp.test.mjs tests/zip-names.test.mjs tests/pdf-organize.test.mjs tests/i18n.test.mjs tests/notices.test.mjs tests/events-worker.test.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
+    "gif.js": "0.2.0",
     "jszip": "^3.10.1",
     "lucide-react": "^1.24.0",
-    "next": "16.2.10",
+    "next": "16.5.3",
     "pdf-lib": "^1.17.1",
-    "pdfjs-dist": "^6.1.200",
+    "pdfjs-dist": "^6.5.438",
     "qrcode": "^1.5.4",
     "react": "19.2.4",
     "react-dom": "19.2.4"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
+    "axe-core": "4.10.3",
     "eslint": "^9",
-    "eslint-config-next": "16.2.10",
+    "eslint-config-next": "16.5.3",
+    "jsqr": "1.4.0",
+    "playwright": "1.63.0",
     "tailwindcss": "^4"
+  },
+  "engines": {
+    "node": ">=20.9"
   }
 }

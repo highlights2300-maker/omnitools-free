@@ -9,32 +9,38 @@ const CHAR_SETS = {
   numbers: "0123456789",
   symbols: "!@#$%^&*()_+-=[]{}|;:,.<>?",
 };
-const AMBIGUOUS = "il1Lo0O";
+const AMBIGUOUS = "ilI1Lo0O";
 
+// Uniform random integer in [0, max) from the Web Crypto API. Values from the biased tail of the
+// 32-bit range are rejected so that no character is more likely than another (plain "% max" is biased).
 function secureRandomInt(max) {
   const array = new Uint32Array(1);
-  crypto.getRandomValues(array);
+  const limit = Math.floor(0x100000000 / max) * max;
+  do {
+    crypto.getRandomValues(array);
+  } while (array[0] >= limit);
   return array[0] % max;
 }
 
 function generatePassword({ length, lower, upper, numbers, symbols, excludeAmbiguous }) {
-  let pool = "";
-  if (lower) pool += CHAR_SETS.lower;
-  if (upper) pool += CHAR_SETS.upper;
-  if (numbers) pool += CHAR_SETS.numbers;
-  if (symbols) pool += CHAR_SETS.symbols;
+  const strip = (set) => (excludeAmbiguous ? set.split("").filter((c) => !AMBIGUOUS.includes(c)).join("") : set);
+  const sets = [];
+  if (lower) sets.push(strip(CHAR_SETS.lower));
+  if (upper) sets.push(strip(CHAR_SETS.upper));
+  if (numbers) sets.push(strip(CHAR_SETS.numbers));
+  if (symbols) sets.push(strip(CHAR_SETS.symbols));
+  const pool = sets.join("");
   if (!pool) return "";
-  if (excludeAmbiguous) {
-    pool = pool
-      .split("")
-      .filter((c) => !AMBIGUOUS.includes(c))
-      .join("");
+  const chars = [];
+  // Guarantee at least one character from every selected class (when the length allows), then fill the rest from the full pool.
+  for (const set of sets) if (chars.length < length) chars.push(set[secureRandomInt(set.length)]);
+  while (chars.length < length) chars.push(pool[secureRandomInt(pool.length)]);
+  // Fisher-Yates shuffle with the same unbiased generator so the guaranteed characters are not always first.
+  for (let i = chars.length - 1; i > 0; i--) {
+    const j = secureRandomInt(i + 1);
+    [chars[i], chars[j]] = [chars[j], chars[i]];
   }
-  let result = "";
-  for (let i = 0; i < length; i++) {
-    result += pool[secureRandomInt(pool.length)];
-  }
-  return result;
+  return chars.join("");
 }
 
 function estimateStrength(pw, options) {
@@ -66,13 +72,19 @@ export default function PasswordGeneratorClient() {
   const regenerate = () => setPassword(generatePassword(options));
 
   useEffect(() => {
+    // Passwords come from crypto.getRandomValues and must only be generated in the browser, never during SSR.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     regenerate();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [length, lower, upper, numbers, symbols, excludeAmbiguous]);
 
   const copy = async () => {
     if (!password) return;
-    await navigator.clipboard.writeText(password);
+    try {
+      await navigator.clipboard.writeText(password);
+    } catch {
+      return;
+    }
     setCopied(true);
     setTimeout(() => setCopied(false), 1500);
   };
@@ -83,7 +95,7 @@ export default function PasswordGeneratorClient() {
   return (
     <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
       <div className="flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-950/60 p-2">
-        <div className="flex h-12 flex-1 items-center overflow-x-auto px-3 font-mono text-base text-slate-100">
+        <div tabIndex={0} role="group" aria-label="Generated password" data-testid="password-output" className="flex h-12 flex-1 items-center overflow-x-auto px-3 font-mono text-base text-slate-100">
           {password || (noOptionsSelected ? "Select at least one character type" : "…")}
         </div>
         <button

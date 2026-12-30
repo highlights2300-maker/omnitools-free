@@ -1,0 +1,28 @@
+# Applied by Cloudflare Workers static assets / Pages (same file format).
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net; worker-src 'self' blob:; connect-src 'self' blob: data: https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://staticimgly.com https://*.staticimgly.com; img-src 'self' data: blob:; media-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Permissions-Policy: camera=(self), microphone=(self), display-capture=(self), geolocation=(), payment=(), usb=(), serial=(), accelerometer=(), gyroscope=(), magnetometer=()
+  Strict-Transport-Security: max-age=31536000
+
+/ads-kill.json
+  Cache-Control: no-store
+
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/sw.js
+  Cache-Control: no-cache, max-age=0, must-revalidate
+
+/ffmpeg/wasm/*
+  Cache-Control: public, max-age=604800
+  Content-Type: application/octet-stream
+
+/ffmpeg/wasm/manifest.json
+  Cache-Control: public, max-age=3600
+  Content-Type: application/json
+
+/vendor/*
+  Cache-Control: public, max-age=604800

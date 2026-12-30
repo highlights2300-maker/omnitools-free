@@ -49,14 +49,31 @@ export default function PdfWatermarkerClient() {
       const doc = await PDFDocument.load(bytes);
       const font = await doc.embedFont(StandardFonts.HelveticaBold);
       const pages = doc.getPages();
-      const textWidth = font.widthOfTextAtSize(text, fontSize);
+      const label = text.trim();
+      try {
+        font.widthOfTextAtSize(label, 12);
+      } catch {
+        throw new Error("UNSUPPORTED_CHARS");
+      }
+      const angle = (45 * Math.PI) / 180;
 
       pages.forEach((page) => {
         const { width, height } = page.getSize();
-        page.drawText(text, {
-          x: width / 2 - textWidth / 2,
-          y: height / 2,
-          size: fontSize,
+        // Shrink the text if needed so it fits along the page diagonal (80% of its length) instead of running off the page.
+        const diagonal = Math.hypot(width, height) * 0.8;
+        const naturalWidth = font.widthOfTextAtSize(label, fontSize);
+        const size = naturalWidth > diagonal ? (fontSize * diagonal) / naturalWidth : fontSize;
+        const tw = font.widthOfTextAtSize(label, size);
+        const th = font.heightAtSize(size, { descender: false });
+        // pdf-lib rotates around the text's start point, so compute the start point that puts the text's centre at the page centre.
+        const cx = width / 2;
+        const cy = height / 2;
+        const x = cx - ((tw / 2) * Math.cos(angle) - (th / 2) * Math.sin(angle));
+        const y = cy - ((tw / 2) * Math.sin(angle) + (th / 2) * Math.cos(angle));
+        page.drawText(label, {
+          x,
+          y,
+          size,
           font,
           color: rgb(0.1, 0.1, 0.1),
           opacity: Number(opacity),
@@ -71,7 +88,11 @@ export default function PdfWatermarkerClient() {
         return URL.createObjectURL(blob);
       });
     } catch (e) {
-      setError("Couldn't watermark that PDF. Try a different file.");
+      setError(
+        e?.message === "UNSUPPORTED_CHARS"
+          ? "The watermark contains characters the built-in PDF font cannot draw. Use Latin letters, numbers and common punctuation."
+          : "Couldn't watermark that PDF. Try a different file."
+      );
     } finally {
       setBusy(false);
     }

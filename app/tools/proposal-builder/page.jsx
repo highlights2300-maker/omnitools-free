@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { alternatesFor } from "../../lib/i18n/index.mjs";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import ProposalBuilderClient from "./ProposalBuilderClient";
@@ -15,7 +16,7 @@ export const metadata = {
     "proposal generator for freelancers",
     "business proposal maker online",
   ],
-  alternates: { canonical: "https://quickzeta.com/tools/proposal-builder" },
+  alternates: alternatesFor("/tools/proposal-builder"),
   ...toolSocialMeta({
     slug: "proposal-builder",
     title: "Free Proposal Builder — No Sign Up, Instant PDF",

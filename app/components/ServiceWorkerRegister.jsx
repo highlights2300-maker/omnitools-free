@@ -9,7 +9,7 @@ export default function ServiceWorkerRegister() {
     // Registering only after the page has fully loaded avoids competing
     // with the initial page's own network requests for bandwidth.
     const register = () => {
-      navigator.serviceWorker.register("/sw.js").catch((err) => {
+      navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" }).catch((err) => {
         console.error("Service worker registration failed:", err);
       });
     };

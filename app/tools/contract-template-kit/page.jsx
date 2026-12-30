@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { alternatesFor } from "../../lib/i18n/index.mjs";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import ContractTemplateClient from "./ContractTemplateClient";
@@ -15,7 +16,7 @@ export const metadata = {
     "service agreement maker free",
     "print contract to pdf",
   ],
-  alternates: { canonical: "https://quickzeta.com/tools/contract-template-kit" },
+  alternates: alternatesFor("/tools/contract-template-kit"),
   ...toolSocialMeta({
     slug: "contract-template-kit",
     title: "Free Service Agreement Template — No Sign Up, Instant PDF",

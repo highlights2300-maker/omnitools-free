@@ -1,5 +1,6 @@
 "use client";
 
+import { acceptImages } from "../../lib/limits.mjs";
 import { useRef, useState } from "react";
 import { Film, Trash2, Loader2, Download, Music2, Upload, Type } from "lucide-react";
 
@@ -48,7 +49,8 @@ export default function VideoSlideshowMakerClient() {
   const canvasRef = useRef(null);
 
   const addFiles = (fileList) => {
-    const picked = Array.from(fileList || []).filter((f) => f.type.startsWith("image/"));
+    const { picked, message } = acceptImages(fileList, files.length);
+    if (message) setError(message);
     if (!picked.length) return;
     setResultUrl(null);
     picked.forEach((file) => {

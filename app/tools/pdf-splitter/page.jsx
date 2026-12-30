@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { alternatesFor } from "../../lib/i18n/index.mjs";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import PdfSplitterClient from "./PdfSplitterClient";
@@ -15,7 +16,7 @@ export const metadata = {
     "pdf page extractor no sign up",
     "separate pdf pages online",
   ],
-  alternates: { canonical: "https://quickzeta.com/tools/pdf-splitter" },
+  alternates: alternatesFor("/tools/pdf-splitter"),
   ...toolSocialMeta({
     slug: "pdf-splitter",
     title: "Free PDF Splitter Online — Extract Pages, No Upload",

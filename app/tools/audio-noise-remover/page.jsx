@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { alternatesFor } from "../../lib/i18n/index.mjs";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import AudioNoiseRemoverClient from "./AudioNoiseRemoverClient";
@@ -15,7 +16,7 @@ export const metadata = {
     "reduce hiss recording free",
     "normalize audio volume online",
   ],
-  alternates: { canonical: "https://quickzeta.com/tools/audio-noise-remover" },
+  alternates: alternatesFor("/tools/audio-noise-remover"),
   ...toolSocialMeta({
     slug: "audio-noise-remover",
     title: "Free Audio Noise Remover & Enhancer Online — No Upload",

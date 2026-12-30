@@ -78,7 +78,11 @@ function HashRow({ label, value }) {
   const [copied, setCopied] = useState(false);
   const copy = async () => {
     if (!value) return;
-    await navigator.clipboard.writeText(value);
+    try {
+      await navigator.clipboard.writeText(value);
+    } catch {
+      return;
+    }
     setCopied(true);
     setTimeout(() => setCopied(false), 1200);
   };
@@ -86,7 +90,7 @@ function HashRow({ label, value }) {
     <div>
       <label className="mb-1 block text-[11px] uppercase tracking-wider text-slate-500">{label}</label>
       <div className="flex gap-2">
-        <div className="h-11 flex-1 overflow-x-auto rounded-lg border border-slate-800 bg-slate-950/60 px-3 font-mono text-xs leading-[2.75rem] text-slate-200">
+        <div tabIndex={0} role="group" aria-label={`${label} value`} className="h-11 flex-1 overflow-x-auto rounded-lg border border-slate-800 bg-slate-950/60 px-3 font-mono text-xs leading-[2.75rem] text-slate-200">
           {value || "…"}
         </div>
         <button

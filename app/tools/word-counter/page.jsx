@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { alternatesFor } from "../../lib/i18n/index.mjs";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import WordCounterClient from "./WordCounterClient";
@@ -15,7 +16,7 @@ export const metadata = {
     "word count tool online",
     "sentence counter free",
   ],
-  alternates: { canonical: "https://quickzeta.com/tools/word-counter" },
+  alternates: alternatesFor("/tools/word-counter"),
   ...toolSocialMeta({
     slug: "word-counter",
     title: "Free Word Counter Online — Words, Characters & Reading Time",

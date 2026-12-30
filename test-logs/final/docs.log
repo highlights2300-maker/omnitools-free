@@ -1,0 +1,21 @@
+PASS invoice-generator: default items give subtotal $910.00
+PASS invoice-generator: 8.25% tax on 910.00 = $75.08, total $985.08 (half-up, exact)
+PASS invoice-generator: 3 x 19.995 = $59.99 (no float error)
+PASS invoice-generator: empty qty / non-numeric rate never shows NaN
+PASS invoice-generator: 1,000,000 x 999,999.99 = $999,999,990,000.00 exactly
+PASS invoice-generator: Print / Save as PDF calls window.print once
+PASS invoice-generator: currency symbol switches to €
+PASS quote-builder: default items give subtotal $1,850.00
+PASS quote-builder: 8.25% tax on 1,850.00 = $152.63, total $2,002.63 (half-up, exact)
+PASS quote-builder: 3 x 19.995 = $59.99 (no float error)
+PASS quote-builder: empty qty / non-numeric rate never shows NaN
+PASS quote-builder: 1,000,000 x 999,999.99 = $999,999,990,000.00 exactly
+PASS quote-builder: Print / Save as PDF calls window.print once
+PASS quote-builder: currency symbol switches to €
+PASS receipt: 0.1 + 0.2 = $0.30 (2 lines)
+PASS proposal: 1200.55 + 99.45 = 1,300.00 (2 lines)
+PASS contract: sections render
+PASS contract: print hook fires
+PASS no console/page errors incl. hydration (0) 
+
+19/19 passed

@@ -1,6 +1,9 @@
 "use client";
 
+import { canvasTaintMessage } from "../../lib/canvas-export.mjs";
+import { rejectFile, checkImageDims } from "../../lib/limits.mjs";
 import { useEffect, useRef, useState } from "react";
+import { encodeBmp24 } from "../../lib/bmp.mjs";
 import { Repeat, UploadCloud, Loader2, FileOutput } from "lucide-react";
 
 function formatBytes(bytes) {
@@ -11,26 +14,46 @@ function formatBytes(bytes) {
 }
 
 export default function ImageFormatConverterClient() {
+  const [pickError, setPickError] = useState(null);
   const [file, setFile] = useState(null);
   const [imageUrl, setImageUrl] = useState(null);
   const [format, setFormat] = useState("image/png");
   const [outUrl, setOutUrl] = useState(null);
   const [outSize, setOutSize] = useState(0);
   const [supportsAlpha, setSupportsAlpha] = useState(true);
+  const [error, setError] = useState(null);
   const fileInputRef = useRef(null);
 
   const onPickFile = (f) => {
-    if (!f || !f.type.startsWith("image/")) return;
+    if (!f) return;
+    const why = rejectFile(f, "image");
+    if (why) { setPickError(why); return; }
+    setPickError(null);
     setFile(f);
     setImageUrl(URL.createObjectURL(f));
     setOutUrl(null);
     setFormat(f.type === "image/png" ? "image/jpeg" : "image/png");
   };
 
+  /* eslint-disable react-hooks/set-state-in-effect -- conversion job: flags are set when a job starts */
   useEffect(() => {
     if (!file || !imageUrl) return;
+    let cancelled = false;
+    setError(null);
+    setOutUrl((prev) => {
+      if (prev) URL.revokeObjectURL(prev);
+      return null; // never leave a previous format downloadable while the new one is being made
+    });
     const img = new Image();
+    img.onerror = () => {
+      if (cancelled) return;
+      setOutUrl(null);
+      setError(`Could not read "${file.name}" as an image. It may be corrupted or an unsupported format.`);
+    };
     img.onload = () => {
+      if (cancelled) return;
+      const tooBig = checkImageDims(img.naturalWidth, img.naturalHeight);
+      if (tooBig) { setOutUrl(null); setError(tooBig); return; }
       const canvas = document.createElement("canvas");
       canvas.width = img.naturalWidth;
       canvas.height = img.naturalHeight;
@@ -40,22 +63,36 @@ export default function ImageFormatConverterClient() {
         ctx.fillRect(0, 0, canvas.width, canvas.height);
       }
       ctx.drawImage(img, 0, 0);
-      setSupportsAlpha(format !== "image/jpeg");
-      canvas.toBlob(
-        (blob) => {
-          if (!blob) return;
-          setOutUrl((prev) => {
-            if (prev) URL.revokeObjectURL(prev);
-            return URL.createObjectURL(blob);
-          });
-          setOutSize(blob.size);
-        },
-        format,
-        0.92
-      );
+      setSupportsAlpha(format === "image/png" || format === "image/webp");
+      const publish = (blob) => {
+        if (cancelled) return;
+        if (!blob || blob.type !== format) {
+          // Some browsers silently fall back to PNG when they cannot encode a type: never label that as the requested format.
+          setOutUrl(null);
+          setError("This browser cannot encode that format. Please choose another one.");
+          return;
+        }
+        setOutUrl((prev) => {
+          if (prev) URL.revokeObjectURL(prev);
+          return URL.createObjectURL(blob);
+        });
+        setOutSize(blob.size);
+      };
+      const taint = canvasTaintMessage(canvas);
+      if (taint) { setOutUrl(null); setError(taint); return; }
+      if (format === "image/bmp") {
+        const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        publish(new Blob([encodeBmp24(data, canvas.width, canvas.height)], { type: "image/bmp" }));
+      } else {
+        canvas.toBlob(publish, format, 0.92);
+      }
     };
     img.src = imageUrl;
+    return () => {
+      cancelled = true;
+    };
   }, [file, imageUrl, format]);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   const extFor = (f) => (f === "image/png" ? "png" : f === "image/webp" ? "webp" : f === "image/jpeg" ? "jpg" : "bmp");
 
@@ -69,6 +106,7 @@ export default function ImageFormatConverterClient() {
 
   return (
     <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
+      {pickError && !file && <p role="alert" className="mb-3 text-xs text-red-400">{pickError}</p>}
       {!file ? (
         <div
           onClick={() => fileInputRef.current?.click()}
@@ -138,7 +176,12 @@ export default function ImageFormatConverterClient() {
               ))}
             </div>
             {!supportsAlpha && (
-              <p className="mt-2 text-[11px] text-slate-500">JPG doesn't support transparency — it's filled with white.</p>
+              <p className="mt-2 text-[11px] text-slate-500">JPG and BMP don't support transparency here — transparent areas are filled with white.</p>
+            )}
+            {error && (
+              <p role="alert" className="mt-3 rounded-lg border border-red-500/40 bg-red-500/10 p-3 text-sm text-red-300">
+                {error}
+              </p>
             )}
           </div>
 

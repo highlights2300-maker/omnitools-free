@@ -1,5 +1,7 @@
 "use client";
 
+import { canvasTaintMessage } from "../../lib/canvas-export.mjs";
+import { acceptImages, checkImageDims } from "../../lib/limits.mjs";
 import { useEffect, useId, useRef, useState } from "react";
 import { LayoutGrid, Loader2, FileOutput, X, ChevronLeft, ChevronRight, AlertCircle } from "lucide-react";
 
@@ -74,6 +76,7 @@ export default function PhotoCollageClient() {
   const [cell, setCell] = useState(360);
   const [format, setFormat] = useState("image/png");
   const [outUrl, setOutUrl] = useState(null);
+  const [builtKey, setBuiltKey] = useState(""); // which settings the current output was built from
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
   const fileInputRef = useRef(null);
@@ -95,7 +98,7 @@ export default function PhotoCollageClient() {
 
   const addFiles = async (fileList) => {
     const all = Array.from(fileList || []);
-    const images = all.filter((f) => f.type.startsWith("image/"));
+    const images = acceptImages(all, 0).picked;
     const notImages = all.length - images.length;
     const room = MAX_PHOTOS - filesRef.current.length;
     const picked = images.slice(0, Math.max(0, room));
@@ -107,7 +110,7 @@ export default function PhotoCollageClient() {
           new Promise((resolve) => {
             const url = URL.createObjectURL(file);
             const img = new Image();
-            img.onload = () => resolve({ file, url, img });
+            img.onload = () => { if (checkImageDims(img.naturalWidth, img.naturalHeight)) { URL.revokeObjectURL(url); resolve(null); } else resolve({ file, url, img }); };
             img.onerror = () => {
               URL.revokeObjectURL(url);
               resolve(null);
@@ -163,6 +166,11 @@ export default function PhotoCollageClient() {
     setNotice("");
   };
 
+  // The output is only valid for the exact settings it was built from. Until the new render is done the download stays
+  // disabled, so a quick click can never save a picture that no longer matches what is on screen.
+  const settingsKey = JSON.stringify([files.map((f) => f.url), layout, gap, radius, bgColor, cell, format]);
+  const stale = builtKey !== settingsKey;
+
   // Render the collage (debounced; stale renders are discarded)
   useEffect(() => {
     if (files.length < 2) return;
@@ -194,6 +202,8 @@ export default function PhotoCollageClient() {
         ctx.restore();
       });
 
+      const taint = canvasTaintMessage(canvas);
+      if (taint) { setNotice(taint); return; }
       canvas.toBlob(
         (blob) => {
           if (cancelled || !blob) {
@@ -204,6 +214,7 @@ export default function PhotoCollageClient() {
           const old = outUrlRef.current;
           outUrlRef.current = url;
           setOutUrl(url);
+          setBuiltKey(settingsKey);
           setBusy(false);
           if (old) URL.revokeObjectURL(old);
         },
@@ -215,10 +226,10 @@ export default function PhotoCollageClient() {
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [files, layout, gap, radius, bgColor, cell, format]);
+  }, [files, layout, gap, radius, bgColor, cell, format, settingsKey]);
 
   const download = () => {
-    if (!outUrl) return;
+    if (!outUrl || stale) return;
     const a = document.createElement("a");
     a.href = outUrl;
     a.download = `collage.${format === "image/png" ? "png" : "jpg"}`;
@@ -429,7 +440,7 @@ export default function PhotoCollageClient() {
           </div>
 
           <div className="mt-4 flex items-center justify-center overflow-hidden rounded-xl border border-slate-800 bg-white p-2">
-            {busy || !outUrl ? (
+            {busy || stale || !outUrl ? (
               <Loader2 className="h-6 w-6 animate-spin text-amber-400" aria-label="Building collage" />
             ) : (
               // eslint-disable-next-line @next/next/no-img-element
@@ -442,7 +453,7 @@ export default function PhotoCollageClient() {
 
           <button
             onClick={download}
-            disabled={!outUrl || busy}
+            disabled={!outUrl || busy || stale}
             className="mt-4 inline-flex h-12 items-center gap-2 rounded-lg bg-amber-400 px-5 text-sm font-semibold text-slate-950 transition hover:bg-amber-300 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <FileOutput className="h-4 w-4" />

@@ -1,4 +1,5 @@
 import { Camera } from "lucide-react";
+import { alternatesFor } from "../lib/i18n/index.mjs";
 import CategoryHubShell from "../components/CategoryHubShell";
 import { CATEGORIES, socialMeta } from "../lib/site-meta";
 
@@ -12,7 +13,7 @@ export const metadata = {
     "background remover compress convert free",
     "media tools no sign up",
   ],
-  alternates: { canonical: "https://quickzeta.com/media-studio" },
+  alternates: alternatesFor("/media-studio"),
   ...socialMeta({
     title: "Free Image, Video & Audio Tools Online",
     description: "Compress, crop, convert, and edit media entirely in your browser.",

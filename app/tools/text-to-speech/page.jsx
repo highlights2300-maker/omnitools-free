@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { alternatesFor } from "../../lib/i18n/index.mjs";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import TextToSpeechClient from "./TextToSpeechClient";
@@ -15,7 +16,7 @@ export const metadata = {
     "tts online no download",
     "text to voice converter free",
   ],
-  alternates: { canonical: "https://quickzeta.com/tools/text-to-speech" },
+  alternates: alternatesFor("/tools/text-to-speech"),
   ...toolSocialMeta({
     slug: "text-to-speech",
     title: "Free Text to Speech Online — No Sign Up, No Download",
@@ -57,9 +58,9 @@ export default function TextToSpeechPage() {
             </h2>
             <p className="mt-2">
               Rather than sending text to QuickZeta to generate audio, this tool uses a feature already
-              built into your browser — the same technology behind screen readers. Voices marked "on
-              this device" are generated locally. Voices marked "online voice" are provided by your
-              browser's own service and may send the text there, so pick an on-device voice for
+              built into your browser — the same technology behind screen readers. Only on-device voices are offered until you tick &quot;Allow online voices&quot;. Voices marked
+              "online" are provided by your browser's own service and send the text there, so leave
+              that box off for
               anything private.
             </p>
           </section>

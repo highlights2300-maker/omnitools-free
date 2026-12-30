@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { alternatesFor } from "../../lib/i18n/index.mjs";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import LoremIpsumGeneratorClient from "./LoremIpsumGeneratorClient";
@@ -15,7 +16,7 @@ export const metadata = {
     "lorem ipsum paragraphs online",
     "filler text generator",
   ],
-  alternates: { canonical: "https://quickzeta.com/tools/lorem-ipsum-generator" },
+  alternates: alternatesFor("/tools/lorem-ipsum-generator"),
   ...toolSocialMeta({
     slug: "lorem-ipsum-generator",
     title: "Free Lorem Ipsum Generator Online — No Sign Up",

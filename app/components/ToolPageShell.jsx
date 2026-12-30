@@ -2,16 +2,22 @@ import Link from "next/link";
 import { ArrowLeft, ShieldCheck, Lock, Zap } from "lucide-react";
 import LogoMark from "./Logo";
 import { CATEGORIES, TOOL_CATEGORY } from "../lib/site-meta";
+import ToolTracker from "./ToolTracker";
 import { TOOL_CATALOG } from "../lib/related-tools";
+import { t, CATEGORY_FR } from "../lib/i18n/ui.mjs";
+import { FR_TOOLS } from "../lib/i18n/fr-tools.mjs";
+import { localePath } from "../lib/i18n/index.mjs";
 
 const SITE = "https://quickzeta.com";
 
 // Structured data (JSON-LD) so search engines know each tool page is a free web app.
 // Only facts that are true for every tool: free to use, runs in the browser. No ratings or reviews.
-function toolJsonLd({ slug, title, description }) {
-  const url = `${SITE}/tools/${slug}`;
+function toolJsonLd({ slug, title, description, locale = "en" }) {
+  const url = `${SITE}${localePath(locale, `/tools/${slug}`)}`;
   const cat = CATEGORIES[TOOL_CATEGORY[slug]];
-  const toolName = TOOL_CATALOG[slug]?.name || title;
+  const toolName = (locale === "fr" ? FR_TOOLS[slug]?.name : TOOL_CATALOG[slug]?.name) || title;
+  const catName = locale === "fr" ? CATEGORY_FR[TOOL_CATEGORY[slug]]?.name : cat?.name;
+  const home = SITE + (locale === "fr" ? "/fr" : "");
   return [
     {
       "@context": "https://schema.org",
@@ -19,6 +25,7 @@ function toolJsonLd({ slug, title, description }) {
       name: title,
       url,
       description,
+      inLanguage: locale,
       applicationCategory: cat?.appCategory || "UtilitiesApplication",
       operatingSystem: "Any (runs in browser)",
       isAccessibleForFree: true,
@@ -29,8 +36,8 @@ function toolJsonLd({ slug, title, description }) {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: SITE },
-        ...(cat ? [{ "@type": "ListItem", position: 2, name: cat.name, item: `${SITE}${cat.href}` }] : []),
+        { "@type": "ListItem", position: 1, name: t(locale, "nav.home"), item: home },
+        ...(cat ? [{ "@type": "ListItem", position: 2, name: catName, item: `${SITE}${localePath(locale, cat.href)}` }] : []),
         { "@type": "ListItem", position: cat ? 3 : 2, name: toolName, item: url },
       ],
     },
@@ -38,21 +45,22 @@ function toolJsonLd({ slug, title, description }) {
 }
 
 // Visible breadcrumb that matches the BreadcrumbList above: Home > Category > Tool.
-export function Breadcrumbs({ slug }) {
+export function Breadcrumbs({ slug, locale = "en" }) {
   const cat = CATEGORIES[TOOL_CATEGORY[slug]];
-  const toolName = TOOL_CATALOG[slug]?.name;
+  const toolName = locale === "fr" ? FR_TOOLS[slug]?.name : TOOL_CATALOG[slug]?.name;
+  const catName = locale === "fr" ? CATEGORY_FR[TOOL_CATEGORY[slug]]?.name : cat?.name;
   if (!toolName) return null;
   return (
-    <nav aria-label="Breadcrumb" className="no-print mb-3 text-xs text-slate-500">
+    <nav aria-label={t(locale, "nav.breadcrumb")} className="no-print mb-3 text-xs text-slate-500">
       <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
         <li>
-          <Link href="/" className="hover:text-slate-300">Home</Link>
+          <Link href={localePath(locale, "/")} className="hover:text-slate-300">{t(locale, "nav.home")}</Link>
         </li>
         {cat && (
           <>
             <li aria-hidden="true">/</li>
             <li>
-              <Link href={cat.href} className="hover:text-slate-300">{cat.name}</Link>
+              <Link href={localePath(locale, cat.href)} className="hover:text-slate-300">{catName}</Link>
             </li>
           </>
         )}
@@ -83,25 +91,29 @@ export function FaqJsonLd({ items }) {
   );
 }
 
-export function ToolJsonLd({ slug, title, description }) {
+export function ToolJsonLd({ slug, title, description, locale = "en" }) {
   return (
     <script
       type="application/ld+json"
       // "<" is escaped so the JSON can never close the script tag early.
       dangerouslySetInnerHTML={{
-        __html: JSON.stringify(toolJsonLd({ slug, title, description })).replace(/</g, "\\u003c"),
+        __html: JSON.stringify(toolJsonLd({ slug, title, description, locale })).replace(/</g, "\\u003c"),
       }}
     />
   );
 }
 
-export default function ToolPageShell({ title, subtitle, badges, children, article, slug, description }) {
+export default function ToolPageShell({ title, subtitle, badges, children, article, slug, description, locale = "en", englishPath }) {
+  const L = (k) => t(locale, k);
+  // The path of the English version of this page, used by the language switch (tool pages: /tools/<slug>).
+  const enPath = englishPath || (slug ? `/tools/${slug}` : "/");
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">
-      {slug && <ToolJsonLd slug={slug} title={title} description={description} />}
+      {slug && <ToolJsonLd slug={slug} title={title} description={description} locale={locale} />}
+      {slug && <ToolTracker slug={slug} />}
       <header className="no-print border-b border-slate-900 bg-slate-950/80 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 md:px-8">
-          <Link href="/" className="flex items-center gap-3">
+          <Link href={localePath(locale, "/")} className="flex items-center gap-3">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-400 text-slate-950">
               <LogoMark className="h-4 w-4" />
             </div>
@@ -109,27 +121,32 @@ export default function ToolPageShell({ title, subtitle, badges, children, artic
               Quick<span className="text-amber-400">Zeta</span>
             </span>
           </Link>
+          <nav aria-label={L("nav.language")} className="flex items-center gap-1 text-xs">
+            {locale === "fr"
+              ? <Link href={enPath} hrefLang="en" lang="en" className="rounded px-2 py-1 text-slate-400 hover:bg-slate-900 hover:text-slate-100">{L("nav.switchToEnglish")}</Link>
+              : slug && FR_TOOLS[slug] && <Link href={localePath("fr", enPath)} hrefLang="fr" lang="fr" className="rounded px-2 py-1 text-slate-400 hover:bg-slate-900 hover:text-slate-100">{L("nav.switchToFrench")}</Link>}
+          </nav>
           <Link
-            href="/"
+            href={localePath(locale, "/")}
             className="inline-flex h-10 items-center gap-1.5 rounded-lg px-3 text-sm font-medium text-slate-400 transition hover:bg-slate-900 hover:text-slate-100"
           >
             <ArrowLeft className="h-4 w-4" />
-            All tools
+            {L("nav.allTools")}
           </Link>
         </div>
       </header>
 
       <main className="mx-auto max-w-6xl px-4 py-8 md:px-8">
-        {slug && <Breadcrumbs slug={slug} />}
+        {slug && <Breadcrumbs slug={slug} locale={locale} />}
         <div className="mb-6">
           <h1 className="text-2xl font-black tracking-tight text-slate-50 sm:text-3xl">{title}</h1>
           {subtitle && <p className="mt-2 max-w-2xl text-sm text-slate-400">{subtitle}</p>}
           <div className="mt-3 flex flex-wrap gap-2 text-[11px] font-mono text-slate-500">
             {(
               badges || [
-                { icon: ShieldCheck, text: "No account needed", color: "text-emerald-400" },
-                { icon: Lock, text: "Processed locally", color: "text-sky-400" },
-                { icon: Zap, text: "Instant results", color: "text-amber-400" },
+                { icon: ShieldCheck, text: L("badge.noAccount"), color: "text-emerald-400" },
+                { icon: Lock, text: L("badge.local"), color: "text-sky-400" },
+                { icon: Zap, text: L("badge.instant"), color: "text-amber-400" },
               ]
             ).map(({ icon: Icon, text, color }) => (
               <span
@@ -153,13 +170,11 @@ export default function ToolPageShell({ title, subtitle, badges, children, artic
 
         <footer className="no-print mt-12 border-t border-slate-900 pt-6 text-center text-[11px] text-slate-600">
           <nav className="mb-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-slate-500">
-            <Link href="/about" className="hover:text-slate-300">About</Link>
-            <Link href="/faq" className="hover:text-slate-300">FAQ</Link>
-            <Link href="/privacy" className="hover:text-slate-300">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-slate-300">Terms</Link>
-            <Link href="/contact" className="hover:text-slate-300">Contact</Link>
+            {[["/about", "nav.about"], ["/guides", "nav.guides"], ["/faq", "nav.faq"], ["/privacy", "nav.privacy"], ["/terms", "nav.terms"], ["/contact", "nav.contact"], ["/open-source", "nav.openSource"]].map(([href, key]) => (
+              <Link key={href} href={href} className="hover:text-slate-300">{L(key)}{locale === "fr" ? ` ${L("legal.english")}` : ""}</Link>
+            ))}
           </nav>
-          QuickZeta — no accounts and no file uploads. Your files and text stay on your own device.
+          {L("brand.tagline")}
         </footer>
       </main>
     </div>
@@ -168,11 +183,11 @@ export default function ToolPageShell({ title, subtitle, badges, children, artic
 
 // Shared FAQ accordion block, built with native <details> so it needs no
 // client-side JS and is fully crawlable/indexable as-is.
-export function FaqBlock({ items }) {
+export function FaqBlock({ items, locale = "en" }) {
   return (
     <section>
       <FaqJsonLd items={items} />
-      <h2 className="text-lg font-semibold text-slate-100">Frequently asked questions</h2>
+      <h2 className="text-lg font-semibold text-slate-100">{t(locale, "section.faq")}</h2>
       <div className="mt-3 divide-y divide-slate-900">
         {items.map((item) => (
           <details key={item.q} className="group py-3">

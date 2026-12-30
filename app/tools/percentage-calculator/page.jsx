@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { alternatesFor } from "../../lib/i18n/index.mjs";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import PercentageCalculatorClient from "./PercentageCalculatorClient";
@@ -15,7 +16,7 @@ export const metadata = {
     "discount calculator online",
     "percent of number calculator",
   ],
-  alternates: { canonical: "https://quickzeta.com/tools/percentage-calculator" },
+  alternates: alternatesFor("/tools/percentage-calculator"),
   ...toolSocialMeta({
     slug: "percentage-calculator",
     title: "Free Percentage & Markup Calculator Online — No Sign Up",

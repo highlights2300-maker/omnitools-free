@@ -174,6 +174,7 @@ export default function ColorPickerConverterClient() {
                 <input
                   key={ch}
                   type="number"
+                  aria-label={`RGB ${{ r: "red", g: "green", b: "blue" }[ch]} (0-255)`}
                   inputMode="numeric"
                   min="0"
                   max="255"
@@ -192,6 +193,7 @@ export default function ColorPickerConverterClient() {
                 <input
                   key={ch}
                   type="number"
+                  aria-label={`HSL ${{ h: "hue (0-360)", s: "saturation (0-100)", l: "lightness (0-100)" }[ch]}`}
                   inputMode="numeric"
                   min="0"
                   max={ch === "h" ? 360 : 100}

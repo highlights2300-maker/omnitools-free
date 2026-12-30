@@ -78,7 +78,7 @@ export default function AboutPage() {
         productivity, document, and creative tools people actually reach for day to day.
       </p>
 
-      {/* Shown only once the TODO values in app/lib/site-config.js are filled in. */}
+      {/* Shown only once the OWNER INPUT values in app/lib/site-config.js are filled in. */}
       {OWNER_NAME && (
         <>
           <H2>Who builds QuickZeta</H2>

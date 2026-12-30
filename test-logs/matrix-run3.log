@@ -1,0 +1,3 @@
+
+88 page/viewport checks, 0 failing
+axe violations by rule (pages affected): {"label:critical":7,"select-name:critical":6,"color-contrast:serious":5,"empty-table-header:minor":1}

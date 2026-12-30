@@ -43,7 +43,7 @@ export default function PdfCompressorClient() {
     setError(null);
     try {
       const pdfjsLib = await import("pdfjs-dist");
-      pdfjsLib.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjsLib.version}/build/pdf.worker.min.mjs`;
+      pdfjsLib.GlobalWorkerOptions.workerSrc = "/vendor/pdfjs/pdf.worker.min.mjs";
 
       const bytes = await file.arrayBuffer();
       const srcDoc = await pdfjsLib.getDocument({ data: bytes.slice(0) }).promise;

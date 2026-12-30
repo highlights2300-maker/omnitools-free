@@ -11,6 +11,7 @@
 export const TOOL_CATALOG = {
   // Document Desk
   "pdf-merger": { name: "PDF Merger", desc: "Combine multiple PDFs into one, in order.", href: "/tools/pdf-merger" },
+  "pdf-organizer": { name: "PDF Organiser", desc: "Reorder, rotate, delete and extract pages, with previews.", href: "/tools/pdf-organizer" },
   "pdf-splitter": { name: "PDF Splitter", desc: "Break a large PDF into single-page files.", href: "/tools/pdf-splitter" },
   "image-to-pdf": { name: "Image → PDF", desc: "Turn scans into one clean, print-ready PDF.", href: "/tools/image-to-pdf" },
   "word-counter": { name: "Word Counter", desc: "Instant word, character & reading-time count.", href: "/tools/word-counter" },
@@ -65,8 +66,9 @@ export const TOOL_CATALOG = {
 };
 
 export const RELATED_TOOLS = {
-  "pdf-merger": ["pdf-splitter", "pdf-compressor", "image-to-pdf", "file-archiver"],
-  "pdf-splitter": ["pdf-merger", "pdf-compressor", "file-archiver"],
+  "pdf-merger": ["pdf-organizer", "pdf-splitter", "pdf-compressor", "image-to-pdf", "file-archiver"],
+  "pdf-organizer": ["pdf-merger", "pdf-splitter", "pdf-watermarker", "pdf-compressor"],
+  "pdf-splitter": ["pdf-organizer", "pdf-merger", "pdf-compressor", "file-archiver"],
   "image-to-pdf": ["pdf-merger", "image-compressor", "pdf-watermarker"],
   "word-counter": ["text-case-converter", "text-diff-checker", "lorem-ipsum-generator"],
   "e-signature-pad": ["contract-template-kit", "invoice-generator", "pdf-watermarker"],

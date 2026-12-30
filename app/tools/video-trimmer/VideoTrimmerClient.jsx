@@ -1,30 +1,10 @@
 "use client";
 
+import { rejectFile } from "../../lib/limits.mjs";
+import { runFfmpegJob } from "../../lib/ffmpeg-run.mjs";
+import { loadFfmpegGlobals, loadCoreUrls, EngineError } from "../../lib/ffmpeg-loader";
 import { useRef, useState } from "react";
 import { Video, Scissors, Loader2, FileOutput } from "lucide-react";
-
-function loadScriptOnce(src) {
-  return new Promise((resolve, reject) => {
-    if (document.querySelector(`script[data-src="${src}"]`)) {
-      resolve();
-      return;
-    }
-    const s = document.createElement("script");
-    s.src = src;
-    s.dataset.src = src;
-    s.onload = () => resolve();
-    s.onerror = () => reject(new Error("Failed to load video engine"));
-    document.head.appendChild(s);
-  });
-}
-
-async function loadFFmpegGlobals() {
-  await loadScriptOnce("https://unpkg.com/@ffmpeg/ffmpeg@0.12.15/dist/umd/ffmpeg.js");
-  await loadScriptOnce("https://unpkg.com/@ffmpeg/util@0.12.1/dist/umd/index.js");
-  const { FFmpeg } = window.FFmpegWASM;
-  const { fetchFile, toBlobURL } = window.FFmpegUtil;
-  return { FFmpeg, fetchFile, toBlobURL };
-}
 
 function withTimeout(promise, ms, message) {
   return Promise.race([
@@ -34,6 +14,7 @@ function withTimeout(promise, ms, message) {
 }
 
 export default function VideoTrimmerClient() {
+  const [pickError, setPickError] = useState(null);
   const [file, setFile] = useState(null);
   const [videoUrl, setVideoUrl] = useState(null);
   const [duration, setDuration] = useState(0);
@@ -46,9 +27,13 @@ export default function VideoTrimmerClient() {
   const [error, setError] = useState(null);
   const fileInputRef = useRef(null);
   const ffmpegRef = useRef(null);
+  const abortRef = useRef(null);
 
   const onPickFile = (f) => {
-    if (!f || !f.type.startsWith("video/")) return;
+    if (!f) return;
+    const why = rejectFile(f, "video");
+    if (why) { setPickError(why); return; }
+    setPickError(null);
     setFile(f);
     setResultUrl(null);
     setError(null);
@@ -70,24 +55,30 @@ export default function VideoTrimmerClient() {
 
   const trim = async () => {
     if (!file || end <= start) return;
+    abortRef.current = new AbortController();
     setBusy(true);
     setError(null);
     setProgress(0);
     try {
       setStatusText("Loading video engine…");
-      const { FFmpeg, fetchFile, toBlobURL } = await loadFFmpegGlobals();
+      const { FFmpeg, fetchFile } = await loadFfmpegGlobals();
 
       if (!ffmpegRef.current) {
+        const { coreURL, wasmURL } = await loadCoreUrls({
+          signal: abortRef.current?.signal,
+          onProgress: (done, total) => setStatusText(`Downloading video engine… ${Math.round((done / total) * 100)}% (one-time, about 31 MB)`),
+        });
+        setStatusText("Starting video engine…");
         const ffmpeg = new FFmpeg();
         ffmpeg.on("progress", ({ progress: p }) => setProgress(Math.min(100, Math.round(p * 100))));
         ffmpeg.on("log", ({ message }) => setStatusText(message.slice(0, 60)));
         await withTimeout(
           ffmpeg.load({
-            coreURL: await toBlobURL("/ffmpeg/ffmpeg-core.js", "text/javascript"),
-            wasmURL: await toBlobURL("/ffmpeg/ffmpeg-core.wasm", "application/wasm"),
+            coreURL,
+            wasmURL,
           }),
-          30000,
-          "Timed out loading the video engine — check your network connection and try again"
+          60000,
+          "Timed out starting the video engine — check your network connection and try again"
         );
         ffmpegRef.current = ffmpeg;
       }
@@ -95,36 +86,30 @@ export default function VideoTrimmerClient() {
 
       setStatusText("Reading video file…");
       const inputName = "input" + (file.name.match(/\.\w+$/)?.[0] || ".mp4");
-      await ffmpeg.writeFile(inputName, await fetchFile(file));
-
       setStatusText("Trimming…");
-      await ffmpeg.exec([
-        "-i",
-        inputName,
-        "-ss",
-        String(start),
-        "-to",
-        String(end),
-        "-c:v",
-        "libx264",
-        "-c:a",
-        "aac",
-        "output.mp4",
-      ]);
-
-      const data = await ffmpeg.readFile("output.mp4");
+      const data = await runFfmpegJob(ffmpeg, {
+        inputName, inputData: await fetchFile(file), outputName: "output.mp4",
+        args: ["-i", inputName, "-ss", String(start), "-to", String(end), "-c:v", "libx264", "-c:a", "aac", "output.mp4"],
+      });
       const blob = new Blob([data.buffer], { type: "video/mp4" });
       setResultUrl((prev) => {
         if (prev) URL.revokeObjectURL(prev);
         return URL.createObjectURL(blob);
       });
     } catch (e) {
+      if (abortRef.current?.signal.aborted) { setError("Cancelled. Nothing was saved or changed."); return; }
       console.error("Video trim failed:", e);
-      setError("Couldn't trim that video. Try a shorter clip or a different file.");
+      setError(e instanceof EngineError ? e.message : "Couldn't trim that video. Try a shorter clip or a different file.");
     } finally {
       setBusy(false);
       setStatusText("");
     }
+  };
+
+  const cancel = () => {
+    abortRef.current?.abort();
+    try { ffmpegRef.current?.terminate(); } catch { /* engine already stopped */ }
+    ffmpegRef.current = null; // a terminated engine cannot be reused; the next run starts a fresh one
   };
 
   const download = () => {
@@ -137,6 +122,7 @@ export default function VideoTrimmerClient() {
 
   return (
     <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
+      {pickError && !file && <p role="alert" className="mb-3 text-xs text-red-400">{pickError}</p>}
       {!file ? (
         <div
           onClick={() => fileInputRef.current?.click()}
@@ -224,6 +210,11 @@ export default function VideoTrimmerClient() {
               {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Scissors className="h-4 w-4" />}
               {busy ? "Trimming…" : "Trim video"}
             </button>
+            {busy && (
+              <button onClick={cancel} className="inline-flex h-12 items-center rounded-lg border border-slate-700 px-5 text-sm font-semibold text-slate-200 transition hover:bg-slate-800">
+                Cancel
+              </button>
+            )}
             {resultUrl && (
               <button
                 onClick={download}

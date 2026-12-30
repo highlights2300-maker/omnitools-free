@@ -1,4 +1,5 @@
 import { Calculator } from "lucide-react";
+import { alternatesFor } from "../lib/i18n/index.mjs";
 import CategoryHubShell from "../components/CategoryHubShell";
 import { CATEGORIES, socialMeta } from "../lib/site-meta";
 
@@ -12,7 +13,7 @@ export const metadata = {
     "unit converter timesheet calculator online",
     "quick calculators no upload",
   ],
-  alternates: { canonical: "https://quickzeta.com/quick-calculators" },
+  alternates: alternatesFor("/quick-calculators"),
   ...socialMeta({
     title: "Free Online Calculators — Tip, Age, Unit & More",
     description: "Instant everyday calculations, computed entirely in your browser.",

@@ -1,0 +1,18 @@
+PASS corrupt image: error shown
+PASS corrupt image: error names the file
+PASS corrupt image: Build button usable again (no stuck busy state)
+PASS GIF has 3 frames (got 3)
+PASS frame order follows the on-screen order ["green","red","blue"]
+PASS frame delay 300 ms (got [300,300,300])
+PASS loops forever (loop=0)
+PASS 480x480 (got 480,480)
+PASS changing delay invalidates the old result
+PASS cancel: the Cancel button is offered while a build is running
+PASS cancel: message says Cancelled and nothing was produced
+PASS cancel: no download appears afterwards (the abandoned job's result is discarded)
+PASS cancel: Build is usable again
+PASS cancel: a new build after cancelling succeeds (retry)
+PASS no third-party requests ()
+PASS no uncaught page errors 
+
+ALL PASSED

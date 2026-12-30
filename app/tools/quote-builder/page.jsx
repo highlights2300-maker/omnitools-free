@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { alternatesFor } from "../../lib/i18n/index.mjs";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import QuoteBuilderClient from "./QuoteBuilderClient";
@@ -15,7 +16,7 @@ export const metadata = {
     "quote template for freelancers",
     "print quote to pdf",
   ],
-  alternates: { canonical: "https://quickzeta.com/tools/quote-builder" },
+  alternates: alternatesFor("/tools/quote-builder"),
   ...toolSocialMeta({
     slug: "quote-builder",
     title: "Free Quote Builder — No Sign Up, Instant PDF",

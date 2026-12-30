@@ -2,6 +2,9 @@ import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import ServiceWorkerRegister from "./components/ServiceWorkerRegister";
 import NetworkTrustWidget from "./components/NetworkTrustWidget";
+import LabelLinker from "./components/LabelLinker";
+import ConsentBanner from "./components/ConsentBanner";
+import AdBoundaryGuard from "./components/AdBoundaryGuard";
 import { HOME_IMAGE, socialMeta } from "./lib/site-meta";
 
 export const metadata = {
@@ -12,7 +15,7 @@ export const metadata = {
   alternates: { canonical: "./" },
   title: "QuickZeta — Free Online Tools, No Uploads, No Logins",
   description:
-    "44 free document, image and business tools that run in your browser. No accounts, no file uploads, no daily limits, no watermarks.",
+    "45 free document, image and business tools that run in your browser. No accounts, no file uploads, no daily limits, no watermarks.",
   keywords: [
     "free online tools",
     "pdf merger",
@@ -25,7 +28,7 @@ export const metadata = {
   ...socialMeta({
     title: "QuickZeta — Free Online Tools, No Uploads, No Logins",
     description:
-      "44 free document, image and business tools that run in your browser. Your files are never uploaded.",
+      "45 free document, image and business tools that run in your browser. Your files are never uploaded.",
     path: "",
     image: HOME_IMAGE.image,
     imageAlt: HOME_IMAGE.imageAlt,
@@ -50,8 +53,11 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body>
         {children}
-        <Analytics />
+        {process.env.NEXT_PUBLIC_ANALYTICS === "vercel" && <Analytics />}
         <ServiceWorkerRegister />
+        <LabelLinker />
+        <ConsentBanner />
+        <AdBoundaryGuard />
         <NetworkTrustWidget />
       </body>
     </html>

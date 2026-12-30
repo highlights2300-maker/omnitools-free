@@ -1,0 +1,1098 @@
+
+> omnitools-free@0.3.0 release:check
+> node scripts/release-check.mjs
+
+
+=== lint (0 errors required) ===
+
+/home/claude/qz/app/page.jsx
+  1025:15  error  Do not use an `<a>` element to navigate to `/guides/`. Use `<Link />` from `next/link` instead. See: https://nextjs.org/docs/messages/no-html-link-for-pages  @next/next/no-html-link-for-pages
+
+/home/claude/qz/app/tools/background-remover/BackgroundRemoverClient.jsx
+  160:17  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  175:19  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/home/claude/qz/app/tools/business-card-designer/BusinessCardDesignerClient.jsx
+   33:3   warning  Unused eslint-disable directive (no problems were reported from 'react-hooks/set-state-in-effect')
+  255:28  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  270:27  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/home/claude/qz/app/tools/gif-maker/GifMakerClient.jsx
+  243:15  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  297:13  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/home/claude/qz/app/tools/image-compressor/ImageCompressorClient.jsx
+  153:17  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  163:19  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/home/claude/qz/app/tools/image-format-converter/ImageFormatConverterClient.jsx
+  128:17  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  138:19  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/home/claude/qz/app/tools/image-to-pdf/ImageToPdfClient.jsx
+  143:15  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/home/claude/qz/app/tools/meme-generator/MemeGeneratorClient.jsx
+  101:15  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/home/claude/qz/app/tools/qr-code-generator/QrCodeGeneratorClient.jsx
+  151:13  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/home/claude/qz/app/tools/video-slideshow-maker/VideoSlideshowMakerClient.jsx
+  229:15  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+✖ 16 problems (1 error, 15 warnings)
+  0 errors and 1 warning potentially fixable with the `--fix` option.
+
+
+=== unit tests (csv/json, money, ads policy, consent, events, card geometry, tts, service worker) ===
+
+> omnitools-free@0.3.0 test:unit
+> node --test tests/csv-json.test.mjs tests/tts.unit.test.mjs tests/sw.unit.test.cjs tests/money.test.mjs tests/ads-policy.test.mjs tests/events.test.mjs tests/card-spec.test.mjs
+
+TAP version 13
+# (node:20775) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/claude/qz/app/lib/ads-config.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /home/claude/qz/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: shipped configuration shows ads nowhere
+ok 1 - shipped configuration shows ads nowhere
+  ---
+  duration_ms: 1.495323
+  type: 'test'
+  ...
+# Subtest: everything correct => allowed
+ok 2 - everything correct => allowed
+  ---
+  duration_ms: 0.244115
+  type: 'test'
+  ...
+# Subtest: emergency disable beats everything
+ok 3 - emergency disable beats everything
+  ---
+  duration_ms: 0.070397
+  type: 'test'
+  ...
+# Subtest: disabled flag
+ok 4 - disabled flag
+  ---
+  duration_ms: 0.061643
+  type: 'test'
+  ...
+# Subtest: remote kill: disabled, unreachable and unchecked all block (fail closed)
+ok 5 - remote kill: disabled, unreachable and unchecked all block (fail closed)
+  ---
+  duration_ms: 0.112424
+  type: 'test'
+  ...
+# Subtest: consent must be granted: unknown and denied block
+ok 6 - consent must be granted: unknown and denied block
+  ---
+  duration_ms: 0.084254
+  type: 'test'
+  ...
+# Subtest: private pages are blocked even when someone allow-lists them
+ok 7 - private pages are blocked even when someone allow-lists them
+  ---
+  duration_ms: 0.113392
+  type: 'test'
+  ...
+# Subtest: pages not on the allow-list are blocked
+ok 8 - pages not on the allow-list are blocked
+  ---
+  duration_ms: 0.102193
+  type: 'test'
+  ...
+# Subtest: missing ad unit or malformed publisher id blocks
+ok 9 - missing ad unit or malformed publisher id blocks
+  ---
+  duration_ms: 0.166912
+  type: 'test'
+  ...
+# Subtest: config cannot bypass consent or kill switch by any combination
+ok 10 - config cannot bypass consent or kill switch by any combination
+  ---
+  duration_ms: 0.33738
+  type: 'test'
+  ...
+# Subtest: consentNeeded only on pages where ads could appear
+ok 11 - consentNeeded only on pages where ads could appear
+  ---
+  duration_ms: 0.100304
+  type: 'test'
+  ...
+# Subtest: path helpers
+ok 12 - path helpers
+  ---
+  duration_ms: 0.048739
+  type: 'test'
+  ...
+# Subtest: consent: default unknown, grant, deny, withdraw
+ok 13 - consent: default unknown, grant, deny, withdraw
+  ---
+  duration_ms: 0.135008
+  type: 'test'
+  ...
+# Subtest: consent expires after 180 days and rejects corrupt or future records
+ok 14 - consent expires after 180 days and rejects corrupt or future records
+  ---
+  duration_ms: 0.231547
+  type: 'test'
+  ...
+# Subtest: storage that throws is treated as unknown
+ok 15 - storage that throws is treated as unknown
+  ---
+  duration_ms: 0.049325
+  type: 'test'
+  ...
+# Subtest: US card without bleed is exactly 1050x600 px at 300 dpi
+ok 16 - US card without bleed is exactly 1050x600 px at 300 dpi
+  ---
+  duration_ms: 0.899024
+  type: 'test'
+  ...
+# Subtest: US card with 0.125in bleed is 1125x675 px and 270x162 pt, trim box inset 9pt
+ok 17 - US card with 0.125in bleed is 1125x675 px and 270x162 pt, trim box inset 9pt
+  ---
+  duration_ms: 0.137736
+  type: 'test'
+  ...
+# Subtest: safe area is inside the trim area on every side
+ok 18 - safe area is inside the trim area on every side
+  ---
+  duration_ms: 0.135509
+  type: 'test'
+  ...
+# Subtest: international card trim is 85x55 mm
+ok 19 - international card trim is 85x55 mm
+  ---
+  duration_ms: 0.098926
+  type: 'test'
+  ...
+# Subtest: fitFontSize shrinks long text and respects the minimum
+ok 20 - fitFontSize shrinks long text and respects the minimum
+  ---
+  duration_ms: 0.683203
+  type: 'test'
+  ...
+# Subtest: basic csv -> json
+ok 21 - basic csv -> json
+  ---
+  duration_ms: 1.325535
+  type: 'test'
+  ...
+# Subtest: BOM stripped from first header
+ok 22 - BOM stripped from first header
+  ---
+  duration_ms: 0.131818
+  type: 'test'
+  ...
+# Subtest: CRLF, CR and LF endings
+ok 23 - CRLF, CR and LF endings
+  ---
+  duration_ms: 0.21799
+  type: 'test'
+  ...
+# Subtest: multiline quoted value, escaped quotes, delimiter in field
+ok 24 - multiline quoted value, escaped quotes, delimiter in field
+  ---
+  duration_ms: 0.133171
+  type: 'test'
+  ...
+# Subtest: empty fields and unicode
+ok 25 - empty fields and unicode
+  ---
+  duration_ms: 0.104211
+  type: 'test'
+  ...
+# Subtest: semicolon / tab / pipe auto-detected
+ok 26 - semicolon / tab / pipe auto-detected
+  ---
+  duration_ms: 0.144106
+  type: 'test'
+  ...
+# Subtest: duplicate headers are renamed with a warning, no data lost
+ok 27 - duplicate headers are renamed with a warning, no data lost
+  ---
+  duration_ms: 0.115345
+  type: 'test'
+  ...
+# Subtest: empty header named and reported
+ok 28 - empty header named and reported
+  ---
+  duration_ms: 0.100486
+  type: 'test'
+  ...
+# Subtest: ragged rows rejected with row numbers
+ok 29 - ragged rows rejected with row numbers
+  ---
+  duration_ms: 0.156301
+  type: 'test'
+  ...
+# Subtest: quote inside unquoted field rejected
+ok 30 - quote inside unquoted field rejected
+  ---
+  duration_ms: 0.237098
+  type: 'test'
+  ...
+# Subtest: text after closing quote rejected
+ok 31 - text after closing quote rejected
+  ---
+  duration_ms: 0.088159
+  type: 'test'
+  ...
+# Subtest: unterminated quote rejected
+ok 32 - unterminated quote rejected
+  ---
+  duration_ms: 0.047078
+  type: 'test'
+  ...
+# Subtest: special property names kept as ordinary keys
+ok 33 - special property names kept as ordinary keys
+  ---
+  duration_ms: 0.06741
+  type: 'test'
+  ...
+# Subtest: binary and oversize input rejected
+ok 34 - binary and oversize input rejected
+  ---
+  duration_ms: 12.880332
+  type: 'test'
+  ...
+# Subtest: empty input
+ok 35 - empty input
+  ---
+  duration_ms: 0.080427
+  type: 'test'
+  ...
+# Subtest: json -> csv escaping of CR, LF, quotes, delimiters, leading space
+ok 36 - json -> csv escaping of CR, LF, quotes, delimiters, leading space
+  ---
+  duration_ms: 0.453442
+  type: 'test'
+  ...
+# Subtest: round trip json -> csv -> json preserves strings exactly
+ok 37 - round trip json -> csv -> json preserves strings exactly
+  ---
+  duration_ms: 0.29366
+  type: 'test'
+  ...
+# Subtest: round trip csv -> json -> csv -> json
+ok 38 - round trip csv -> json -> csv -> json
+  ---
+  duration_ms: 0.11461
+  type: 'test'
+  ...
+# Subtest: non-object items rejected
+ok 39 - non-object items rejected
+  ---
+  duration_ms: 0.081565
+  type: 'test'
+  ...
+# Subtest: invalid json reports error
+ok 40 - invalid json reports error
+  ---
+  duration_ms: 0.052206
+  type: 'test'
+  ...
+# Subtest: nested values: lossless json cell by default, flatten optional, warnings shown
+ok 41 - nested values: lossless json cell by default, flatten optional, warnings shown
+  ---
+  duration_ms: 0.218262
+  type: 'test'
+  ...
+# Subtest: union of keys, missing and null reported, not hidden
+ok 42 - union of keys, missing and null reported, not hidden
+  ---
+  duration_ms: 0.06194
+  type: 'test'
+  ...
+# Subtest: formula risk detected but data unchanged by default; prefix only when opted in
+ok 43 - formula risk detected but data unchanged by default; prefix only when opted in
+  ---
+  duration_ms: 0.071163
+  type: 'test'
+  ...
+# Subtest: isFormulaRisk
+ok 44 - isFormulaRisk
+  ---
+  duration_ms: 0.033063
+  type: 'test'
+  ...
+# Subtest: big integer warning
+ok 45 - big integer warning
+  ---
+  duration_ms: 0.042567
+  type: 'test'
+  ...
+# Subtest: tokenizer: blank line kept as its own record, trailing newline adds none
+ok 46 - tokenizer: blank line kept as its own record, trailing newline adds none
+  ---
+  duration_ms: 0.030343
+  type: 'test'
+  ...
+# Subtest: tool slug list equals the folders in app/tools
+ok 47 - tool slug list equals the folders in app/tools
+  ---
+  duration_ms: 1.008328
+  type: 'test'
+  ...
+# Subtest: valid event passes with only tool
+ok 48 - valid event passes with only tool
+  ---
+  duration_ms: 0.160314
+  type: 'test'
+  ...
+# Subtest: extra properties (file names, text, e-mail, numbers) are dropped, never forwarded
+ok 49 - extra properties (file names, text, e-mail, numbers) are dropped, never forwarded
+  ---
+  duration_ms: 0.170361
+  type: 'test'
+  ...
+# Subtest: unknown events and tools are rejected
+ok 50 - unknown events and tools are rejected
+  ---
+  duration_ms: 0.077585
+  type: 'test'
+  ...
+# Subtest: related click needs a valid destination tool
+ok 51 - related click needs a valid destination tool
+  ---
+  duration_ms: 0.114394
+  type: 'test'
+  ...
+# Subtest: exactly the documented eight events exist
+ok 52 - exactly the documented eight events exist
+  ---
+  duration_ms: 0.103321
+  type: 'test'
+  ...
+# Subtest: float trap: 10% tax on 0.15 is 0.02 (half up), but floats give 0.01
+ok 53 - float trap: 10% tax on 0.15 is 0.02 (half up), but floats give 0.01
+  ---
+  duration_ms: 0.675562
+  type: 'test'
+  ...
+# Subtest: 910 at 8.25% tax is 75.08
+ok 54 - 910 at 8.25% tax is 75.08
+  ---
+  duration_ms: 0.121372
+  type: 'test'
+  ...
+# Subtest: 3 x 0.10 is exactly 30 cents
+ok 55 - 3 x 0.10 is exactly 30 cents
+  ---
+  duration_ms: 0.0725
+  type: 'test'
+  ...
+# Subtest: 0.1 + 0.2 style sums are exact
+ok 56 - 0.1 + 0.2 style sums are exact
+  ---
+  duration_ms: 0.221613
+  type: 'test'
+  ...
+# Subtest: line totals round half up to cents
+ok 57 - line totals round half up to cents
+  ---
+  duration_ms: 0.090341
+  type: 'test'
+  ...
+# Subtest: empty, garbage and negative input
+ok 58 - empty, garbage and negative input
+  ---
+  duration_ms: 0.072673
+  type: 'test'
+  ...
+# Subtest: big values stay exact
+ok 59 - big values stay exact
+  ---
+  duration_ms: 10.581431
+  type: 'test'
+  ...
+# Subtest: format
+ok 60 - format
+  ---
+  duration_ms: 0.227992
+  type: 'test'
+  ...
+# Subtest: parseDecimal keeps 6 places and rounds the 7th
+ok 61 - parseDecimal keeps 6 places and rounds the 7th
+  ---
+  duration_ms: 0.191207
+  type: 'test'
+  ...
+# Subtest: pages allow-listed, others passed through
+ok 62 - pages allow-listed, others passed through
+  ---
+  duration_ms: 0.821056
+  type: 'test'
+  ...
+# Subtest: static allow-list
+ok 63 - static allow-list
+  ---
+  duration_ms: 0.319521
+  type: 'test'
+  ...
+# Subtest: analytics, api, non-GET, range and cross-origin are never handled
+ok 64 - analytics, api, non-GET, range and cross-origin are never handled
+  ---
+  duration_ms: 0.125259
+  type: 'test'
+  ...
+# Subtest: only complete same-origin 200 responses are cacheable
+ok 65 - only complete same-origin 200 responses are cacheable
+  ---
+  duration_ms: 0.07694
+  type: 'test'
+  ...
+# Subtest: cleanup deletes only old quickzeta caches, never foreign ones
+ok 66 - cleanup deletes only old quickzeta caches, never foreign ones
+  ---
+  duration_ms: 0.517494
+  type: 'test'
+  ...
+# Subtest: empty text gives no chunks
+ok 67 - empty text gives no chunks
+  ---
+  duration_ms: 0.834737
+  type: 'test'
+  ...
+# Subtest: short text stays one chunk
+ok 68 - short text stays one chunk
+  ---
+  duration_ms: 0.226239
+  type: 'test'
+  ...
+# Subtest: long text is split on sentences, every chunk <= 220 and nothing is lost
+ok 69 - long text is split on sentences, every chunk <= 220 and nothing is lost
+  ---
+  duration_ms: 0.852169
+  type: 'test'
+  ...
+# Subtest: one giant sentence is split at commas/spaces without loss
+ok 70 - one giant sentence is split at commas/spaces without loss
+  ---
+  duration_ms: 0.153509
+  type: 'test'
+  ...
+# Subtest: unicode and CJK punctuation are kept intact (short sentences are merged up to the limit)
+ok 71 - unicode and CJK punctuation are kept intact (short sentences are merged up to the limit)
+  ---
+  duration_ms: 0.149724
+  type: 'test'
+  ...
+# Subtest: online voices are filtered unless opted in
+ok 72 - online voices are filtered unless opted in
+  ---
+  duration_ms: 0.175977
+  type: 'test'
+  ...
+1..72
+# tests 72
+# suites 0
+# pass 72
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 293.09772
+
+=== clean production build ===
+
+> omnitools-free@0.3.0 prebuild
+> node scripts/gen-lastmod.mjs && node scripts/copy-vendor.mjs
+
+[lastmod] skipped (Command failed: git rev-parse --is-inside-work-tree); keeping the existing app/lib/lastmod.json
+[vendor] copied PDF.js worker (1271915 bytes)
+[vendor] copied gif.js + gif.worker.js
+[vendor] wrote public/sw.js build 0.3.0-my8velce
+
+> omnitools-free@0.3.0 build
+> next build
+
+▲ Next.js 16.5.3 (Turbopack)
+✓ Running next.config.mjs took 11ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 7.6s
+  Running TypeScript ...
+  Finished TypeScript in 10ms ...
+  Collecting page data using 1 worker ...
+  Generating static pages using 1 worker (0/75) ...
+  Generating static pages using 1 worker (18/75) 
+  Generating static pages using 1 worker (37/75) 
+  Generating static pages using 1 worker (56/75) 
+✓ Generating static pages using 1 worker (75/75) in 1443ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /about
+├ ○ /business-kits
+├ ○ /contact
+├ ○ /document-desk
+├ ○ /everyday-tools
+├ ○ /faq
+├ ○ /guides
+├   /guides/[slug]
+│ ├ ● /guides/how-to-merge-pdf-files
+│ ├ ● /guides/how-to-compress-a-pdf
+│ ├ ● /guides/how-to-compress-images-for-the-web
+│ └ ● [+7 more paths]
+├ ○ /icon.svg
+├ ○ /manifest.webmanifest
+├ ○ /media-studio
+├ ○ /privacy
+├ ○ /quick-calculators
+├ ○ /robots.txt
+├ ○ /sitemap.xml
+├ ○ /terms
+├ ○ /tools/age-calculator
+├ ○ /tools/audio-converter
+├ ○ /tools/audio-noise-remover
+├ ○ /tools/audio-transcriber
+├ ○ /tools/background-remover
+├ ○ /tools/business-card-designer
+├ ○ /tools/color-picker-converter
+├ ○ /tools/contract-template-kit
+├ ○ /tools/countdown-timer-stopwatch
+├ ○ /tools/csv-json-converter
+├ ○ /tools/e-signature-pad
+├ ○ /tools/file-archiver
+├ ○ /tools/gif-maker
+├ ○ /tools/hash-generator
+├ ○ /tools/image-compressor
+├ ○ /tools/image-cropper
+├ ○ /tools/image-format-converter
+├ ○ /tools/image-to-pdf
+├ ○ /tools/invoice-generator
+├ ○ /tools/json-formatter
+├ ○ /tools/lorem-ipsum-generator
+├ ○ /tools/meme-generator
+├ ○ /tools/password-generator
+├ ○ /tools/pdf-compressor
+├ ○ /tools/pdf-merger
+├ ○ /tools/pdf-splitter
+├ ○ /tools/pdf-watermarker
+├ ○ /tools/percentage-calculator
+├ ○ /tools/photo-collage-maker
+├ ○ /tools/proposal-builder
+├ ○ /tools/qr-code-generator
+├ ○ /tools/quote-builder
+├ ○ /tools/receipt-generator
+├ ○ /tools/screen-recorder
+├ ○ /tools/text-case-converter
+├ ○ /tools/text-diff-checker
+├ ○ /tools/text-to-speech
+├ ○ /tools/timesheet-calculator
+├ ○ /tools/tip-calculator
+├ ○ /tools/typing-speed-test
+├ ○ /tools/unit-converter
+├ ○ /tools/video-slideshow-maker
+├ ○ /tools/video-trimmer
+├ ○ /tools/word-counter
+├ ○ /welcome
+└ ○ /your-data
+
+
+○  (Static)  prerendered as static content
+●  (SSG)     prerendered as static HTML (uses generateStaticParams)
+
+
+=== ads-enabled TEST build (stub endpoints only) ===
+▲ Next.js 16.5.3 (Turbopack)
+✓ Running next.config.mjs took 13ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 5.4s
+  Running TypeScript ...
+  Finished TypeScript in 7ms ...
+  Collecting page data using 1 worker ...
+  Generating static pages using 1 worker (0/75) ...
+  Generating static pages using 1 worker (18/75) 
+  Generating static pages using 1 worker (37/75) 
+  Generating static pages using 1 worker (56/75) 
+✓ Generating static pages using 1 worker (75/75) in 1031ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /about
+├ ○ /business-kits
+├ ○ /contact
+├ ○ /document-desk
+├ ○ /everyday-tools
+├ ○ /faq
+├ ○ /guides
+├   /guides/[slug]
+│ ├ ● /guides/how-to-merge-pdf-files
+│ ├ ● /guides/how-to-compress-a-pdf
+│ ├ ● /guides/how-to-compress-images-for-the-web
+│ └ ● [+7 more paths]
+├ ○ /icon.svg
+├ ○ /manifest.webmanifest
+├ ○ /media-studio
+├ ○ /privacy
+├ ○ /quick-calculators
+├ ○ /robots.txt
+├ ○ /sitemap.xml
+├ ○ /terms
+├ ○ /tools/age-calculator
+├ ○ /tools/audio-converter
+├ ○ /tools/audio-noise-remover
+├ ○ /tools/audio-transcriber
+├ ○ /tools/background-remover
+├ ○ /tools/business-card-designer
+├ ○ /tools/color-picker-converter
+├ ○ /tools/contract-template-kit
+├ ○ /tools/countdown-timer-stopwatch
+├ ○ /tools/csv-json-converter
+├ ○ /tools/e-signature-pad
+├ ○ /tools/file-archiver
+├ ○ /tools/gif-maker
+├ ○ /tools/hash-generator
+├ ○ /tools/image-compressor
+├ ○ /tools/image-cropper
+├ ○ /tools/image-format-converter
+├ ○ /tools/image-to-pdf
+├ ○ /tools/invoice-generator
+├ ○ /tools/json-formatter
+├ ○ /tools/lorem-ipsum-generator
+├ ○ /tools/meme-generator
+├ ○ /tools/password-generator
+├ ○ /tools/pdf-compressor
+├ ○ /tools/pdf-merger
+├ ○ /tools/pdf-splitter
+├ ○ /tools/pdf-watermarker
+├ ○ /tools/percentage-calculator
+├ ○ /tools/photo-collage-maker
+├ ○ /tools/proposal-builder
+├ ○ /tools/qr-code-generator
+├ ○ /tools/quote-builder
+├ ○ /tools/receipt-generator
+├ ○ /tools/screen-recorder
+├ ○ /tools/text-case-converter
+├ ○ /tools/text-diff-checker
+├ ○ /tools/text-to-speech
+├ ○ /tools/timesheet-calculator
+├ ○ /tools/tip-calculator
+├ ○ /tools/typing-speed-test
+├ ○ /tools/unit-converter
+├ ○ /tools/video-slideshow-maker
+├ ○ /tools/video-trimmer
+├ ○ /tools/word-counter
+├ ○ /welcome
+└ ○ /your-data
+
+
+○  (Static)  prerendered as static content
+●  (SSG)     prerendered as static HTML (uses generateStaticParams)
+
+
+=== dependency audit (production, fails on any advisory) ===
+found 0 vulnerabilities
+
+=== static, header, SEO, sitemap and ads-off checks ===
+PASS header present: x-content-type-options
+PASS header present: referrer-policy
+PASS header present: x-frame-options
+PASS header present: content-security-policy
+PASS header present: permissions-policy
+PASS x-powered-by header removed
+PASS found 70 prerendered pages
+PASS no advertising script references in any prerendered page
+PASS every page has a title
+PASS no title over 60 characters
+PASS no meta description over 160 characters
+PASS every indexable page has a canonical
+PASS every indexable page has exactly one H1
+PASS ads.txt has a valid Google line
+PASS robots.txt allows crawling and lists sitemap
+PASS sitemap lists 66 URLs
+PASS every sitemap URL returns 200 locally
+
+ALL PASSED
+
+=== privacy network test (with positive control) ===
+PASS word-counter: marker not found in any of 24 outgoing requests
+PASS json-formatter: marker not found in any of 24 outgoing requests
+PASS text-case-converter: marker not found in any of 24 outgoing requests
+PASS hash-generator: marker not found in any of 24 outgoing requests
+PASS text-diff-checker: marker not found in any of 24 outgoing requests
+PASS positive control: harness detected the deliberate leak (2 hits)
+
+ALL PASSED
+
+=== 44 tools x phone/desktop + axe accessibility scan ===
+
+88 page/viewport checks, 0 failing
+axe violations by rule (pages affected): {}
+
+=== PDF merger + compressor ===
+PASS merger: 5 pages in output (got 5)
+PASS merger: page order preserved [300,310,320,500,510]
+  compressor buttons: ["Compress PDF","How your files are handled"]
+PASS compressor: 3 pages in output (got 3)
+PASS compressor: no request to unpkg.com (worker is self-hosted)
+PASS no uncaught page errors ()
+
+ALL PASSED
+
+=== text, developer and calculator tools ===
+PASS hash: MD5/SHA-1/SHA-256/SHA-512 match Node crypto for "abc" (3 chars)
+PASS hash: MD5/SHA-1/SHA-256/SHA-512 match Node crypto for "héllo 🌍 世界" (11 chars)
+PASS hash: MD5/SHA-1/SHA-256/SHA-512 match Node crypto for "aaaaaaaaaaaa" (100000 chars)
+PASS hash: output changes when the input changes
+PASS hash: empty input shows either the MD5 of the empty string or no digest at all (never a stale hash)
+PASS hash: no page errors
+PASS case: UPPERCASE -> "THE QUICK BROWN FOX"
+PASS case: lowercase -> "the quick brown fox"
+PASS case: snake_case -> "the_quick_brown_fox"
+PASS case: kebab-case -> "the-quick-brown-fox"
+PASS case: camelCase -> "theQuickBrownFox"
+PASS case: PascalCase -> "TheQuickBrownFox"
+PASS case: CONSTANT_CASE -> "THE_QUICK_BROWN_FOX"
+PASS case: Unicode lowercase
+PASS case: Clear empties the box
+PASS word counter: 9 words reported
+PASS word counter: empty input, no errors
+PASS json: Unicode preserved when beautifying
+PASS json: trailing comma reported as invalid
+PASS json: Minify output exact
+PASS json: empty input, no page error
+PASS tip: tip 22.22 total 145.67 per person 36.42
+PASS tip: 0 people does not produce NaN/Infinity
+PASS tip: negative bill does not produce NaN/Infinity
+PASS percentage: 12.5% of 240 = 30
+PASS percentage: 200 -> 150 is a 25% decrease
+PASS percentage: cost 80 + 25% markup = 100, margin 20%
+PASS percentage: division by zero is handled
+PASS age: leap-day span of 8766 days
+PASS age: 2000-02-29 -> 2024-02-29 = 24 years 0 months
+PASS age: end before start handled
+PASS unit: length units present (8)
+PASS unit: 100 C = 212 F
+PASS unit: -40 C = -40 F
+PASS unit: 0 K = -273.15 C
+PASS unit: 1 m = 3.28084 ft
+PASS unit: 1 mi = 1.609344 km (exact definition)
+PASS unit: 1 lb = 0.453592 kg (6 d.p., exact 0.45359237)
+PASS timesheet: 2 days x 8h x $25 = 16 h, $400.00
+PASS no uncaught page errors across suite (0)
+
+40/40 passed
+
+=== file, image, PDF, QR, password and colour tools ===
+PASS format converter: red.png -> PNG: Pillow reads PNG 240x160 centre pixel 220,30,30 (file converted.png)
+PASS format converter: red.png -> JPG: Pillow reads JPEG 240x160 centre pixel 220,30,30 (file converted.jpg)
+PASS format converter: red.png -> WebP: Pillow reads WEBP 240x160 centre pixel 221,30,31 (file converted.webp)
+PASS format converter: red.png -> BMP: Pillow reads BMP 240x160 centre pixel 220,30,30 (file converted.bmp)
+PASS image compressor: valid JPEG 240x160, 986 bytes
+PASS image compressor: corrupt image shows an error and Download stays disabled
+PASS image cropper: 1:1 crop is square (160x160)
+PASS image -> PDF: 3 images produce 3 pages
+PASS PDF splitter: 3 single-page PDFs in original order [[1,300],[1,310],[1,320]]
+PASS PDF splitter: no path traversal in zip entry names
+PASS PDF watermarker: full watermark text + original text on all 3 pages ["1 width 300||QZ-WATERMARK-TEST","2 width 310||QZ-WATERMARK-TEST","3 width 320||QZ-WATERMARK-TEST"]
+PASS PDF watermarker: rotated 45deg (45.0) and centred (161,193 vs page 300x400)
+PASS file archiver: both files byte-identical inside "my-archive.zip"
+PASS QR link round-trips through jsQR (decoded "https://quickzeta.com/?a=1&b=héllo")
+PASS QR text with newline/Unicode round-trips
+PASS QR Wi-Fi payload escapes ; : " \ , (decoded "WIFI:T:WPA;S:My\\;Net\\:\\\"x\\\";P:pa\\;ss\\\\word\\,1;;")
+PASS password: 20 generated passwords are all different
+PASS password: all 4 selected classes present in every one of 40 default passwords (0 missing)
+PASS password: default 16 chars with all four classes (16)
+PASS password: 40 chars, lower+digits only (40)
+PASS password: 'exclude ambiguous' never emits i l I 1 L o 0 O over 30 passwords
+PASS password: all character classes off shows guidance
+PASS colour picker: #ff0000 -> RGB 255,0,0 HSL 0,100,50
+PASS colour picker: 3-digit hex #123 expands (red=17)
+PASS colour picker: invalid hex does not show NaN
+PASS no third-party requests during suite (0)
+PASS no uncaught page errors (0) 
+
+27/27 passed
+
+=== invoice / quote / receipt / proposal / contract ===
+PASS invoice-generator: default items give subtotal $910.00
+PASS invoice-generator: 8.25% tax on 910.00 = $75.08, total $985.08 (half-up, exact)
+PASS invoice-generator: 3 x 19.995 = $59.99 (no float error)
+PASS invoice-generator: empty qty / non-numeric rate never shows NaN
+PASS invoice-generator: 1,000,000 x 999,999.99 = $999,999,990,000.00 exactly
+PASS invoice-generator: Print / Save as PDF calls window.print once
+PASS invoice-generator: currency symbol switches to €
+PASS quote-builder: default items give subtotal $1,850.00
+PASS quote-builder: 8.25% tax on 1,850.00 = $152.63, total $2,002.63 (half-up, exact)
+PASS quote-builder: 3 x 19.995 = $59.99 (no float error)
+PASS quote-builder: empty qty / non-numeric rate never shows NaN
+PASS quote-builder: 1,000,000 x 999,999.99 = $999,999,990,000.00 exactly
+PASS quote-builder: Print / Save as PDF calls window.print once
+PASS quote-builder: currency symbol switches to €
+PASS receipt: 0.1 + 0.2 = $0.30 (2 lines)
+PASS proposal: 1200.55 + 99.45 = 1,300.00 (2 lines)
+PASS contract: sections render
+PASS contract: print hook fires
+PASS no console/page errors incl. hydration (0) 
+
+19/19 passed
+
+=== business card bleed, safe area, QR and print PDF ===
+PASS bleed ON: front PNG is 1125x675 px (3.75x2.25 in @300dpi) - got 1125,675
+PASS bleed ON: bleed corner/edge pixels are the card background colour (15, 23, 42) (15, 23, 42)
+PASS safe area: 0 non-background pixels in the outer 0.25in margin (must be 0)
+PASS PDF: 2 pages (front+back), page size 270x162 pt = 3.75x2.25 in
+PASS PDF: TrimBox {"x":9,"y":9,"width":252,"height":144} (252x144 pt = 3.5x2 in), BleedBox 270x162
+PASS bleed OFF: front PNG is 1050x600 px (3.5x2 in) - got 1050,600
+PASS PDF without bleed: 252x144 pt
+PASS PDF 85x55 mm card: 85.00x55.00 mm
+PASS QR on back decodes to the website URL (https://studionorth.co/hello?x=1)
+PASS long name is shrunk to fit: 0 text pixels in the right-hand safe margin
+PASS no page errors (0)
+
+11/11 passed
+
+=== GIF maker ===
+PASS corrupt image: error shown
+PASS corrupt image: error names the file
+PASS corrupt image: Build button usable again (no stuck busy state)
+PASS GIF has 3 frames (got 3)
+PASS frame order follows the on-screen order ["green","red","blue"]
+PASS frame delay 300 ms (got [300,300,300])
+PASS loops forever (loop=0)
+PASS 480x480 (got 480,480)
+PASS changing delay invalidates the old result
+PASS cancel leaves no result (or job finished before cancel could be clicked)
+PASS no third-party requests ()
+PASS no uncaught page errors 
+
+ALL PASSED
+
+=== service worker offline / update / cleanup ===
+PASS SW created its cache quickzeta-0.3.0-my8velce
+PASS visited page stored in cache
+PASS only same-origin entries in cache
+PASS no analytics requests cached
+PASS foreign cache survives (not deleted)
+PASS offline: cached page loads
+PASS offline: reload of cached page works
+PASS offline: uncached page shows the offline page
+PASS back online: page loads normally again
+PASS update installed a new build cache
+PASS old quickzeta caches removed after update
+PASS foreign cache still present after update
+
+ALL PASSED
+
+=== text to speech (SIMULATED speech engine) ===
+PASS default list shows only on-device voices ["Local A (en-US) — on this device","Local B (fr-FR) — on this device"]
+PASS default selected voice is a local voice
+PASS long text queued as 6 chunks, each with the explicit local voice
+PASS every chunk <= 220 characters
+PASS pause reached the speech engine (pause calls: 1)
+PASS resume reached the speech engine (resume calls: 1)
+PASS stop cancels the queue
+PASS switching voice mid-speech stops the old reading
+PASS after switching, the new voice and language are used
+PASS after opting in, online voices appear and are labelled ONLINE
+PASS choosing an online voice shows a clear warning
+PASS opting out hides online voices again
+PASS no on-device voice: Play is disabled
+PASS no on-device voice: nothing was spoken (no silent fallback to default/online voice)
+PASS unsupported browser: clear message
+
+ALL PASSED
+
+=== video trimmer with real ffmpeg.wasm + tamper tests ===
+PASS 1a: corrupted part detected and re-downloaded once (part1 requested 2x) and the trim then succeeded
+PASS 1b: permanent corruption shows "The video engine file ffmpeg-core.wasm.part1 failed its integrity check twice. R"
+PASS 1b: no download offered after the failure
+PASS trimmed duration ~2.0s (ffprobe says 2.00s)
+PASS video stream h264 320x240 (h264 320x240)
+PASS audio stream present (aac)
+PASS all 4 engine parts fetched from our own origin (ffmpeg-core.wasm.part0, ffmpeg-core.wasm.part1, ffmpeg-core.wasm.part2, ffmpeg-core.wasm.part3)
+PASS no third-party requests ()
+PASS no uncaught page errors 
+
+ALL PASSED
+
+=== usage events carry no private data ===
+PASS opening a tool records only tool_opened (tool_opened)
+PASS merge + download records started, downloaded, succeeded (tool_opened,tool_started,output_downloaded,tool_succeeded)
+PASS no file name or content in any event payload: [{"name":"tool_opened","props":{"tool":"pdf-merger"}},{"name":"tool_started","props":{"tool":"pdf-merger"}},{"name":"output_downloaded","props":{"tool":"pdf-mer
+PASS typing text records tool_started but never the text
+PASS copy button records output_copied (no clipboard content)
+PASS an error message records tool_failed
+PASS related-tool click is counted for pdf-merger (-> pdf-splitter)
+PASS visiting on a later day than the first recorded day records returning_use
+PASS default build sends no analytics requests (provider none): 0 found
+
+9/9 passed
+
+=== ads consent, allow-list and kill switch (stub ad endpoints) ===
+PASS shipped build: 0 ad-network requests on guide, tool and home pages even with stored consent (0)
+PASS shipped build: no ad slot and no consent banner
+PASS ads build: banner asks on a guide page when consent is unknown
+PASS ads build: nothing loads before the visitor chooses (0 requests)
+PASS ads build: Decline is as prominent as Allow (same size)
+PASS ads build: after Decline no ad request and no ad slot
+PASS ads build: Decline persists across reload (no banner, no ads)
+PASS ads build: after Allow exactly one ad script request with the publisher id (1)
+PASS ads build: an ad slot with a unit id is rendered after consent
+PASS ads build: the slot is labelled 'Advertisement'
+PASS ads build: withdrawing consent clears the record, removes ads and asks again
+PASS ads build: no further ad requests after withdrawal (0 new)
+PASS kill switch: kill file says disabled:true -> no ads even though visitor consented (0 requests)
+PASS kill switch: kill file returns HTTP 500 -> no ads even though visitor consented (0 requests)
+PASS kill switch: kill file is not JSON -> no ads even though visitor consented (0 requests)
+PASS kill switch: kill file missing the field -> no ads even though visitor consented (0 requests)
+PASS kill switch: kill file disabled:'false' (string, not boolean) -> no ads even though visitor consented (0 requests)
+PASS control: with consent and kill-file ok, the guide page DOES load ads (so the zero results elsewhere are meaningful)
+PASS private/non-article page /tools/pdf-merger: no ads, no banner, no ad request
+PASS private/non-article page /tools/invoice-generator: no ads, no banner, no ad request
+PASS private/non-article page /tools/password-generator: no ads, no banner, no ad request
+PASS private/non-article page /: no ads, no banner, no ad request
+PASS private/non-article page /guides: no ads, no banner, no ad request
+PASS private/non-article page /privacy: no ads, no banner, no ad request
+PASS private/non-article page /welcome: no ads, no banner, no ad request
+PASS private/non-article page /business-kits: no ads, no banner, no ad request
+
+26/26 passed
+
+=== Cloudflare static build + asset limit check ===
+
+> omnitools-free@0.3.0 build:cloudflare
+> node scripts/build-cloudflare.mjs
+
+[lastmod] skipped (Command failed: git rev-parse --is-inside-work-tree); keeping the existing app/lib/lastmod.json
+[vendor] copied PDF.js worker (1271915 bytes)
+[vendor] copied gif.js + gif.worker.js
+[vendor] wrote public/sw.js build 0.3.0-my8vl6i4
+▲ Next.js 16.5.3 (Turbopack)
+✓ Running next.config.mjs took 11ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 8.6s
+  Running TypeScript ...
+  Finished TypeScript in 6ms ...
+  Collecting page data using 1 worker ...
+  Generating static pages using 1 worker (0/75) ...
+  Generating static pages using 1 worker (18/75) 
+  Generating static pages using 1 worker (37/75) 
+  Generating static pages using 1 worker (56/75) 
+✓ Generating static pages using 1 worker (75/75) in 1402ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /about
+├ ○ /business-kits
+├ ○ /contact
+├ ○ /document-desk
+├ ○ /everyday-tools
+├ ○ /faq
+├ ○ /guides
+├   /guides/[slug]
+│ ├ ● /guides/how-to-merge-pdf-files
+│ ├ ● /guides/how-to-compress-a-pdf
+│ ├ ● /guides/how-to-compress-images-for-the-web
+│ └ ● [+7 more paths]
+├ ○ /icon.svg
+├ ○ /manifest.webmanifest
+├ ○ /media-studio
+├ ○ /privacy
+├ ○ /quick-calculators
+├ ○ /robots.txt
+├ ○ /sitemap.xml
+├ ○ /terms
+├ ○ /tools/age-calculator
+├ ○ /tools/audio-converter
+├ ○ /tools/audio-noise-remover
+├ ○ /tools/audio-transcriber
+├ ○ /tools/background-remover
+├ ○ /tools/business-card-designer
+├ ○ /tools/color-picker-converter
+├ ○ /tools/contract-template-kit
+├ ○ /tools/countdown-timer-stopwatch
+├ ○ /tools/csv-json-converter
+├ ○ /tools/e-signature-pad
+├ ○ /tools/file-archiver
+├ ○ /tools/gif-maker
+├ ○ /tools/hash-generator
+├ ○ /tools/image-compressor
+├ ○ /tools/image-cropper
+├ ○ /tools/image-format-converter
+├ ○ /tools/image-to-pdf
+├ ○ /tools/invoice-generator
+├ ○ /tools/json-formatter
+├ ○ /tools/lorem-ipsum-generator
+├ ○ /tools/meme-generator
+├ ○ /tools/password-generator
+├ ○ /tools/pdf-compressor
+├ ○ /tools/pdf-merger
+├ ○ /tools/pdf-splitter
+├ ○ /tools/pdf-watermarker
+├ ○ /tools/percentage-calculator
+├ ○ /tools/photo-collage-maker
+├ ○ /tools/proposal-builder
+├ ○ /tools/qr-code-generator
+├ ○ /tools/quote-builder
+├ ○ /tools/receipt-generator
+├ ○ /tools/screen-recorder
+├ ○ /tools/text-case-converter
+├ ○ /tools/text-diff-checker
+├ ○ /tools/text-to-speech
+├ ○ /tools/timesheet-calculator
+├ ○ /tools/tip-calculator
+├ ○ /tools/typing-speed-test
+├ ○ /tools/unit-converter
+├ ○ /tools/video-slideshow-maker
+├ ○ /tools/video-trimmer
+├ ○ /tools/word-counter
+├ ○ /welcome
+└ ○ /your-data
+
+
+○  (Static)  prerendered as static content
+●  (SSG)     prerendered as static HTML (uses generateStaticParams)
+
+PASS 385 files (limit 20000)
+PASS largest file out/ffmpeg/wasm/ffmpeg-core.wasm.part0 = 8.00 MiB (limit 25 MiB)
+     total 40.9 MiB in 385 files
+PASS FFmpeg parts reassemble to 32129114 bytes with sha256 2390efa7fb66…
+PASS no unsplit ffmpeg-core.wasm in the deploy folder
+PASS _headers present
+PASS ads.txt present
+PASS sitemap.xml present
+PASS robots.txt present
+PASS 404.html present
+PASS index.html present
+
+Static site ready in ./out  (deploy with: npx wrangler deploy)
+
+=== SUMMARY ===
+FAIL  lint (0 errors required)
+PASS  unit tests (csv/json, money, ads policy, consent, events, card geometry, tts, service worker)
+PASS  clean production build
+PASS  ads-enabled TEST build (stub endpoints only)
+PASS  dependency audit (production, fails on any advisory)
+PASS  static, header, SEO, sitemap and ads-off checks
+PASS  privacy network test (with positive control)
+PASS  44 tools x phone/desktop + axe accessibility scan
+PASS  PDF merger + compressor
+PASS  text, developer and calculator tools
+PASS  file, image, PDF, QR, password and colour tools
+PASS  invoice / quote / receipt / proposal / contract
+PASS  business card bleed, safe area, QR and print PDF
+PASS  GIF maker
+PASS  service worker offline / update / cleanup
+PASS  text to speech (SIMULATED speech engine)
+PASS  video trimmer with real ffmpeg.wasm + tamper tests
+PASS  usage events carry no private data
+PASS  ads consent, allow-list and kill switch (stub ad endpoints)
+FAIL  audio / meme / collage / signature / slideshow tools (test file missing: NOT RUN)
+PASS  Cloudflare static build + asset limit check
+
+19/21 steps passed

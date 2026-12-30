@@ -1,5 +1,9 @@
+export const dynamic = "force-static";
+
 // Real last-modified dates per URL, generated from git by scripts/gen-lastmod.mjs (see that file).
 import lastmod from "./lib/lastmod.json";
+import { GUIDES, GUIDES_UPDATED } from "./guides/guides-data.js";
+import { localePath } from "./lib/i18n/index.mjs";
 
 export default function sitemap() {
   const baseUrl = "https://quickzeta.com";
@@ -11,16 +15,20 @@ export default function sitemap() {
     { path: "/privacy", priority: 0.4, changeFrequency: "yearly" },
     { path: "/terms", priority: 0.4, changeFrequency: "yearly" },
     { path: "/contact", priority: 0.4, changeFrequency: "yearly" },
+    { path: "/open-source", priority: 0.3, changeFrequency: "yearly" },
     { path: "/document-desk", priority: 0.8, changeFrequency: "monthly" },
     { path: "/media-studio", priority: 0.8, changeFrequency: "monthly" },
     { path: "/business-kits", priority: 0.8, changeFrequency: "monthly" },
     { path: "/quick-calculators", priority: 0.8, changeFrequency: "monthly" },
     { path: "/everyday-tools", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/guides", priority: 0.7, changeFrequency: "monthly" },
+    ...GUIDES.map((g) => ({ path: `/guides/${g.slug}`, priority: 0.7, changeFrequency: "monthly" })),
   ];
 
   const toolPages = [
     { path: "/tools/pdf-merger", priority: 0.9, changeFrequency: "monthly" },
     { path: "/tools/pdf-splitter", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/tools/pdf-organizer", priority: 0.9, changeFrequency: "monthly" },
     { path: "/tools/image-to-pdf", priority: 0.9, changeFrequency: "monthly" },
     { path: "/tools/word-counter", priority: 0.9, changeFrequency: "monthly" },
     { path: "/tools/e-signature-pad", priority: 0.9, changeFrequency: "monthly" },
@@ -67,11 +75,18 @@ export default function sitemap() {
 
   const allPages = [...staticPages, ...toolPages];
 
-  return allPages.map((page) => ({
-    url: `${baseUrl}${page.path}`,
-    // Only set when a real date is known; never the build time.
-    ...(lastmod[page.path] ? { lastModified: lastmod[page.path] } : {}),
-    changeFrequency: page.changeFrequency,
-    priority: page.priority,
-  }));
+  // Pages that exist in both languages carry hreflang alternates, and the French pages are listed as URLs of their own.
+  const HUBS = new Set(["/document-desk", "/media-studio", "/business-kits", "/quick-calculators", "/everyday-tools"]);
+  const bilingual = (path) => path === "/" || HUBS.has(path) || path.startsWith("/tools/");
+  const entry = (page, locale) => {
+    const path = locale === "fr" ? localePath("fr", page.path) : page.path;
+    return {
+      url: `${baseUrl}${path === "/" ? "" : path}`,
+      ...(lastmod[page.path] ? { lastModified: lastmod[page.path] } : page.path.startsWith("/guides") ? { lastModified: GUIDES_UPDATED } : {}),
+      changeFrequency: page.changeFrequency,
+      priority: page.priority,
+      ...(bilingual(page.path) ? { alternates: { languages: { en: baseUrl + (page.path === "/" ? "" : page.path), fr: baseUrl + localePath("fr", page.path) } } } : {}),
+    };
+  };
+  return [...allPages.map((p) => entry(p, "en")), ...allPages.filter((p) => bilingual(p.path)).map((p) => entry(p, "fr"))];
 }

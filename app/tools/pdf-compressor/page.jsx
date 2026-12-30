@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { alternatesFor } from "../../lib/i18n/index.mjs";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import PdfCompressorClient from "./PdfCompressorClient";
@@ -15,7 +16,7 @@ export const metadata = {
     "compress pdf for email",
     "pdf size reducer online",
   ],
-  alternates: { canonical: "https://quickzeta.com/tools/pdf-compressor" },
+  alternates: alternatesFor("/tools/pdf-compressor"),
   ...toolSocialMeta({
     slug: "pdf-compressor",
     title: "Free PDF Compressor Online — Shrink File Size, No Upload",

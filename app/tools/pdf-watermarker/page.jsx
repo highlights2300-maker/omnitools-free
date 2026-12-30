@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { alternatesFor } from "../../lib/i18n/index.mjs";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import PdfWatermarkerClient from "./PdfWatermarkerClient";
@@ -15,7 +16,7 @@ export const metadata = {
     "pdf watermark tool no sign up",
     "mark pdf as draft online",
   ],
-  alternates: { canonical: "https://quickzeta.com/tools/pdf-watermarker" },
+  alternates: alternatesFor("/tools/pdf-watermarker"),
   ...toolSocialMeta({
     slug: "pdf-watermarker",
     title: "Free PDF Watermarker Online — Add Text Watermark, No Upload",

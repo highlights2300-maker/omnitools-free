@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { alternatesFor } from "../../lib/i18n/index.mjs";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import ImageCompressorClient from "./ImageCompressorClient";
@@ -15,7 +16,7 @@ export const metadata = {
     "compress png without losing quality",
     "image compressor no sign up",
   ],
-  alternates: { canonical: "https://quickzeta.com/tools/image-compressor" },
+  alternates: alternatesFor("/tools/image-compressor"),
   ...toolSocialMeta({
     slug: "image-compressor",
     title: "Free Image Compressor Online — No Upload, Instant Results",

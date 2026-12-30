@@ -41,12 +41,12 @@ export const CATEGORIES = {
 
 export const HOME_IMAGE = {
   image: "/og/home.png",
-  imageAlt: "QuickZeta: 44 free browser-based tools. No accounts, no file uploads.",
+  imageAlt: "QuickZeta: 45 free browser-based tools. No accounts, no file uploads.",
 };
 
 // Same grouping as the homepage's own tool list.
 export const TOOL_CATEGORY = {
-  "pdf-merger": "document-desk", "pdf-splitter": "document-desk", "image-to-pdf": "document-desk",
+  "pdf-merger": "document-desk", "pdf-splitter": "document-desk", "pdf-organizer": "document-desk", "image-to-pdf": "document-desk",
   "word-counter": "document-desk", "e-signature-pad": "document-desk", "file-archiver": "document-desk",
   "pdf-compressor": "document-desk", "pdf-watermarker": "document-desk", "csv-json-converter": "document-desk",
 
@@ -70,11 +70,11 @@ export const TOOL_CATEGORY = {
 
 // Open Graph + Twitter blocks that always agree with each other.
 // `image` is a path under /public, e.g. "/og/home.png".
-export function socialMeta({ title, description, path, image, imageAlt }) {
+export function socialMeta({ title, description, path, image, imageAlt, locale = "en" }) {
   const url = `${SITE_URL}${path}`;
   const img = { url: `${SITE_URL}${image}`, width: 1200, height: 630, alt: imageAlt };
   return {
-    openGraph: { title, description, url, siteName: "QuickZeta", type: "website", locale: "en_US", images: [img] },
+    openGraph: { title, description, url, siteName: "QuickZeta", type: "website", locale: locale === "fr" ? "fr_FR" : "en_US", images: [img] },
     twitter: {
       card: "summary_large_image",
       title,
@@ -84,9 +84,9 @@ export function socialMeta({ title, description, path, image, imageAlt }) {
   };
 }
 
-export function toolSocialMeta({ slug, title, description }) {
+export function toolSocialMeta({ slug, title, description, locale = "en" }) {
   const cat = CATEGORIES[TOOL_CATEGORY[slug]];
-  return socialMeta({ title, description, path: `/tools/${slug}`, image: cat.image, imageAlt: cat.imageAlt });
+  return socialMeta({ title, description, path: `${locale === "fr" ? "/fr" : ""}/tools/${slug}`, image: cat.image, imageAlt: cat.imageAlt, locale });
 }
 
 // Organization structured data for the homepage. Email and sameAs are included only once

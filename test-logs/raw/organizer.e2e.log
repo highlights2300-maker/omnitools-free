@@ -1,0 +1,41 @@
+PASS organiser: a text file is refused ("is not a PDF")
+PASS organiser: a damaged / fake PDF is refused with a message
+PASS organiser: a password-protected PDF is refused with its own explanation ("That PDF is password-protected or encrypted. Remove the pass")
+PASS organiser: a 2,001-page PDF is refused because of the 2,000-page limit, with the reason
+PASS organiser: six pages load in their original order
+PASS organiser: all six thumbnails are real renderings of the pages (dark pixels 866/886/886/889/897/898)
+PASS organiser: page 1 moved two places later (2,3,1,4,5,6)
+PASS organiser: last page moved earlier
+PASS organiser: first page cannot move earlier, last cannot move later
+PASS organiser: dragging a page card to the front reorders (6,2,3,1,4,5)
+PASS organiser: Start over restores the original order and rotation
+PASS organiser: rotation per page (0,180,270,0,0,0)
+PASS organiser: the preview card is visibly rotated to match
+PASS organiser: deleting page 4 removes it from the list
+PASS organiser: restoring brings the deleted page back (at the end)
+PASS organiser: page order repaired by hand after restore
+PASS organiser: range "2-3, 6" ticks exactly three pages
+PASS organiser: invalid range "9" is explained ("“9” is outside this document (it has 6 pages).")
+PASS organiser: invalid range "x" is explained ("“x” is not a page number or a range like 3-5.")
+PASS organiser: invalid range "5-2" is explained ("“5-2” goes backwards. Write it as 2-5.")
+PASS organiser: invalid range "" is explained ("Type page numbers such as 1-3, 7.")
+PASS organiser: extract produces exactly pages 2, 3 and 6 in order (PAGE-2|PAGE-3|PAGE-6)
+PASS organiser: combined edit gives 1,3,5,6,4
+PASS organiser: exported file has the pages in the chosen order (PAGE-1|PAGE-3|PAGE-5|PAGE-6|PAGE-4)
+PASS organiser: exported rotation matches the cards: page 1 turned right (90), page 3 turned left earlier (270) (90,270,0,0,0)
+PASS organiser: the deleted page is absent from the export
+PASS organiser: the original file on disk is untouched
+PASS organiser: editing after an export removes the now-outdated download button
+PASS organiser: preview renders the page at a readable size (700px wide)
+PASS organiser: Next page in the preview shows page 2
+PASS organiser: Escape closes the preview
+PASS organiser: with every page deleted, Export is disabled and the page explains how to recover
+PASS organiser: restore after deleting everything brings all six pages back (including the one deleted earlier)
+PASS organiser: choosing another file replaces the document (repeated use)
+PASS organiser: an unchanged export keeps the source page's own rotation (90,0,0)
+PASS organiser: rotation is added to the page's existing rotation (90 + 90 = 180)
+PASS organiser: no third-party requests ()
+PASS organiser: no Content-Security-Policy violations ()
+PASS organiser: no uncaught page errors ()
+
+39/39 passed (organiser suite)

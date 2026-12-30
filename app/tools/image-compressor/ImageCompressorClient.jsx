@@ -1,5 +1,7 @@
 "use client";
 
+import { canvasTaintMessage } from "../../lib/canvas-export.mjs";
+import { rejectFile, checkImageDims } from "../../lib/limits.mjs";
 import { useEffect, useRef, useState } from "react";
 import { UploadCloud, Loader2, FileOutput } from "lucide-react";
 
@@ -14,6 +16,7 @@ function formatBytes(bytes) {
 }
 
 export default function ImageCompressorClient() {
+  const [pickError, setPickError] = useState(null);
   const [file, setFile] = useState(null);
   const [originalUrl, setOriginalUrl] = useState(null);
   const [dims, setDims] = useState({ w: 0, h: 0 });
@@ -23,36 +26,66 @@ export default function ImageCompressorClient() {
   const [compressedUrl, setCompressedUrl] = useState(null);
   const [compressedSize, setCompressedSize] = useState(0);
   const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(null);
   const fileInputRef = useRef(null);
 
   const onPickFile = (f) => {
-    if (!f || !f.type.startsWith("image/")) return;
+    if (!f) return;
+    const why = rejectFile(f, "image");
+    if (why) { setPickError(why); return; }
+    setPickError(null);
     setFile(f);
     const url = URL.createObjectURL(f);
-    setOriginalUrl(url);
+    setOriginalUrl((prev) => {
+      if (prev) setTimeout(() => URL.revokeObjectURL(prev), 0);
+      return url;
+    });
     setCompressedUrl(null);
+    setCompressedSize(0);
+    setError(null);
     const img = new Image();
     img.onload = () => setDims({ w: img.naturalWidth, h: img.naturalHeight });
     img.src = url;
   };
 
+  /* eslint-disable react-hooks/set-state-in-effect -- re-encode job: busy/error flags are set when a job starts */
   useEffect(() => {
     if (!file || !originalUrl) return;
+    let cancelled = false;
     setBusy(true);
+    setError(null);
     const img = new Image();
+    img.onerror = () => {
+      if (cancelled) return;
+      setBusy(false);
+      setCompressedUrl(null);
+      setError(`Could not read "${file.name}" as an image. It may be corrupted or an unsupported format.`);
+    };
     img.onload = () => {
+      if (cancelled) return;
+      const tooBig = checkImageDims(img.naturalWidth, img.naturalHeight);
+      if (tooBig) { setBusy(false); setCompressedUrl(null); setError(tooBig); return; }
       const scale = Math.min(1, maxWidth / img.naturalWidth);
-      const w = Math.round(img.naturalWidth * scale);
-      const h = Math.round(img.naturalHeight * scale);
+      const w = Math.max(1, Math.round(img.naturalWidth * scale));
+      const h = Math.max(1, Math.round(img.naturalHeight * scale));
       const canvas = document.createElement("canvas");
       canvas.width = w;
       canvas.height = h;
       const ctx = canvas.getContext("2d");
+      if (format === "image/jpeg") {
+        // JPEG has no alpha: paint white so transparent PNGs don't turn black.
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, w, h);
+      }
       ctx.drawImage(img, 0, 0, w, h);
+      const taint = canvasTaintMessage(canvas);
+      if (taint) { setBusy(false); setCompressedUrl(null); setError(taint); return; }
       canvas.toBlob(
         (blob) => {
+          if (cancelled) return;
           if (!blob) {
             setBusy(false);
+            setError("This browser could not encode the image in the chosen format.");
             return;
           }
           setCompressedUrl((prev) => {
@@ -67,7 +100,25 @@ export default function ImageCompressorClient() {
       );
     };
     img.src = originalUrl;
+    return () => {
+      cancelled = true;
+    };
   }, [file, originalUrl, quality, format, maxWidth]);
+  /* eslint-enable react-hooks/set-state-in-effect */
+
+  const urlsRef = useRef({ original: null, compressed: null });
+  useEffect(() => {
+    urlsRef.current = { original: originalUrl, compressed: compressedUrl };
+  }, [originalUrl, compressedUrl]);
+  useEffect(
+    () => () => {
+      // revoke object URLs on unmount
+      const { original, compressed } = urlsRef.current;
+      if (original) URL.revokeObjectURL(original);
+      if (compressed) URL.revokeObjectURL(compressed);
+    },
+    []
+  );
 
   const download = () => {
     if (!compressedUrl) return;
@@ -82,6 +133,7 @@ export default function ImageCompressorClient() {
 
   return (
     <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
+      {pickError && !file && <p role="alert" className="mb-3 text-xs text-red-400">{pickError}</p>}
       {!file ? (
         <div
           onClick={() => fileInputRef.current?.click()}
@@ -155,6 +207,12 @@ export default function ImageCompressorClient() {
               </select>
             </div>
           </div>
+
+          {error && (
+            <p role="alert" className="mt-4 rounded-lg border border-red-500/40 bg-red-500/10 p-3 text-sm text-red-300">
+              {error}
+            </p>
+          )}
 
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <button

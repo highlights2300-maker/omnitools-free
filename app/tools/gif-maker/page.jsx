@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { alternatesFor } from "../../lib/i18n/index.mjs";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import GifMakerClient from "./GifMakerClient";
@@ -15,7 +16,7 @@ export const metadata = {
     "gif creator online browser",
     "make gif from images",
   ],
-  alternates: { canonical: "https://quickzeta.com/tools/gif-maker" },
+  alternates: alternatesFor("/tools/gif-maker"),
   ...toolSocialMeta({
     slug: "gif-maker",
     title: "Free GIF Maker Online — Photos to Looping GIF, No Upload",

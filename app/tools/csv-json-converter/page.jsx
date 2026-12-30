@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { alternatesFor } from "../../lib/i18n/index.mjs";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import CsvJsonConverterClient from "./CsvJsonConverterClient";
@@ -15,7 +16,7 @@ export const metadata = {
     "csv converter no sign up",
     "data format converter online",
   ],
-  alternates: { canonical: "https://quickzeta.com/tools/csv-json-converter" },
+  alternates: alternatesFor("/tools/csv-json-converter"),
   ...toolSocialMeta({
     slug: "csv-json-converter",
     title: "Free CSV to JSON Converter Online — No Upload",
@@ -26,7 +27,7 @@ export const metadata = {
 const FAQS = [
   {
     q: "Is this converter really free, with no sign up?",
-    a: "Yes. There's no account and no limit on how much data you can convert.",
+    a: "Yes. There's no account and no daily quota. Each conversion is limited to 10 MB of text, because everything runs in your browser's memory.",
   },
   {
     q: "Is my data sent anywhere?",
@@ -87,7 +88,7 @@ export default function CsvJsonConverterPage() {
               <div className="rounded-lg border border-emerald-400/20 bg-emerald-400/5 p-3">
                 <p className="text-xs font-semibold uppercase tracking-wider text-emerald-400">Advantages</p>
                 <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-slate-300">
-                  <li>Instant, no size limit tied to an upload</li>
+                  <li>No upload step and no daily quota (10 MB of text per conversion)</li>
                   <li>Handles flat, tabular data cleanly in both directions</li>
                 </ul>
               </div>

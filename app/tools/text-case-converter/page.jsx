@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { alternatesFor } from "../../lib/i18n/index.mjs";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import TextCaseConverterClient from "./TextCaseConverterClient";
@@ -15,7 +16,7 @@ export const metadata = {
     "title case converter free",
     "snake case converter no sign up",
   ],
-  alternates: { canonical: "https://quickzeta.com/tools/text-case-converter" },
+  alternates: alternatesFor("/tools/text-case-converter"),
   ...toolSocialMeta({
     slug: "text-case-converter",
     title: "Free Text Case Converter Online — UPPERCASE, camelCase & More",

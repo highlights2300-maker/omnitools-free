@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { alternatesFor } from "../../lib/i18n/index.mjs";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import ColorPickerConverterClient from "./ColorPickerConverterClient";
@@ -15,7 +16,7 @@ export const metadata = {
     "color code converter online",
     "hex color picker tool",
   ],
-  alternates: { canonical: "https://quickzeta.com/tools/color-picker-converter" },
+  alternates: alternatesFor("/tools/color-picker-converter"),
   ...toolSocialMeta({
     slug: "color-picker-converter",
     title: "Free Color Picker & Hex/RGB/HSL Converter Online",

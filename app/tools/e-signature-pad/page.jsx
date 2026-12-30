@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { alternatesFor } from "../../lib/i18n/index.mjs";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import ESignatureClient from "./ESignatureClient";
@@ -16,7 +17,7 @@ export const metadata = {
     "signature generator free no sign up",
     "transparent signature png maker",
   ],
-  alternates: { canonical: "https://quickzeta.com/tools/e-signature-pad" },
+  alternates: alternatesFor("/tools/e-signature-pad"),
   ...toolSocialMeta({
     slug: "e-signature-pad",
     title: "Free Signature Pad Online – Draw & Export PNG",

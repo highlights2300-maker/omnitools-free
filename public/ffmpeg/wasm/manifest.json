@@ -1,0 +1,28 @@
+{
+  "file": "ffmpeg-core.wasm",
+  "size": 32129114,
+  "sha256": "2390efa7fb66e7e42dbae15427571a5ffc96b829480904c30f471f0a78967f61",
+  "source": "@ffmpeg/core 0.12.x single-thread build (GPL-2.0-or-later)",
+  "parts": [
+    {
+      "name": "ffmpeg-core.wasm.part0",
+      "size": 8388608,
+      "sha256": "868a214596f3d498c1d862fab9468062e0510dcb75cadf7560a140db109bf4c8"
+    },
+    {
+      "name": "ffmpeg-core.wasm.part1",
+      "size": 8388608,
+      "sha256": "57074391888a77148e217be2caed9e7501fe508f84cd301692c5dec4d1212955"
+    },
+    {
+      "name": "ffmpeg-core.wasm.part2",
+      "size": 8388608,
+      "sha256": "87572136bdb4f073d04d4b85840050e5cac56f1d79743dc81745836c1c0f9f07"
+    },
+    {
+      "name": "ffmpeg-core.wasm.part3",
+      "size": 6963290,
+      "sha256": "a6dd6ee10cd132c96176fece83ad8bf18a4eb379da96d7dce2010742e87088b9"
+    }
+  ]
+}

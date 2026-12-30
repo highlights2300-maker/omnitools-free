@@ -1,0 +1,11 @@
+PASS 1a: corrupted part detected and re-downloaded once (part1 requested 2x) and the trim then succeeded
+PASS 1b: permanent corruption shows "The video engine failed its integrity check (part 1 failed its digest)."
+PASS 1b: no download offered after the failure
+PASS trimmed duration ~2.0s (ffprobe says 2.00s)
+PASS video stream h264 320x240 (h264 320x240)
+PASS audio stream present (aac)
+PASS all 4 engine parts fetched from our own origin (ffmpeg-core.wasm.part0, ffmpeg-core.wasm.part1, ffmpeg-core.wasm.part2, ffmpeg-core.wasm.part3)
+PASS no third-party requests ()
+PASS no uncaught page errors 
+
+ALL PASSED

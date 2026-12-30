@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { alternatesFor } from "../../lib/i18n/index.mjs";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import VideoTrimmerClient from "./VideoTrimmerClient";
@@ -15,7 +16,7 @@ export const metadata = {
     "video cutter online browser",
     "shorten video clip online",
   ],
-  alternates: { canonical: "https://quickzeta.com/tools/video-trimmer" },
+  alternates: alternatesFor("/tools/video-trimmer"),
   ...toolSocialMeta({
     slug: "video-trimmer",
     title: "Free Video Trimmer Online — Cut Clips, No Upload",

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { alternatesFor } from "../../lib/i18n/index.mjs";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import TextDiffCheckerClient from "./TextDiffCheckerClient";
@@ -15,7 +16,7 @@ export const metadata = {
     "find differences between documents",
     "diff checker online no upload",
   ],
-  alternates: { canonical: "https://quickzeta.com/tools/text-diff-checker" },
+  alternates: alternatesFor("/tools/text-diff-checker"),
   ...toolSocialMeta({
     slug: "text-diff-checker",
     title: "Free Text Diff Checker Online — Compare Two Texts",

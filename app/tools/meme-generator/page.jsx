@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { alternatesFor } from "../../lib/i18n/index.mjs";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import MemeGeneratorClient from "./MemeGeneratorClient";
@@ -15,7 +16,7 @@ export const metadata = {
     "make a meme online free",
     "meme creator no upload",
   ],
-  alternates: { canonical: "https://quickzeta.com/tools/meme-generator" },
+  alternates: alternatesFor("/tools/meme-generator"),
   ...toolSocialMeta({
     slug: "meme-generator",
     title: "Free Meme Generator Online — No Upload, No Watermark",

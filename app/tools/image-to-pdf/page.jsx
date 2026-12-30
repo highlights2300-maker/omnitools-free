@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { alternatesFor } from "../../lib/i18n/index.mjs";
 import ToolPageShell, { FaqBlock } from "../../components/ToolPageShell";
 import RelatedTools from "../../components/RelatedTools";
 import ImageToPdfClient from "./ImageToPdfClient";
@@ -15,7 +16,7 @@ export const metadata = {
     "convert scan to pdf online",
     "combine images into one pdf",
   ],
-  alternates: { canonical: "https://quickzeta.com/tools/image-to-pdf" },
+  alternates: alternatesFor("/tools/image-to-pdf"),
   ...toolSocialMeta({
     slug: "image-to-pdf",
     title: "Free Image to PDF Converter Online — No Upload",
