@@ -1,0 +1,123 @@
+
+> omnitools-free@0.4.0 build:cloudflare
+> node scripts/build-cloudflare.mjs
+
+[lastmod] skipped (Command failed: git rev-parse --is-inside-work-tree); keeping the existing app/lib/lastmod.json
+[vendor] copied PDF.js worker (1271915 bytes)
+[vendor] copied gif.js + gif.worker.js
+[vendor] wrote public/sw.js build 0.4.0-my9484lq
+▲ Next.js 16.5.3 (Turbopack)
+✓ Running next.config.mjs took 13ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 8.7s
+  Running TypeScript ...
+  Finished TypeScript in 4ms ...
+  Collecting page data using 1 worker ...
+  Generating static pages using 1 worker (0/128) ...
+  Generating static pages using 1 worker (32/128) 
+  Generating static pages using 1 worker (64/128) 
+  Generating static pages using 1 worker (96/128) 
+✓ Generating static pages using 1 worker (128/128) in 2.3s
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /about
+├ ○ /business-kits
+├ ○ /contact
+├ ○ /document-desk
+├ ○ /everyday-tools
+├ ○ /faq
+├ ○ /fr
+├   /fr/[hub]
+│ ├ ● /fr/document-desk
+│ ├ ● /fr/media-studio
+│ ├ ● /fr/business-kits
+│ └ ● [+2 more paths]
+├   /fr/tools/[slug]
+│ ├ ● /fr/tools/age-calculator
+│ ├ ● /fr/tools/audio-converter
+│ ├ ● /fr/tools/audio-noise-remover
+│ └ ● [+42 more paths]
+├ ○ /guides
+├   /guides/[slug]
+│ ├ ● /guides/how-to-merge-pdf-files
+│ ├ ● /guides/how-to-compress-a-pdf
+│ ├ ● /guides/how-to-compress-images-for-the-web
+│ └ ● [+7 more paths]
+├ ○ /icon.svg
+├ ○ /manifest.webmanifest
+├ ○ /media-studio
+├ ○ /open-source
+├ ○ /privacy
+├ ○ /quick-calculators
+├ ○ /robots.txt
+├ ○ /sitemap.xml
+├ ○ /terms
+├ ○ /tools/age-calculator
+├ ○ /tools/audio-converter
+├ ○ /tools/audio-noise-remover
+├ ○ /tools/audio-transcriber
+├ ○ /tools/background-remover
+├ ○ /tools/business-card-designer
+├ ○ /tools/color-picker-converter
+├ ○ /tools/contract-template-kit
+├ ○ /tools/countdown-timer-stopwatch
+├ ○ /tools/csv-json-converter
+├ ○ /tools/e-signature-pad
+├ ○ /tools/file-archiver
+├ ○ /tools/gif-maker
+├ ○ /tools/hash-generator
+├ ○ /tools/image-compressor
+├ ○ /tools/image-cropper
+├ ○ /tools/image-format-converter
+├ ○ /tools/image-to-pdf
+├ ○ /tools/invoice-generator
+├ ○ /tools/json-formatter
+├ ○ /tools/lorem-ipsum-generator
+├ ○ /tools/meme-generator
+├ ○ /tools/password-generator
+├ ○ /tools/pdf-compressor
+├ ○ /tools/pdf-merger
+├ ○ /tools/pdf-organizer
+├ ○ /tools/pdf-splitter
+├ ○ /tools/pdf-watermarker
+├ ○ /tools/percentage-calculator
+├ ○ /tools/photo-collage-maker
+├ ○ /tools/proposal-builder
+├ ○ /tools/qr-code-generator
+├ ○ /tools/quote-builder
+├ ○ /tools/receipt-generator
+├ ○ /tools/screen-recorder
+├ ○ /tools/text-case-converter
+├ ○ /tools/text-diff-checker
+├ ○ /tools/text-to-speech
+├ ○ /tools/timesheet-calculator
+├ ○ /tools/tip-calculator
+├ ○ /tools/typing-speed-test
+├ ○ /tools/unit-converter
+├ ○ /tools/video-slideshow-maker
+├ ○ /tools/video-trimmer
+├ ○ /tools/word-counter
+├ ○ /welcome
+└ ○ /your-data
+
+
+○  (Static)  prerendered as static content
+●  (SSG)     prerendered as static HTML (uses generateStaticParams)
+
+PASS 613 files (limit 20000)
+PASS largest file out/ffmpeg/wasm/ffmpeg-core.wasm.part0 = 8.00 MiB (limit 25 MiB)
+     total 46.3 MiB in 613 files
+PASS FFmpeg parts reassemble to 32129114 bytes with sha256 2390efa7fb66…
+PASS no unsplit ffmpeg-core.wasm in the deploy folder
+PASS _headers present
+PASS ads.txt present
+PASS sitemap.xml present
+PASS robots.txt present
+PASS 404.html present
+PASS index.html present
+
+Static site ready in ./out  (deploy with: npx wrangler deploy)

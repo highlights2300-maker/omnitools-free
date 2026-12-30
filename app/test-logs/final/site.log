@@ -1,0 +1,31 @@
+(node:9796) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/claude/qz/app/lib/related-tools.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/claude/qz/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS search: with no query all 45 tools are listed (45 links)
+PASS search: "invoice" finds the invoice generator and narrows the list (1 tools)
+PASS search: a query with no match lists nothing
+PASS search: no-match state is shown rather than a broken page
+PASS search: a blank query restores the full list
+PASS search: typing each of the 45 tool names finds that tool 
+PASS search: case-insensitive match ("PDF")
+PASS search: markup typed into the box is treated as plain text
+PASS related tools: all 45 tool pages show their related links, none self-referencing, all targets exist (147 links) 
+PASS related tools: clicking the first link navigates to /tools/pdf-organizer and renders it
+PASS related tools: Back returns to the previous tool
+PASS your-data: pinning a tool is stored locally (omnitools:recent, qz:usage:v1, omnitools:favorites)
+PASS your-data: text typed into a tool is NOT stored anywhere in localStorage
+PASS your-data: the page shows exactly what is stored for pinned tools
+PASS your-data: export downloads valid JSON containing the pinned tools
+PASS your-data: the export contains no typed text
+PASS your-data: Delete on one item removes only that item
+PASS your-data: importing the export restores the pinned tools exactly
+PASS your-data: a malformed import is refused with a message and changes nothing
+PASS your-data: an import cannot create keys that QuickZeta does not own
+PASS your-data: data persists across a reload
+PASS your-data: Delete everything leaves no QuickZeta keys ()
+PASS your-data: after deleting, the home page shows nothing pinned
+PASS repeated use: pin, unpin, pin again leaves exactly one pinned tool in storage
+PASS no uncaught page errors 
+
+25/25 passed (site suite)

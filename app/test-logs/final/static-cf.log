@@ -1,0 +1,19 @@
+PASS header present: x-content-type-options
+PASS header present: referrer-policy
+PASS header present: x-frame-options
+PASS header present: content-security-policy
+PASS header present: permissions-policy
+PASS x-powered-by header removed
+PASS found 123 prerendered pages
+PASS no advertising script references in any prerendered page
+PASS every page has a title
+PASS no title over 60 characters
+PASS no meta description over 160 characters
+PASS every indexable page has a canonical
+PASS every indexable page has exactly one H1
+PASS ads.txt has a valid Google line
+PASS robots.txt allows crawling and lists sitemap
+PASS sitemap lists 119 URLs
+PASS every sitemap URL returns 200 locally
+
+ALL PASSED

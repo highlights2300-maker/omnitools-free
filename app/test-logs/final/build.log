@@ -1,0 +1,8 @@
+└ ○ /your-data
+
+
+○  (Static)  prerendered as static content
+●  (SSG)     prerendered as static HTML (uses generateStaticParams)
+
+●  (SSG)     prerendered as static HTML (uses generateStaticParams)
+

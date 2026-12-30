@@ -1,0 +1,13 @@
+PASS bleed ON: front PNG is 1125x675 px (3.75x2.25 in @300dpi) - got 1125,675
+PASS bleed ON: bleed corner/edge pixels are the card background colour (15, 23, 42) (15, 23, 42)
+PASS safe area: 0 non-background pixels in the outer 0.25in margin (must be 0)
+PASS PDF: 2 pages (front+back), page size 270x162 pt = 3.75x2.25 in
+PASS PDF: TrimBox {"x":9,"y":9,"width":252,"height":144} (252x144 pt = 3.5x2 in), BleedBox 270x162
+PASS bleed OFF: front PNG is 1050x600 px (3.5x2 in) - got 1050,600
+PASS PDF without bleed: 252x144 pt
+PASS PDF 85x55 mm card: 85.00x55.00 mm
+PASS QR on back decodes to the website URL (https://studionorth.co/hello?x=1)
+PASS long name is shrunk to fit: 0 text pixels in the right-hand safe margin
+PASS no page errors (0)
+
+11/11 passed

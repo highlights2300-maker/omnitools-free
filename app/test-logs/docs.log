@@ -1,0 +1,21 @@
+PASS invoice-generator: default 850 + 60 gives subtotal $910.00
+PASS invoice-generator: 8.25% tax on 910 = $75.08, total $985.08 (half-up, exact)
+PASS invoice-generator: 3 x 19.995 = $59.99 (no float error)
+PASS invoice-generator: empty qty / non-numeric rate never shows NaN
+PASS invoice-generator: 1,000,000 x 999,999.99 = $999,999,990,000.00 exactly
+PASS invoice-generator: Print / Save as PDF calls window.print once
+PASS invoice-generator: currency symbol switches to €
+FAIL quote-builder: default 850 + 60 gives subtotal $910.00
+FAIL quote-builder: 8.25% tax on 910 = $75.08, total $985.08 (half-up, exact)
+PASS quote-builder: 3 x 19.995 = $59.99 (no float error)
+PASS quote-builder: empty qty / non-numeric rate never shows NaN
+PASS quote-builder: 1,000,000 x 999,999.99 = $999,999,990,000.00 exactly
+PASS quote-builder: Print / Save as PDF calls window.print once
+PASS quote-builder: currency symbol switches to €
+FAIL receipt: 0.1 + 0.2 = $0.30 (1 lines)
+PASS proposal: 1200.55 + 99.45 = 1,300.00 (2 lines)
+PASS contract: sections render
+PASS contract: print hook fires
+FAIL no console/page errors incl. hydration (10) Failed to load resource: the server responded with a status of 404 (Not Found),Refused to execute script from 'http://localhost:3101/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+
+15/19 passed

@@ -1,0 +1,17 @@
+PASS default list shows only on-device voices ["Local A (en-US) — on this device","Local B (fr-FR) — on this device"]
+PASS default selected voice is a local voice
+PASS long text queued as 6 chunks, each with the explicit local voice
+PASS every chunk <= 220 characters
+PASS pause reached the speech engine (pause calls: 1)
+PASS resume reached the speech engine (resume calls: 1)
+PASS stop cancels the queue
+PASS switching voice mid-speech stops the old reading
+PASS after switching, the new voice and language are used
+PASS after opting in, online voices appear and are labelled ONLINE
+PASS choosing an online voice shows a clear warning
+PASS opting out hides online voices again
+PASS no on-device voice: Play is disabled
+PASS no on-device voice: nothing was spoken (no silent fallback to default/online voice)
+PASS unsupported browser: clear message
+
+ALL PASSED

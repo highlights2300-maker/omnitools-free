@@ -1,0 +1,11 @@
+PASS opening a tool records only tool_opened (tool_opened)
+PASS merge + download records started, downloaded, succeeded (tool_opened,tool_started,output_downloaded,tool_succeeded)
+PASS no file name or content in any event payload: [{"name":"tool_opened","props":{"tool":"pdf-merger"}},{"name":"tool_started","props":{"tool":"pdf-merger"}},{"name":"output_downloaded","props":{"tool":"pdf-mer
+PASS typing text records tool_started but never the text
+PASS copy button records output_copied (no clipboard content)
+PASS an error message records tool_failed
+PASS related-tool click is counted for pdf-merger (-> pdf-organizer)
+PASS visiting on a later day than the first recorded day records returning_use
+PASS default build sends no analytics requests (provider none): 0 found
+
+9/9 passed

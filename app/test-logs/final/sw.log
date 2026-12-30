@@ -1,0 +1,14 @@
+PASS SW created its cache quickzeta-0.4.0-my93nrmu
+PASS visited page stored in cache
+PASS only same-origin entries in cache
+PASS no analytics requests cached
+PASS foreign cache survives (not deleted)
+PASS offline: cached page loads
+PASS offline: reload of cached page works
+PASS offline: uncached page shows the offline page
+PASS back online: page loads normally again
+PASS update installed a new build cache
+PASS old quickzeta caches removed after update
+PASS foreign cache still present after update
+
+ALL PASSED

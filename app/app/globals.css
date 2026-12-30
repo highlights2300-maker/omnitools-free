@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Accessibility: Tailwind's default slate-500/600 are below the WCAG AA 4.5:1 contrast ratio for small text
+   on QuickZeta's dark backgrounds (measured 4.23:1 and 2.66:1). They are only used for text, so they are
+   lifted here: slate-500 -> 6.5:1 and slate-600 -> 5.9:1 on the page background. */
+@theme {
+  --color-slate-500: #8294ad;
+  --color-slate-600: #7b8ca6;
+}
+
+/* Document previews (invoice, quote, receipt, proposal, contract) render on white "paper": the lightened
+   slate text colours above are for the dark UI, so inside paper we use darker greys (>= 7:1 on white). */
+.bg-white :is(.text-slate-400, .text-slate-500, .text-slate-600) {
+  color: #475569;
+}

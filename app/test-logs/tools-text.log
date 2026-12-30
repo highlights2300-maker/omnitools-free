@@ -1,0 +1,42 @@
+PASS hash: MD5/SHA-1/SHA-256/SHA-512 match Node crypto for "abc" (3 chars)
+PASS hash: MD5/SHA-1/SHA-256/SHA-512 match Node crypto for "héllo 🌍 世界" (11 chars)
+PASS hash: MD5/SHA-1/SHA-256/SHA-512 match Node crypto for "aaaaaaaaaaaa" (100000 chars)
+PASS hash: output changes when the input changes
+PASS hash: empty input shows either the MD5 of the empty string or no digest at all (never a stale hash)
+PASS hash: no page errors
+PASS case: UPPERCASE -> "THE QUICK BROWN FOX"
+PASS case: lowercase -> "the quick brown fox"
+PASS case: snake_case -> "the_quick_brown_fox"
+PASS case: kebab-case -> "the-quick-brown-fox"
+PASS case: camelCase -> "theQuickBrownFox"
+PASS case: PascalCase -> "TheQuickBrownFox"
+PASS case: CONSTANT_CASE -> "THE_QUICK_BROWN_FOX"
+PASS case: Unicode lowercase
+PASS case: Clear empties the box
+PASS word counter: 9 words reported
+PASS word counter: empty input, no errors
+PASS json: Unicode preserved when beautifying
+PASS json: trailing comma reported as invalid
+PASS json: Minify output exact
+PASS json: empty input, no page error
+PASS tip: tip 22.22 total 145.67 per person 36.42
+PASS tip: 0 people does not produce NaN/Infinity
+PASS tip: negative bill does not produce NaN/Infinity
+PASS percentage: 12.5% of 240 = 30
+PASS percentage: 200 -> 150 is a 25% decrease
+PASS percentage: cost 80 + 25% markup = 100, margin 20%
+PASS percentage: division by zero is handled
+PASS age: leap-day span of 8766 days
+PASS age: 2000-02-29 -> 2024-02-29 = 24 years 0 months
+PASS age: end before start handled
+PASS unit: length units present (8)
+PASS unit: 100 C = 212 F
+PASS unit: -40 C = -40 F
+PASS unit: 0 K = -273.15 C
+PASS unit: 1 m = 3.28084 ft
+PASS unit: 1 mi = 1.609344 km (exact definition)
+PASS unit: 1 lb = 0.453592 kg (6 d.p., exact 0.45359237)
+PASS timesheet: 2 days x 8h x $25 = 16 h, $400.00
+PASS no uncaught page errors across suite (0)
+
+40/40 passed

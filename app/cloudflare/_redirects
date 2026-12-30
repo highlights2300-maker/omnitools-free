@@ -1,0 +1,3 @@
+# One rule per line: source destination [status]. Cloudflare reads this file from the deployed folder.
+# www -> apex is done with a Redirect Rule in the Cloudflare dashboard (hostname-level; see docs/CLOUDFLARE-FREE-DEPLOYMENT.md).
+# No path redirects are needed: every public URL in the sitemap is kept exactly as it is today.

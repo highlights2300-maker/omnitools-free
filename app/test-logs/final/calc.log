@@ -1,0 +1,64 @@
+PASS timesheet default: 16 h, $320.00
+PASS timesheet: negative hours -> totals hidden (v0.3.0 summed -3 and showed 100)
+PASS timesheet: row error says hours cannot be negative
+PASS timesheet: blank hours is an error, not a silent 0
+PASS timesheet: 25 h in a day rejected
+PASS timesheet: 0.1 + 0.2 h at 10 = exactly 0.3 h, $3.00
+PASS timesheet: negative rate rejected
+PASS timesheet: rate above the limit rejected with the limit named
+PASS timesheet: boundary 48 h x 1,000,000 = $48,000,000.00 exactly (got $48,000,000.00)
+PASS timesheet: 1 h at 20.005 rounds half up to $20.01 (got $20.01)
+PASS timesheet: after fixing every field the totals come back and no error remains
+PASS tip default: $7.50 tip, $57.50 total
+PASS tip: negative bill rejected
+PASS tip: $115 / 3 = $38.33 with the leftover cent explained
+PASS tip: "0" people -> no result
+PASS tip: "-2" people -> no result
+PASS tip: "1.5" people -> no result
+PASS tip: "" people -> no result
+PASS tip: 1001 people over the limit
+PASS tip: boundary bill 1,000,000,000 and 1000 people still calculates ($1,150,000,000.00)
+PASS percentage: 8.25% of 910 = 75.08 (floats give 75.07)
+PASS percentage: dividing by zero explained
+PASS percentage: 1e5 rejected with an explanation
+PASS percentage: 1e999 (browser reports it as invalid) rejected
+PASS percentage: page never shows Infinity or NaN
+PASS percentage: negative percent is allowed and exact (-5% of 200 = -10.00)
+PASS percentage: change from 0 explained
+PASS invoice-generator: 910 + 8.25% tax = tax 75.08, total 985.08
+PASS invoice-generator: negative quantity -> totals hidden and print disabled
+PASS invoice-generator: e-notation rate rejected
+PASS invoice-generator: rate over the limit rejected
+PASS invoice-generator: tax over 100% rejected
+PASS invoice-generator: negative tax rejected
+PASS invoice-generator: boundary 1,000,000 x 1,000,000,000 = 1,000,000,000,000,000.00 exactly
+PASS invoice-generator: after fixing everything totals return and print is enabled again
+PASS quote-builder: 910 + 8.25% tax = tax 75.08, total 985.08
+PASS quote-builder: negative quantity -> totals hidden and print disabled
+PASS quote-builder: e-notation rate rejected
+PASS quote-builder: rate over the limit rejected
+PASS quote-builder: tax over 100% rejected
+PASS quote-builder: negative tax rejected
+PASS quote-builder: boundary 1,000,000 x 1,000,000,000 = 1,000,000,000,000,000.00 exactly
+PASS quote-builder: after fixing everything totals return and print is enabled again
+PASS receipt-generator: negative amount blocks the total and print
+PASS receipt-generator: e-notation rejected
+PASS receipt-generator: boundary amount shown exactly
+PASS receipt-generator: amount over the limit blocks print
+PASS receipt-generator: valid again
+PASS proposal-builder: negative amount blocks the total and print
+PASS proposal-builder: e-notation rejected
+PASS proposal-builder: boundary amount shown exactly
+PASS proposal-builder: amount over the limit blocks print
+PASS proposal-builder: valid again
+PASS unit converter: 1 m = 3.28084 ft
+PASS unit converter: "" shows a reason, not 0 or Infinity
+PASS unit converter: "1e999" shows a reason, not 0 or Infinity
+PASS unit converter: "1e5" shows a reason, not 0 or Infinity
+PASS unit converter: "1000000000001" shows a reason, not 0 or Infinity
+PASS unit converter: -300 C is below absolute zero
+PASS contract: negative fee is refused and left as a visible placeholder
+PASS contract: fee printed exactly with 2 decimals
+PASS no uncaught page errors 
+
+ALL PASSED

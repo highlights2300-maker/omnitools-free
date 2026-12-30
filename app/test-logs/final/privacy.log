@@ -1,0 +1,8 @@
+PASS word-counter: marker not found in any of 58 outgoing requests
+PASS json-formatter: marker not found in any of 39 outgoing requests
+PASS text-case-converter: marker not found in any of 39 outgoing requests
+PASS hash-generator: marker not found in any of 39 outgoing requests
+PASS text-diff-checker: marker not found in any of 39 outgoing requests
+PASS positive control: harness detected the deliberate leak (2 hits)
+
+ALL PASSED

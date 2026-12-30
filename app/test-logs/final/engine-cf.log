@@ -1,0 +1,35 @@
+PASS baseline (no tampering): engine accepted
+PASS parts 0 and 1 swapped (each individually 'valid' parts of the real file): rejected with "The video engine failed its integrity check (part 0 failed its digest)."
+PASS parts 0 and 1 swapped (each individually 'valid' parts of the real file): no download offered
+PASS auditor attack: parts 0 and 1 swapped AND manifest rewritten to match (self-consistent per-part hashes): rejected with "Engine manifest rejected: part 0 does not match this release"
+PASS auditor attack: parts 0 and 1 swapped AND manifest rewritten to match (self-consistent per-part hashes): no download offered
+PASS part 2 served as a duplicate of part 1: rejected with "The video engine failed its integrity check (part 2 failed its digest)."
+PASS part 2 served as a duplicate of part 1: no download offered
+PASS part 1 missing (404): rejected with "Download failed (404)."
+PASS part 1 missing (404): no download offered
+PASS part 3 truncated: rejected with "The video engine failed its integrity check (part 3 is 6963285 bytes, expected 6963290)."
+PASS part 3 truncated: no download offered
+PASS part 0 oversized (+1 MiB): rejected with "A video engine file is larger than expected and was refused."
+PASS part 0 oversized (+1 MiB): no download offered
+PASS part 2 corrupted (1 byte): rejected with "The video engine failed its integrity check (part 2 failed its digest)."
+PASS part 2 corrupted (1 byte): no download offered
+PASS manifest malformed JSON: rejected with "Engine manifest rejected: it is not valid JSON."
+PASS manifest malformed JSON: no download offered
+PASS manifest with reordered parts: rejected with "Engine manifest rejected: part 0 has the wrong name or is out of order"
+PASS manifest with reordered parts: no download offered
+PASS manifest naming an outside URL: rejected with "Engine manifest rejected: part 1 has the wrong name or is out of order"
+PASS manifest naming an outside URL: no download offered
+PASS executable core script tampered (same length, 1 byte changed): rejected with "The video engine file ffmpeg-core.js failed its integrity check twice. Reload the page and try again."
+PASS executable core script tampered (same length, 1 byte changed): no download offered
+PASS executable core script with appended code (size cap): rejected with "A video engine file is larger than expected and was refused."
+PASS executable core script with appended code (size cap): no download offered
+PASS wrapper script tampered (same length): rejected with "The video engine file ffmpeg.js failed its integrity check twice. Reload the page and try again."
+PASS wrapper script tampered (same length): no download offered
+PASS worker chunk tampered (same length): rejected with "The video engine file 814.ffmpeg.js failed its integrity check twice. Reload the page and try again."
+PASS worker chunk tampered (same length): no download offered
+PASS cancel: clicked while part 1 was still downloading (held 1x)
+PASS cancel: no download offered
+PASS cancel: tool is usable again (Trim button enabled)
+PASS cancel: a retry after cancelling succeeds with the full verified engine
+
+ALL PASSED
